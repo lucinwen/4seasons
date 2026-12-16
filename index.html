@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#35473e">
+<title>时序织锦 · 二十四节气与桑蚕丝织 | 互动长卷</title>
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="data:,">
+<script defer src="terms.js"></script>
+<script defer src="scroll-motion.js"></script>
+<script defer src="objects-motion.js"></script>
+<script defer src="atlas-motion.js"></script>
+<script defer src="weave.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="motif.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<main aria-label="时序织锦 · 桑蚕丝织长卷" id="ribbon"></main>
+<nav id="controls" aria-label="长卷工具">
+<button id="menu" aria-label="长卷目录" title="长卷目录"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg><span>目录</span></button>
+<button id="pathway" aria-label="工序导览" aria-pressed="false" title="跟着丝线走过六道工序"><svg viewBox="0 0 24 24"><path d="M5 7h10a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h10M5 4 2 7l3 3 3-3zM19 16l3 3-3 3"/></svg><span>工序导览</span></button>
+<button id="playlab" aria-label="动手体验" title="织布、认器具、看团花、比产量"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 20h20M6 2v11m0 3v6M10 2v9m0 4v7M14 2v7m0 4v9M18 2v5m0 4v11M1 17q5-9 22-10-7 9-22 10zm9-4 4-2"/></svg><span>动手体验</span></button>
+<button id="motion" aria-label="暂停动效" title="暂停动效" aria-pressed="true"><svg viewBox="0 0 24 24"><path class="pause" d="M7 5v14M17 5v14"/><path class="play" d="M6 4v16l13-8z"/></svg><span>暂停动效</span></button>
+<button id="enlarge" aria-label="放大细看" title="放大细看"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg><span>放大</span></button>
+<button id="top" aria-label="回到卷首" title="回到卷首"><svg viewBox="0 0 24 24"><path d="M4 4h16M6 14l6-6 6 6M12 9v12"/></svg><span>回卷首</span></button>
+</nav>
+<div id="hovernote" aria-hidden="true" hidden><strong></strong><span></span></div>
+<aside id="trail" aria-label="六道丝绸工序" hidden>
+  <button id="endTrail" aria-label="结束导览">×</button>
+  <div id="guideInfo" aria-live="polite"><span></span><b></b><em></em></div>
+  <div id="guideTrack"><div></div><input type="range" min="0" max="5" step="1" value="0" aria-label="拖动切换工序"></div>
+  <div id="guideFooter"><span>拖动丝线看工序</span><button id="tourMore">看细节</button><button id="tourNext">下一道</button></div>
+</aside>
+<div class="progress" aria-hidden="true"></div>
+<dialog id="album" aria-label="长卷目录"><div class="dialogTitle"><h2>长卷目录</h2><button data-dismiss aria-label="关闭">×</button></div><div id="grid"></div></dialog>
+<dialog id="story" aria-labelledby="headline"><div class="dialogTitle"><button id="previous" aria-label="返回上一条" hidden>‹ 返回</button><div id="category"></div><button data-dismiss aria-label="关闭">×</button></div><h2 id="headline"></h2><div id="detail"></div><div id="lab"></div><div id="related"></div></dialog>
+
+<dialog id="zoomview" aria-label="原图放大查看"><div class="zoom-tools"><button data-size="-1" aria-label="缩小">−</button><output></output><button data-size="1" aria-label="放大">＋</button><button data-dismiss aria-label="关闭放大">×</button></div><div id="glass"><div><img alt="展板细节" draggable="false"></div></div></dialog>
+<noscript>请启用 JavaScript 浏览时序织锦长卷。</noscript>
+</body></html>
