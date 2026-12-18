@@ -2,27 +2,14 @@
   'use strict';
   // Original 842 × 1190 plate coordinates, in the same order as the map hotspots.
   const pins = [
-    [0,457,698], [1,354,618], [2,289,694],
-    [5,664,606], [8,430,581], [9,414,634]
+    [0,457,713], [1,354,632], [2,289,710],
+    [5,664,621], [8,430,595], [9,414,648]
   ];
   const formatter = new Intl.NumberFormat('zh-CN');
   const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
   const tau = 2*Math.PI;
   const gold = '#b17a2e';
   const silk = '#ffe5a2';
-
-  function hit(point) {
-    if (!point) return -1;
-    const {x,y}=point;
-    if (y>=961 && y<=1107 && x>=30 && x<800) {
-      const column=(x-30)/38.5;
-      if ((column%1)*38.5<=38) return Math.floor(column);
-    }
-    for (const [id,cx,cy] of pins) {
-      if (Math.abs(x-cx)<=25 && Math.abs(y-cy)<=14) return id;
-    }
-    return -1;
-  }
 
   function box(c,x,y,w,h,r) {
     c.beginPath();
@@ -64,10 +51,10 @@
 
   function traceColumn(c,i,row,largest,t) {
     // The source uses square-root scaling for tonnes and a signed linear scale for change.
-    const x=52.4+i*38.78;
+    const x=52.55+i*38.69;
     const height=50.7*Math.sqrt(row[1]/largest);
     const top=1034.5-height;
-    const delta=Number(row[2])*.62;
+    const delta=Number(row[2])*.718;
     const sweep=.5+.5*Math.cos(t*tau/2.8);
     const wash=c.createLinearGradient(x,top-17,x,1109);
     wash.addColorStop(0,'rgba(255,203,97,0)');
@@ -87,9 +74,9 @@
     if (i<3) {
       c.lineWidth=1.2; c.strokeStyle='rgba(171,118,42,.74)';
       c.beginPath();
-      c.moveTo(217,225+i*36.7); c.lineTo(295,225+i*36.7);
+      c.moveTo(217,228+i*37.4); c.lineTo(295,228+i*37.4);
       c.stroke();
-      glint(c,217+78*sweep,225+i*36.7,6);
+      glint(c,217+78*sweep,228+i*37.4,6);
     }
   }
 
@@ -101,9 +88,9 @@
     const w=Math.ceil(c.measureText(name+value+change).width)+59;
     const h=35;
     // Leave the actual bar, its value and all six place names legible.
-    const beside=anchor[1]===634;
-    const left=clamp(beside?492:anchor[0]-w/2,bar?475:235,819-w);
-    const y=bar?878:(beside?654:(anchor[1]>650?anchor[1]+27:anchor[1]-88));
+    const beside=anchor[1]===648;
+    const left=clamp(beside?492:anchor[0]-w/2,bar?30:235,819-w);
+    const y=bar?916:(beside?659:(anchor[1]>650?anchor[1]+26:anchor[1]-87));
     c.fillStyle='#293f35';
     c.strokeStyle='#e1bf7b';
     c.lineWidth=1.2;
@@ -120,8 +107,21 @@
     c.fillText(change,left+w-13,mid);
   }
 
-  window.paintAtlas = (ctx,t,pointer,regions) => {
-    const over=hit(pointer);
+  window.paintAtlas = (ctx,t,pointer,regions,target) => {
+    if (target?.atlasPoint) {
+      const [x,y]=target.atlasPoint.split(',').map(Number);
+      ctx.save();
+      const wave=.5+.5*Math.cos(t*tau/2);
+      ctx.strokeStyle=gold;
+      ctx.lineWidth=1.5;
+      box(ctx,x-28,y-12,56,42,6);
+      ctx.stroke();
+      glint(ctx,x-22+44*wave,y-12,8);
+      ctx.restore();
+      return;
+    }
+    if (target && target.atlasPin==null && target.atlasBar==null) return;
+    const over=Number(target?.atlasPin ?? target?.atlasBar ?? -1);
     const phase=Math.max(0,t)/3.2+.17;
     const idle=pins[Math.floor(phase)%pins.length];
     const i=over<0?idle[0]:over;
@@ -137,8 +137,8 @@
     if (pin) tracePin(ctx,pin,t);
     traceColumn(ctx,i,row,regions[0][1],t);
     if (over>=0) {
-      const bar=pointer.y>=961;
-      caption(ctx,row,bar?[52.4+i*38.78,961]:[pin[1],pin[2]],bar);
+      const bar=target.atlasBar!=null;
+      caption(ctx,row,bar?[52.55+i*38.69,961]:[pin[1],pin[2]],bar);
     }
     ctx.restore();
   };

@@ -2,33 +2,33 @@
 (() => {
   'use strict';
   const tau = 2 * Math.PI;
-  // Short name, centre of the blank paper tag, hit area, and object contour.
+  // Printed tag, illustration bounds and cutout contour in board coordinates.
   const tools = [
-    ['采桑篓',571,238,553,281,105,120,'M553 349Q553 331 565 327Q596 244 645 320Q665 323 658 351L646 383Q620 417 564 392Z'],
-    ['浴蚕桶',364,251,353,310,120,120,'M353 346Q367 304 416 311Q475 319 473 353L467 409Q435 448 361 419Z'],
-    ['蚕架',158,259,150,302,122,169,'M151 336L175 334L212 307L262 326L269 441L212 472L150 450Z'],
-    ['蚕簇',99,487,49,569,168,115,'M50 620L126 570L216 605L215 632L133 685L49 644Z'],
-    ['缫丝车',268,521,228,560,189,186,'M230 694L276 667Q236 638 264 595Q305 545 347 603L355 647L400 617L411 636L415 710L371 744L277 713L241 718Z'],
-    ['线轴',454,530,438,583,134,161,'M438 620L451 605L474 607L493 591L565 603L571 698L550 735L509 730L448 723L438 707Z'],
-    ['染具',630,540,608,590,117,145,'M609 660Q613 643 647 633L631 602Q637 583 651 596L709 671L726 708L695 735Q626 733 609 711Z'],
-    ['织梭',580,778,615,851,166,89,'M616 932Q636 874 762 854Q802 852 758 890Q700 945 616 938Z'],
-    ['花楼机',294,802,258,811,322,291,'M261 1044L268 989L310 960L321 909L350 892L353 837L411 816L491 825L519 816L542 891L570 904L574 1016L526 1049L504 1043L438 1086L417 1100L365 1090L359 1061L297 1056L287 1078L267 1071Z'],
-    ['裁布剪',80,877,39,948,215,106,'M39 1042L101 1010L112 982L143 954L179 948L192 958L187 982L156 998L211 979Q265 962 248 997L199 1023L172 1014L80 1048Z']
+    [571,240,554,287,108,121,"M555 345Q557 332 571 329Q574 289 601 287Q630 286 639 326Q670 334 657 363L650 390Q623 420 570 398L558 376Z"],
+    [364,253,353,296,124,137,"M355 348Q358 322 397 314L428 296L476 317L467 332Q482 342 473 370L468 411Q432 449 360 420Z"],
+    [158,261,150,303,124,170,"M151 333L174 328L224 304L272 324L272 438L207 472L151 452Z"],
+    [99,489,44,566,172,115,"M45 615L127 567L213 603L213 632L134 680L46 635Z"],
+    [268,517,227,562,191,163,"M228 680L273 655Q230 595 289 567Q349 546 359 613L360 632L400 610L412 617L417 685L380 725L246 709Z"],
+    [454,532,438,594,135,141,"M442 618L462 594L478 594L481 607L531 612L550 600L567 607L565 681L573 683L572 700L540 735L438 725L438 702L450 687L451 631L442 628Z"],
+    [630,559,608,605,121,147,"M608 675Q612 655 648 646L633 614Q635 600 651 607L707 708L718 710L729 732L692 752L678 741Q621 752 608 718Z"],
+    [568,781,601,850,170,94,"M602 932Q651 867 749 852Q792 846 738 894Q675 944 611 941Z"],
+    [294,804,257,811,326,289,"M258 987L313 950L317 862L414 835L486 811L550 821L548 893L578 899L583 1004L576 1047L545 1041L408 1100L382 1090L293 1066L287 1078L267 1071L266 1005L258 1001Z"],
+    [69,866,58,930,185,116,"M60 1035L133 976Q145 928 189 933Q205 935 188 962Q230 964 189 996L232 959Q248 962 232 978L164 1027L153 1023L185 996L139 1000L69 1046Z"]
   ];
   const cutout = new Path2D();
   cutout.rect(0,0,842,1190);
   for (const item of tools) {
-    const outline = new Path2D(item[7]);
+    const outline = new Path2D(item[6]);
     outline.closePath();
-    item[7] = outline;
+    item[6] = outline;
     cutout.addPath(outline);
   }
   // Use the printed ribbon's centreline, sampled by distance for even speed.
   const knots = [
-    [811,325, 718,443, 300,372, 79,495],
-    [79,495, -74,598, 130,659, 336,659],
-    [336,659, 537,661, 737,676, 798,791],
-    [798,791, 900,1008, 171,912, 28,1076]
+    [716,375, 502,451, 254,394, 79,495],
+    [79,495, -43,596, 139,690, 336,690],
+    [336,690, 537,688, 737,719, 789,807],
+    [789,807, 869,1011, 167,944, 43,1076]
   ];
   const silk = [];
   let last, length = 0;
@@ -64,7 +64,7 @@
     ctx.fillStyle = glow;
     ctx.fillRect(x-r,y-r,2*r,2*r);
   }
-  window.paintTools = (ctx,t,pointer) => {
+  window.paintTools = (ctx,t,pointer,index) => {
     ctx.save();
     ctx.clip(cutout,'evenodd');
     ctx.lineCap = 'round';
@@ -102,10 +102,9 @@
     ctx.restore();
     if (!pointer) return;
     const {x,y} = pointer;
-    const current = tools.find(([,tx,ty,l,top,w,h]) =>
-      Math.abs(x-tx)<=13 && Math.abs(y-ty)<=46 || x>=l && x<=l+w && y>=top && y<=top+h);
+    const current=tools[index];
     if (!current) return;
-    const [name,tx,ty,l,top,w,h,outline] = current;
+    const [tx,ty,l,top,w,h,outline] = current;
     ctx.save();
     ctx.strokeStyle = '#fbce73';
     ctx.shadowColor = '#d28b2b';
@@ -119,12 +118,13 @@
     ctx.clip(outline);
     highlight(ctx,Math.max(l,Math.min(l+w,x)),Math.max(top,Math.min(top+h,y)),Math.min(75,w*.6),.29);
     ctx.restore();
-    ctx.fillStyle = '#344f33';
-    ctx.globalAlpha = 1;
-    ctx.font = '600 15px Wen,STKaiti,KaiTi,serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    [...name].forEach((ch,i) => ctx.fillText(ch,tx,ty+18*(i-(name.length-1)/2)));
+    ctx.globalAlpha=1;
+    ctx.lineWidth=1.2;
+    ctx.strokeStyle='#c38b34';
+    ctx.beginPath();
+    ctx.roundRect(tx-13,ty-47,26,94,7);
+    ctx.stroke();
+    highlight(ctx,tx,ty-37,8,.88);
     ctx.restore();
   };
 

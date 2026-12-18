@@ -51,7 +51,7 @@
     node.style.backgroundPosition = ((x-size/2)/(843-size)*100)+'% '+((y-size/2)/(1190-size)*100)+'%';
     if (painted) node.style.clipPath=petals;
   }
-  window.patternLab = (host,{src,flowers,index=0,onSelect}) => {
+  window.patternLab = (host,{src,draftSrc,flowers,index=0,onSelect}) => {
     const ui=document.createElement('div');
     ui.className='silkCompare';
     ui.innerHTML=`<style>${css}</style>
@@ -80,7 +80,7 @@
       active=i;
       const [,,,x,y]=flowers[i];
       crop(painted,src,x,y,160,true);
-      crop(draft,src,...drawings[i],false);
+      crop(draft,draftSrc,...drawings[i],false);
       draft.classList.toggle('sc-dense',i===0);
       tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
       setSplit(split);

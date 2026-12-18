@@ -5,7 +5,7 @@ const panels=[
  ['craft','工艺长卷',1055,1491],['dial','节气圆盘',842,1190],
  ['history','文献与关联图',842,1190],['tools','桑织器具',842,1190],
  ['pattern','节气纹样',843,1190],['map','桑陌经纬',842,1190],
- ['goods','文创应用',842,1190]
+ ['goods','文创应用',842,1190],['gate','微信公众号把关人',842,1190]
 ];
 const regions=[["广西",374000,"0.0"],["四川",83291,"-5.8"],["云南",75000,"+2.0"],["江苏",34207,"+2.4"],["广东",28884,"0.0"],["浙江",18395,"-2.7"],["安徽",18214,"+14.0"],["山东",15885,"-10.4"],["陕西",13518,"+9.2"],["重庆",12521,"-8.2"],["湖北",12226,"-17.4"],["江西",8561,"+5.7"],["贵州",6930,"0.0"],["河南",6733,"-4.1"],["湖南",2930,"-0.7"],["山西",1306,"+0.9"],["黑龙江",1245,"-25.0"],["海南",932,"0.0"],["甘肃",175,"0.0"],["河北",46,"0.0"]];
 const spotData=[[["桑树修枝\n（控高整形）",116,11.81,59,27,9.63],["采摘嫩叶\n（分筐盛放）",194,56.25,63,27,10.3],["蚕室\n（恒温通风）",360,54.18,62,27,10.13],["桑叶",248,139.97,42,15,12.1],["采桑篮",105,189.28,39,15,12.1],["蚕育盘\n（分龄养蚕）",366,154.65,68,27,11.13]],[["煮茧\n（软化丝胶）",169,49.88,60,27,9.8],["蚕茧\n（分拣备缫）",55,155.04,62,27,10.13],["缫丝架\n（抽丝绕绞）",260,176.05,62,27,10.13]],[["整经架\n（整理经线）",211,55.08,62,27,10.13],["织机\n（抬综走梭）",321,97.27,65,27,10.63],["穿梭",319,155.32,35,15,12.1],["双色织带\n（纹样配色）",341,190.59,68,27,11.13],["染缸\n（秋日蓝染）",211,223.6,67,27,10.97]],[["缝衣\n（穿针引线）",73,169.58,67,27,10.97],["裁衣台\n（依样裁剪）",218,279.93,71,27,11.63]]];
@@ -77,16 +77,16 @@ const entries=[
   ['立冬','《礼记·月令》','命工师令百工审五库之量。','入冬清点库藏。蚕事从田间与织机延伸到丝帛的储藏、分配与用度。',492,480,18]
  ];
 const data=[
- ['采桑篓','采下的叶子装进提篓，送回蚕室。小蚕口器细嫩，先给它们挑一些柔软的新叶。',571,193,553,281,105,120,0],
- ['蚕种纸与浴蚕桶','贴着蚕卵的纸叫蚕连。图中方纸放在桶里，画的正是古人把蚕种连纸浸洗的做法。',364,206,353,310,120,120,0],
- ['蚕匾与蚕架','木架把一层层蚕匾托起来。饲养人逐层添叶，也能看清各龄幼蚕吃叶和生长的情况。',158,214,150,302,122,169,0],
- ['蚕簇','熟蚕爬上蚕簇，找到能依附的位置，开始吐丝结茧。图中一枚枚白茧排在浅盘里。',99,442,49,569,168,115,0],
- ['手工缫丝车','找到茧面上的丝头，把几枚茧的细丝合成一股。摇动丝车，抽出的丝便一圈圈卷起来。',268,476,228,560,189,186,2],
- ['线轴','横轴架在两侧木架之间，丝线整齐地缠在上面。织造时从轴上引出丝线，才不易缠成一团。',454,485,438,583,134,161,2],
- ['植物染具','用杵把石臼中的染材捣碎，便于取出颜色。不同染材还要经过浸泡或煎煮等工序。',630,495,608,590,117,145,4],
- ['织梭','梭子两头尖，中间放着纬线。经线上下分开时，梭子带着纬线从中间穿过。',580,733,615,851,166,89,3],
- ['小花楼织机','织机把一部分经线提起，梭子从中穿过。经线按花样起落，布面上便逐行显出纹样。',294,757,258,811,322,291,3],
- ['裁布剪刀与缝衣针','沿纸样裁好衣片，再用针线把衣片缝合。若绸面有图案，还要留意衣襟两边的花纹能否对齐。',80,832,39,948,215,106,5]
+ ['采桑篓','采下的叶子装进提篓，送回蚕室。小蚕口器细嫩，先给它们挑一些柔软的新叶。',571,193,554,287,108,121,0],
+ ['蚕种纸与浴蚕桶','贴着蚕卵的纸叫蚕连。图中方纸放在桶里，画的正是古人把蚕种连纸浸洗的做法。',364,206,353,296,124,137,0],
+ ['蚕匾与蚕架','木架把一层层蚕匾托起来。饲养人逐层添叶，也能看清各龄幼蚕吃叶和生长的情况。',158,214,150,303,124,170,0],
+ ['蚕簇','熟蚕爬上蚕簇，找到能依附的位置，开始吐丝结茧。图中一枚枚白茧排在浅盘里。',99,442,44,566,172,115,0],
+ ['手工缫丝车','找到茧面上的丝头，把几枚茧的细丝合成一股。摇动丝车，抽出的丝便一圈圈卷起来。',268,470,227,562,191,163,2],
+ ['线轴与络丝架','横轴架在两侧木架之间，丝线整齐地缠在上面。织造时从轴上引出丝线，才不易缠成一团。',454,485,438,594,135,141,2],
+ ['植物染具','用杵把石臼中的染材捣碎，便于取出颜色。不同染材还要经过浸泡或煎煮等工序。',630,512,608,605,121,147,4],
+ ['织梭','梭子两头尖，中间放着纬线。经线上下分开时，梭子带着纬线从中间穿过。',568,734,601,850,170,94,3],
+ ['小花楼织机','花楼上的挽花工按花样提起经线，下方的织工踏动踏板，投梭引纬，再把纬线打紧。两人配合，花纹逐行显现。',294,757,257,811,326,289,3],
+ ['裁布剪刀与缝衣针','沿纸样裁好衣片，再用针线把衣片缝合。若绸面有图案，还要留意衣襟两边的花纹能否对齐。',69,819,58,930,185,116,5]
  ];
 const flowers=[
  ['清明','含山轧蚕花','花枝与桑叶层层环绕。组员用一朵团花，画出蚕乡清明时节祈愿丰收的热闹场面。',187,755],
@@ -95,13 +95,86 @@ const flowers=[
  ['小满','金茧引丝','一枚金色蚕茧立在纹样中央，细线向两旁展开。丝线把结茧和缫丝两道工序连在了一起。',691,495],
  ['芒种','织带结香','交错的织带围出菱形，穗子从下方垂落。对照上一幅团花，看看圆弧怎样变成了经纬线。',431,352]
  ];
-const items=[['随身小物','手提袋、眼罩、手机壳与圆徽章','桑葚在布袋正中铺开，缩到手机壳上又变成一朵掌心大小的团花。'],['家居织物','抱枕、坐垫、毛巾与杯子','团花铺满圆垫，在方枕上四角留白。同一圈花瓣，换个外轮廓就有了不同的疏密。'],['纹样贴纸','方寸之间的四款贴纸','把四个节气排进同一张方格纸，看看哪种果实、叶片和蚕茧最容易一眼辨认。'],['案头清玩','手账、方巾、折扇与挂饰','扇骨把图案分成辐射状的条带，折叠与展开时，团花也跟着聚拢、舒展。'],['纸上书信','信封、书签、手账与邮票','圆形纹样缩成信封的封缄，或印在一枚带齿孔的邮票上。'],['织锦布袋','深绿与米白两款方袋','两只包沿用同一个织带图案。换一换底色，金色线条与深绿叶片就轮流成为主角。']];
+const items=[
+ ['随身小物','帆布包、折扇、眼罩与手机壳','帆布包正中是立夏的桑葚。沿扇面从左往右看，五枚团花顺着扇骨排成一道弧。'],
+ ['家居织物','抱枕、地毯、毛巾与陶瓷杯','米白抱枕上的双蚕围着桑叶，绿色抱枕上结着桑葚。圆毯把清明团花的四方花枝铺到脚下。'],
+ ['杯与织物','马克杯、毛巾、圆毯与钥匙扣','小满的金茧印在白瓷杯上。圆毯和钥匙扣一大一小，中心都保留了芒种香囊的菱形织带。'],
+ ['笔记本','笔记本、书签与信封','深绿书脊旁的金茧居中铺开，浅色封面上的双蚕缩小一圈。书签上的团花更小，只占一指宽。'],
+ ['文具套装','手账、书签、信封与邮票','沿着绿色信封的尖角看，清明的团花成了封缄。翻到下方米色信封，花心换成了芒种的香囊。'],
+ ['帆布包','深绿与米白两款方包','深绿包面是谷雨的双蚕抱桑，米白包面是芒种的织带结香。两枚团花都嵌在方形织带边框里。'],
+ ['邮票套装','清明至芒种的五枚邮票','从左往右，底色依次为青绿、杏粉、浅蓝、淡黄和藕粉。留心看，五枚邮票的花心也随节气变化。'],
+ ['杯垫','清明至芒种的五枚杯垫','五枚团花沿着圆形杯垫的边缘展开。比较相邻两枚，看看花心的桑叶、桑葚和蚕茧怎样变换。']
+];
 
 const album=$('#album'),story=$('#story'),zoomview=$('#zoomview'),ribbon=$('#ribbon');
 const sheets=[];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
-const url=i=>'plates/'+panels[i][0]+'.png';
+// Keys are stable so that item details, zoom crops and the guide all use the same artwork.
+const readingOrder=[0,1,2,7,3,4,6,5];
+const preferenceKey='shixu-zhijin:palette';
+const queryTone=new URLSearchParams(location.search).get('theme');
+let tone='light', switching=0;
+try{if(localStorage.getItem(preferenceKey)==='dark')tone='dark'}catch{}
+if(['dark','light'].includes(queryTone))tone=queryTone;
+const asset=path=>path;
+function url(i,mode=tone){
+ if(i===8)return asset('plates/pattern-sketch.png');
+ return asset('plates/'+(mode==='dark'?'dark/':'')+panels[i][0]+'.png');
+}
+const palette=$('#palette'), toneStatus=$('#toneStatus');
+function displayPalette(){
+ const dark=tone==='dark';
+ document.documentElement.dataset.tone=tone;
+ document.querySelector('meta[name="theme-color"]').content=dark?'#102624':'#35473e';
+ for(const b of document.querySelectorAll('.toneButton')){
+  b.setAttribute('aria-pressed',String(dark));
+  b.title=dark?'切换到浅色宣纸版':'切换到深色墨青版';
+  b.setAttribute('aria-label',b.title);
+  b.querySelector('span').textContent=dark?'浅色':'深色';
+ }
+}
+function refreshPanel(s){
+ s.image.src=url(s.id);
+ s.image.dataset.tone=tone;
+}
+async function switchPalette(){
+ const target=tone==='dark'?'light':'dark';
+ if(switching){switching=0;document.body.removeAttribute('data-loading');return}
+ const request=switching=performance.now()||1;
+ document.body.dataset.loading=target;
+ const panes=sheets.filter(s=>{const b=s.node.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight});
+ const leading=album.open?sheets:panes;
+ const cached=leading.map(s=>{const img=new Image();img.src=url(s.id,target);return img});
+ try{
+  await Promise.all(cached.map(img=>img.decode()));
+ }catch{
+  if(switching===request){
+   toneStatus.textContent='展板加载失败，请检查资源后重试';
+   switching=0;document.body.removeAttribute('data-loading');
+  }
+  return;
+ }
+ if(switching!==request)return;
+ switching=0;document.body.removeAttribute('data-loading');
+ hideTip();tone=target;displayPalette();
+ try{localStorage.setItem(preferenceKey,tone)}catch{}
+ if(queryTone){
+  try{const u=new URL(location.href);u.searchParams.set('theme',tone);history.replaceState(null,'',u)}catch{}
+ }
+ for(const s of sheets){
+  if(active.has(s)||panes.includes(s)||s.id===zoomBoard&&zoomview.open)refreshPanel(s);
+  else if(s.image.dataset.tone!==tone){s.image.removeAttribute('src');preload.observe(s.node)}
+  if(s.ctx)s.ctx.clearRect(0,0,s.width,s.height);
+ }
+ if(album.open)document.querySelectorAll('#grid img').forEach((n,k)=>n.src=url(readingOrder[k]));
+ if(zoomview.open)large.src=url(zoomBoard);
+ toneStatus.textContent=tone==='dark'?'已切换到墨青深色版':'已切换到宣纸浅色版';
+ if(!reduced.matches)for(const s of panes)s.image.animate([{opacity:.7},{opacity:1}],{duration:260,easing:'ease-out'});
+ restart();
+}
+for(const b of document.querySelectorAll('.toneButton'))b.addEventListener('click',switchPalette);
+displayPalette();
 let page=0,w,h,area;
 function button(label,fn){
  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;
@@ -208,7 +281,7 @@ function craft(n){
 function toolsNote(i){
  const [name,desc,,,l,t,a,b,s]=data[i];
  const art=crop(3,l-4,t-4,a+8,b+8);
- const actions=[seeStep(s),s===3?handsOn:['猜一猜器具',quiz],['下一件器具 →',()=>toolsNote((i+1)%10),'swap']];
+ const actions=[seeStep(s),...toolDates[i].map(seeTerm),s===3?handsOn:['猜一猜器具',quiz],['下一件器具 →',()=>toolsNote((i+1)%10),'swap']];
  show('桑织器具　·　'+(i+1)+' / 10',name,'',actions,null,host=>{
  host.append(snippet(art,'用于'+stages[s][0],desc),picker(data.map(d=>d[0]),i,toolsNote,'choices equipment'));
  });
@@ -226,10 +299,10 @@ function flower(i){
  function choose(j){
  const [season,label,txt]=flowers[j];
  $('#headline').textContent=season+' · '+label;description.textContent=txt;
- i=j;linkButtons([seeTerm(j+4),['看文创应用',()=>item([1,2,0,3,5][j],[2,0,0,0,1][j])],handsOn]);
+ i=j;linkButtons([seeTerm(j+4),['看文创应用',()=>item([1,3,0,3,5][j],[2,1,0,0,1][j])],handsOn]);
  }
  choose(i);
- return window.patternLab(frame,{src:url(4),flowers,index:i,onSelect:choose});
+ return window.patternLab(frame,{src:url(4),draftSrc:url(8),flowers,index:i,onSelect:choose});
  },'motif');
 }
 function city(n){
@@ -239,21 +312,37 @@ function city(n){
  },'atlas');
 }
 
+// [motif index, centre x, centre y, radius, caption] in plate coordinates.
 const productsWithArt=[
- [[2,151,341,69,'手提袋'],[1,146,444,35,'手机壳'],[3,224,439,34,'圆徽章'],[4,294,414,61,'眼罩']],
- [[1,538,271,65,'米色抱枕'],[2,681,275,64,'绿色抱枕'],[0,620,426,80,'圆垫'],[3,768,439,39,'杯子'],[4,456,386,41,'毛巾']],
- [[1,88,555,33,'左上贴纸'],[2,143,535,33,'右上贴纸'],[3,168,589,33,'右下贴纸'],[4,102,607,33,'左下贴纸']],
- [[3,468,606,57,'手账'],[1,676,608,63,'方巾'],[4,673,857,55,'挂饰'],[0,390,835,25,'折扇左端'],[2,544,833,25,'折扇右端']],
- [[1,194,969,57,'手账'],[2,87,1056,36,'书签'],[0,378,995,34,'信封'],[4,407,1080,28,'卡片']],
- [[1,549,1077,69,'深绿布袋'],[4,733,1082,68,'米白布袋']]
+ [[2,152,343,67,'帆布包'],[1,145,436,35,'手机壳'],[3,222,438,30,'圆徽章'],[4,287,404,44,'眼罩'],
+  [0,281,332,18,'折扇左端'],[1,319,325,18,'折扇左侧'],[3,359,332,18,'折扇中央'],[4,390,357,18,'折扇右侧'],[2,408,390,18,'折扇右端']],
+ [[1,530,633,67,'米色抱枕'],[2,662,631,61,'绿色抱枕'],[0,599,756,71,'圆形地毯'],[3,750,792,33,'陶瓷杯'],[4,446,736,36,'上层毛巾'],[3,473,802,36,'下层毛巾']],
+ [[3,120,762,39,'白色马克杯'],[1,199,745,41,'后排马克杯'],[4,284,657,87,'圆形地毯'],[4,361,568,34,'钥匙扣'],[0,202,543,42,'清明毛巾'],[2,145,603,40,'立夏毛巾']],
+ [[3,532,329,63,'深绿书脊笔记本'],[1,672,321,36,'浅色笔记本'],[0,770,278,16,'信封'],[0,748,336,16,'书签']],
+ [[1,188,956,46,'手账'],[2,90,1037,27,'书签'],[0,371,982,33,'深绿信封'],[4,396,1064,33,'米色信封'],
+  [3,162,1120,20,'金茧徽章'],[0,204,1103,20,'蚕花徽章'],[1,243,1120,20,'双蚕徽章'],
+  [1,295,1076,18,'左上邮票'],[2,337,1081,18,'右上邮票'],[4,290,1118,18,'左下邮票'],[3,331,1125,18,'右下邮票']],
+ [[1,552,1075,58,'深绿帆布包'],[4,731,1076,58,'米白帆布包']],
+ [314,428,542,656,771].map((x,i)=>[i,x,180,42,'邮票']),
+ [484,559,634,709,784].map((x,i)=>[i,x,482,32,'杯垫'])
 ];
+const darkProducts=productsWithArt.slice();
+darkProducts[3]=[[3,548,336,60,'深绿书脊笔记本'],[1,681,326,35,'浅色笔记本'],[0,775,287,16,'信封'],[0,754,341,16,'书签']];
+darkProducts[6]=[320,432,545,658,771].map((x,i)=>[i,x,181,42,'邮票']);
+const currentProducts=()=>tone==='dark'?darkProducts:productsWithArt;
 function item(i,choice=0){
- const [title,sub,text]=items[i],group=productsWithArt[i];
+ const [title,sub,text]=items[i],group=currentProducts()[i];
  const [x,y,a,b]=productRects[i];
- show('文创应用　·　'+(i+1)+' / 6',title,'',[],null,host=>{
+ show('文创应用　·　'+(i+1)+' / '+items.length,title,'',[],null,host=>{
  const nav=picker(items.map(row=>row[0]),i,k=>item(k),'choices products');
- [...nav.children].forEach((b,k)=>b.prepend(crop(6,...productRects[k])));
+ nav.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';
+ [...nav.children].forEach((b,k)=>{
+ const [,cx,cy,r]=currentProducts()[k][0],size=r*2.4;
+ const thumb=crop(6,cx-size/2,cy-size/2,size,size);
+ thumb.style.width='min(100%,46px)';b.prepend(thumb);
+ });
  const preview=crop(6,x,y,a,b);preview.classList.add('productHero');
+ preview.style.width='min(100%,'+Math.min(69,43*a/b)+'vh)';
  const legend=element('div','productLegend'),label=element('b','');
  label.setAttribute('aria-live','polite');
  legend.append(label,element('span','','点图中纹样切换'));
@@ -333,7 +422,7 @@ function cloudMotion(s,t){
  const [str,x,y,a,b,size,vertical,color]=keywords[i];
  const x0=x+775,y0=y+199,dt=k>=0?1:Math.sin((ticks%1)*Math.PI);
  c.save();c.lineCap='round';c.lineWidth=1.35;
- c.globalAlpha=dt;c.strokeStyle=wordColors[color];c.beginPath();
+ c.globalAlpha=dt;c.strokeStyle=tone==='dark'?'#ebc381':wordColors[color];c.beginPath();
  const xx=vertical?x0+a+.45:x0+1,yy=vertical?y0+1:y0+b+.4;
  const endX=vertical?xx:xx+(a-2)*dt,endY=vertical?yy+(b-2)*dt:yy;
  c.moveTo(xx,yy);c.lineTo(endX,endY);c.stroke();bead(c,endX,endY,t,1.6);c.restore();
@@ -345,7 +434,9 @@ function studio(){
  ['转动节气盘','查二十四节气',1,[51,248,739,739],()=>term(5)],
  ['识器具','看图认器具',3,[601,801,196,196],quiz],
  ['团花对照','滑看线稿与设色',4,[603,407,176,176],()=>flower(3)],
- ['比一比产量','选两地看差别',5,[286,492,243,243],()=>city(0)]
+ ['比一比产量','选两地看差别',5,[286,492,243,243],()=>city(0)],
+ ['看公众号','从小满看共现',7,[212,256,340,340],()=>gateNetwork(0,13)],
+ ['拆看团花','拖动分合七层纹样',4,[240,440,350,350],ringsLab]
  ];
  show('时序织锦　·　长卷互动','动手体验','',[],null,host=>{
  const nav=element('div','labTiles');
@@ -392,7 +483,7 @@ function term(n){
  const dial=element('div','calendarWheel');
  const needle=element('div','sector');
  const face=element('div','hub');
- dial.append(crop(1,55.7,252.5,730,730),needle,face);
+ dial.append(crop(1,55.7,242.5,730,730),needle,face);
  dial.setAttribute('role','slider');dial.tabIndex=0;
  dial.setAttribute('aria-label','转动查看节气');dial.setAttribute('aria-valuemin','1');dial.setAttribute('aria-valuemax','24');
  const right=element('div','seasonInfo'),title=element('strong',''),para=element('p',''),a=element('a','');
@@ -440,7 +531,7 @@ function sectorAt(dx,dy){return Math.floor(((Math.atan2(dx,-dy)+Math.PI*2)%(Math
 function dialUI(s){
  const face=element('div','dialHub');
  face.hidden=true;s.node.append(face);
- const pointAt=e=>{const {x,y}=point(s,e),dx=x-420.7,dy=y-617.5;
+ const pointAt=e=>{const {x,y}=point(s,e),dx=x-420.7,dy=y-607.5;
  return [Math.hypot(dx,dy),sectorAt(dx,dy)]};
  let start=null,dragged=false,until=0;
  function preview(e){
@@ -564,7 +655,7 @@ function highlight(s,hit,e,keyboard=false){
  const id=s.id;
  if(guidedIndex<0&&hit.dataset.stage)drawThread(+hit.dataset.stage);
  const idx=terms.findIndex(t=>t.name===label);
- let note=hit.dataset.hint||(idx>=0?terms[idx].title:['点开细看','沿圆盘转动','读蚕事原文','看用途与工序','拖动对照彩稿与线稿','选两地比较产量','看纹样怎样用在实物上','跟着关键词看展'][id]);
+ let note=hit.dataset.hint||(idx>=0?terms[idx].title:['点开细看','沿圆盘转动','读蚕事原文','看用途与工序','拖动对照彩稿与线稿','选两地比较产量','看纹样怎样用在实物上','看公众号的选题和发文分布'][id]);
  if(id===1||id===5&&animate&&!hit.dataset.hint)return;
  hoverTarget=hit;
  const rect=hit.getBoundingClientRect(),x=keyboard?rect.x+rect.width*.5:e.clientX,y=keyboard?rect.y:e.clientY;
@@ -688,8 +779,270 @@ function readHistoric(i){
   range.oninput=()=>{z=range.valueAsNumber;draw()};
   photo.onload=()=>{original.style.aspectRatio=photo.naturalWidth+'/'+photo.naturalHeight;draw()};
   photo.onerror=()=>{pair.textContent='图片载入失败，可通过下方馆藏链接查看原件。';scale.hidden=true};
-  photo.src=cropImage.src=historicImages[i];draw();
+  photo.src=cropImage.src=asset(historicImages[i]);draw();
  },'historic');
+}
+// 微信公众号把关人 · Figma 486:6 / 646:1018. Coordinates use the 842 × 1190 artwork.
+const gateTopics=[
+ ['时令与自然节律',424,359,27],['蚕桑生产与生活',270,430,32],['传统桑织工艺',445,432,25],
+ ['教育与公众参与',301,463,29],['民俗与地方文化',175,445,27],['非遗传承人',421,480,26],['当代创新与传播',638,388,28]
+];
+// Named nodes and their connections in 547:618, in the same order as the topic legend below.
+const gateWords=[
+ ["丝绸工艺",788,348,7,[0,2,6]],
+ ["丝绸文化",548,454,9,[0,1,2,3,6]],
+ ["二十四节气",635,433,12,[0,2,5,6]],
+ ["亲子参与",156,493,9,[1,2,3,4]],
+ ["亲子活动",366,367,9,[0,1,3,4,5,6]],
+ ["传统工艺",393,556,12,[1,2,3]],
+ ["传统文化传播",776,417,11,[0,2,6]],
+ ["公众参与",261,538,10,[1,2,3,4,5]],
+ ["养蚕活动",243,496,9,[1,2,3,4]],
+ ["养蚕织造",488,559,12,[1,2]],
+ ["南宋蚕织图",350,579,7,[1,2]],
+ ["博物馆教育",180,289,7,[1,2,3]],
+ ["地方文化",42,411,11,[0,1,4]],
+ ["小满节气",387,407,15,[0,1,2,3,4,5,6]],
+ ["文化体验",111,449,9,[0,1,3,4,5]],
+ ["新丝文化",795,471,7,[0,2,6]],
+ ["时令文化",544,298,14,[0,2]],
+ ["清明节气",276,378,10,[0,1,2,3,4]],
+ ["社会教育",564,549,7,[2,3,5]],
+ ["纺织体验",85,296,7,[1,2,3]],
+ ["耕织图",672,316,7,[0,2,6]],
+ ["节气文化",508,403,11,[0,1,2,3,5,6]],
+ ["节气诗词",387,298,12,[0]],
+ ["蚕俗文化",162,549,11,[1,3,4,5]],
+ ["蚕宝宝",210,425,10,[1,2,3,4]],
+ ["蚕桑文化",312,330,13,[0,1,2,3]],
+ ["蚕桑民俗",69,357,15,[0,1,4]],
+ ["蚕桑生产",246,327,8,[0,1,2,4]],
+ ["蚕花庙会",173,375,9,[0,1,3,4]],
+ ["行业动态",616,534,4,[1,2,5,6]],
+ ["非遗体验",79,547,8,[1,3,4,5]],
+ ["非遗保护",738,534,13,[1,2,5,6]],
+ ["非遗技艺",378,448,12,[0,1,2,3,4,5]],
+ ["非遗时装秀",578,351,6,[0,3,5,6]]
+];
+// The 70 article marks in 584:1436 grouped by the four time intervals in 584:1445.
+const gateCounts=[[1,1,0,1],[2,0,0,1],[2,0,1,5],[7,0,3,0],[1,4,17,7],[0,0,0,2],[1,0,1,0],[1,2,0,2],[0,0,0,1],[1,1,0,0],[0,0,1,1],[0,1,2,0]];
+const gatePeriods=['前段','中前段','中后段','后段'];
+const gateTotal=row=>row.reduce((n,v)=>n+v,0);
+const gateMonths=gateCounts.map(gateTotal);
+const gateMonthY=i=>725.5+39.5*i;
+// 607:3. Inner band, then printed bar labels. Missing bars have no displayed value.
+const gateSources=[
+ ['博物馆及文化机构',44.3,[12.9,21.5,14,21.5,16.1,9.7,4.3]],
+ ['新闻媒体及科普账号',15.7,[32.3,22.6,19.4,3.2,6.5,6.5,9.7]],
+ ['政府及文旅机构',10,[26.7,40,null,6.7,20,6.7,null]],
+ ['高校与科研机构',2.9,[null,20,40,null,null,20,20]],
+ ['个人创作者',21.4,[31.6,21.1,28.9,5.3,2.6,5.3,5.3]],
+ ['非遗保护机构',5.7,[66.7,null,null,null,null,33.3,null]]
+];
+function gate(){
+ region(20,124,802,84,'微信公众号如何选题',()=>show('微信公众号把关人','谁在讲述蚕桑文化？','公众号编辑会选择报道哪些节气、介绍哪些工序。沿着“小满节气”的连线，既能找到“蚕桑生产与生活”，也能找到“教育与公众参与”。再对照月份和公众号类型，看看这些选题怎样分布。',[
+  ['从小满看共现',()=>gateNetwork(0,13),'primary'],['逐月看文章',()=>gateMonth(4)],['比较生产主体',()=>gateCross(0)]
+ ]),'从关键词、时间和生产主体读图');
+ region(20,218,506,40,'节气与桑蚕丝织共现网络',()=>gateNetwork(0),'选择主题或关键词，沿连线阅读');
+ gateTopics.forEach(([name,x,y,r],i)=>{
+  const size=2*r+4;
+  const hit=region(x-size/2,y-size/2,size,size,name,()=>gateNetwork(i),'查看与之相连的关键词');
+  hit.dataset.gateTopic=i;hit.classList.add('gateNode');
+ });
+ gateWords.forEach(([name,x,y,r,ids],i)=>{
+  const d=Math.max(34,r*2+7);
+  const hit=region(x-d/2,y-d/2,d,d,name,()=>gateNetwork(ids[0],i),'关联 '+ids.length+' 个主题');
+  hit.dataset.gateWord=i;hit.classList.add('gateNode');
+ });
+ region(19,602,294,102,'微信公众号文章传播的月度分布',()=>gateMonth(4),'逐月查看 70 篇文章的分布');
+ gateMonths.forEach((n,i)=>{
+  const hit=region(17,gateMonthY(i)-19.75,298,39.5,(i+1)+'月 · '+n+' 篇',()=>gateMonth(i),'按月内四个时段查看');
+  hit.dataset.gateMonth=i;
+ });
+ region(326,602,500,64,'内容生产主体与文章主题交叉分布',()=>gateCross(0),'比较六类公众号的选题');
+ const bands=[
+  [[733,922,106,107],[670,693,170,229]],
+  [[660,972,72,81],[450,800,219,118]],
+  [[607,998,53,68],[359,881,113,58],[472,918,132,50]],
+  [[607,1066,76,41],[342,949,130,60],[472,977,93,58]],
+  [[590,1107,95,51],[411,1044,178,118]],
+  [[591,1158,95,32],[307,1163,283,27]]
+ ];
+ gateSources.forEach(([name,pct],i)=>bands[i].forEach((bounds,j)=>{
+  const hit=region(...bounds,name,()=>gateCross(i),'占比 '+pct+'% · 查看选题分布');
+  if(j)hit.tabIndex=-1;
+  hit.dataset.gateSource=i;
+ }));
+ region(711,1055,129,126,'按文章主题比较',()=>gateCross(0,true),'查看同一主题在六类主体中的占比');
+}
+function gateNetwork(topic,word=-1){
+ show('微信公众号 · 共现网络','沿着关键词看选题','',[
+  ['比较各类主体',()=>gateCross(topic,true)],['查看月度分布',()=>gateMonth(4)]
+ ],null,host=>{
+  const label=element('p','gateLead'),links=element('div','choices gateLinks');
+  label.setAttribute('aria-live','polite');
+  const nav=picker(gateTopics.map(t=>t[0]),topic,i=>{topic=i;word=-1;draw()},'choices gateTopics');
+  function draw(){
+   const current=gateWords[word];
+   [...nav.children].forEach((b,i)=>{
+    b.setAttribute('aria-pressed',i===topic);
+    b.classList.toggle('connected',!!current?.[4].includes(i));
+   });
+   const ids=gateWords.map((w,i)=>i).filter(i=>gateWords[i][4].includes(topic));
+   label.textContent=current?'「'+current[0]+'」连接的主题有'+current[4].map(i=>gateTopics[i][0]).join('、')+'。':gateTopics[topic][0]+'连接了 '+ids.length+' 个关键词。点选一个词，查看它还连接哪些主题。';
+   links.replaceChildren(...ids.map(i=>{
+    const b=button(gateWords[i][0],()=>{
+     word=word===i?-1:i;draw();links.children[ids.indexOf(i)].focus({preventScroll:true});
+    });
+    b.setAttribute('aria-pressed',word===i);return b;
+   }));
+  }
+  host.append(nav,label,links);draw();
+ },'gate');
+}
+function gateBars(rows,format,max=100){
+ const list=element('div','gateBars');
+ rows.forEach(([label,n],i)=>{
+  const line=element('div',''),track=element('span',''),fill=element('i','');
+  fill.style.width=(n==null?0:100*n/max)+'%';
+  track.append(fill);
+  line.append(element('span','',label),track,element('b','',n==null?'—':format(n)));list.append(line);
+ });
+ return list;
+}
+function gateMonth(index){
+ const total=gateTotal(gateMonths);
+ show('微信公众号 · 月度分布','文章集中在哪些月份？','',[
+  ['看共现网络',()=>gateNetwork(0)],['比较生产主体',()=>gateCross(0)]
+ ],null,host=>{
+  const lead=element('p','gateLead'),chart=element('div','');
+  lead.setAttribute('aria-live','polite');
+  const nav=picker(gateMonths.map((n,i)=>(i+1)+'月'),index,selectMonth,'choices gateMonths');
+  [...nav.children].forEach((b,i)=>{
+   b.append(element('b','',gateMonths[i]+' 篇'));
+   b.style.setProperty('--share',100*gateMonths[i]/Math.max(...gateMonths)+'%');
+  });
+  function selectMonth(i){
+   index=i;
+   [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+   lead.textContent=(i+1)+' 月有 '+gateMonths[i]+' 篇，占全部 '+total+' 篇的 '+(100*gateMonths[i]/total).toFixed(1)+'%。';
+   chart.replaceChildren(gateBars(gatePeriods.map((period,j)=>[period,gateCounts[i][j]]),n=>n+' 篇',Math.max(...gateCounts.flat())));
+  }
+  host.append(nav,lead,chart,element('p','citation','每个散点代表一篇文章。月内四个时段按原图划分，条形长度用同一刻度，方便跨月对照。'));
+  selectMonth(index);
+ },'gate');
+}
+function gateCross(index,byTopic=false){
+ let topic=byTopic?index:0,source=byTopic?0:index;
+ show('微信公众号 · 主题交叉分布','谁在关注哪些主题？','',[
+  ['看共现网络',()=>gateNetwork(topic)],['逐月看文章',()=>gateMonth(4)]
+ ],null,host=>{
+  const lead=element('p','gateLead'),selection=element('div',''),chart=element('div','');
+  lead.setAttribute('aria-live','polite');
+  const modes=picker(['按生产主体','按文章主题'],Number(byTopic),i=>{byTopic=!!i;build()},'choices gateModes');
+  function build(){
+   [...modes.children].forEach((b,i)=>b.setAttribute('aria-pressed',!!i===byTopic));
+   const nav=picker((byTopic?gateTopics:gateSources).map(r=>r[0]),byTopic?topic:source,i=>{if(byTopic)topic=i;else source=i;draw()},'choices gateTopics');
+   function draw(){
+    [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(byTopic?topic:source)));
+    const [name,share,values]=gateSources[source];
+    lead.textContent=byTopic?'「'+gateTopics[topic][0]+'」在各类主体中的主题占比':name+' · 内圈占比 '+share+'%';
+    const rows=byTopic?gateSources.map(s=>[s[0],s[2][topic]]):gateTopics.map((t,i)=>[t[0],values[i]]);
+    chart.replaceChildren(gateBars(rows,n=>n.toFixed(1)+'%'));
+   }
+   selection.replaceChildren(nav);draw();
+  }
+  host.append(modes,selection,lead,chart,element('p','citation','条形表示该类主体的文章主题占比。“—”表示原图未标数值。各项按原图保留一位小数。'));
+  build();
+ },'gate');
+}
+function gateMotion(s,t){
+ const c=s.ctx,hit=s.over?.dataset;
+ const pulse=.5+.5*Math.sin(2.5*t);
+ c.save();
+ c.strokeStyle=tone==='dark'?'#f7da88':'#905721';
+ c.lineWidth=1.45;
+ function ring([,x,y,r],strength){
+  c.globalAlpha=strength;c.beginPath();c.arc(x,y,r+2.5+pulse*2,0,tau);c.stroke();
+ }
+ if(hit?.gateWord!=null){
+  const w=gateWords[+hit.gateWord];ring(w,.96);
+  w[4].forEach(i=>ring(gateTopics[i],.58));
+ }else if(hit?.gateTopic!=null){
+  const k=+hit.gateTopic;ring(gateTopics[k],.9);
+  for(const w of gateWords)if(w[4].includes(k))ring(w,.47);
+ }else if(hit?.gateMonth!=null){
+  const i=+hit.gateMonth;
+  gateCounts[i].forEach((n,j)=>{
+   if(n)ring([null,[86,156,225,294][j],gateMonthY(i),6+Math.sqrt(n)*2.45],.76);
+  });
+ }else if(!hit){
+  const f=t/3;
+  ring(gateTopics[Math.floor(f)%gateTopics.length],.50*Math.sin(Math.PI*(f%1)));
+ }
+ c.restore();
+}
+// Source layers from the Figma motion page, keyed to the 32 second timeline.
+function motionLayers(s){
+ const add=(id,src,x,y,a,b)=>{
+  const m=element(src?'img':'span','figTrack track-'+id);
+  m.setAttribute('aria-hidden','true');
+  if(src){m.alt='';m.src=asset('assets/motion/'+src+'.svg');m.draggable=false}
+  m.style.cssText='left:'+x/s.width*100+'%;top:'+y/s.height*100+'%;width:'+a/s.width*100+'%;height:'+b/s.height*100+'%';
+  s.node.insertBefore(m,s.canvas);
+ };
+ if(s.id===1){add('685-2','outer',63.7,250.5,714,714);add('685-15','inner',99.7,286.5,642,642)}
+ if(s.id===3){add('658-37','wheel1',300.5,569.5,31,31);add('658-46','wheel2',296,565,40,40)}
+ if([1,2,3,4,6,7].includes(s.id))add('659-2',null,22,108.9,120,1.25);
+}
+// Preserve the labels and motifs outside the round embroidered medallions.
+function spinFlowers(s,t){
+ if(tone!=='dark')return;
+ const c=s.ctx,phase=t%32,q=clamp((phase-6)/24,0,1);
+ if(!q)return;
+ const strength=Math.min(1,(32-phase)/2);
+ for(const [cx,cy,dir] of [[187,755,-1],[431,894,1],[691,763,-1],[691,495,1],[431,353,1]]){
+  if(s.pointer&&Math.hypot(cx-s.pointer.x,cy-s.pointer.y)<85)continue;
+  c.save();c.beginPath();c.arc(cx,cy,58,0,tau);c.clip();c.translate(cx,cy);
+  c.rotate(dir*1.256637*q);c.globalAlpha=strength;
+  c.drawImage(s.image,(cx-60)*2,(cy-60)*2,240,240,-60,-60,120,120);c.restore();
+ }
+}
+const partsOfRing=[
+ ['花心底纹',115.469,530.5,726.5,'677-3568'],['卷枝环',195.492,485,686,'677-3563'],
+ ['花瓣边饰',369.565,451.5,643.5,'677-3558'],['叶果外环',333.247,400,575,'677-3538'],
+ ['细叶环',337.945,377.5,549.5,'677-3543'],['花茧环',277.087,359,531,'677-3548'],['金茧纹',101.455,318.5,487.5,'677-3553']
+];
+function ringsLab(){
+ show('五节蚕纹　·　设计结构','拆看一朵团花','', [['看五种团花',()=>flower(0)],['在原图中看',()=>{story.close();select(4);focusOn(420,600,440,435)},'exit']],null,host=>{
+  const viewer=element('div','ringViewer'),stack=element('div','ringStack'),tools=element('div','ringTools');
+  const slider=element('input',''),readout=element('output',''),caption=element('div','ringCaption');
+  const layers=partsOfRing.map(([label,size,x,y,id],index)=>{
+   const layer=element('div','ringPlane'),pic=new Image();pic.className='track-'+id;pic.draggable=false;
+   pic.src=asset('assets/motion/ring'+index+'.png');pic.alt=label;
+   layer.style.width=size/4.8+'%';layer.append(pic);stack.append(layer);return layer;
+  });
+  let still=!animate,choice=-1;
+  const pause=button('',()=>{still=!still;state()});
+  const state=()=>{stack.classList.toggle('still',still);pause.textContent=still?'旋转':'暂停';pause.setAttribute('aria-pressed',String(!still))};
+  state();slider.type='range';slider.min=0;slider.max=100;slider.value=85;
+  slider.setAttribute('aria-label','团花分层距离');
+  tools.append(element('span','','合拢'),slider,element('span','','展开'),pause);
+  const list=picker(['全貌',...partsOfRing.map(p=>p[0])],0,k=>{choice=k-1;display()},'choices ringList');
+  function display(){
+   const f=slider.valueAsNumber/100;
+   [...list.children].forEach((e,k)=>e.setAttribute('aria-pressed',k===choice+1));
+   layers.forEach((l,k)=>{
+    const [,size,x,y]=partsOfRing[k],solo=k===choice;
+    l.style.left=(50+(solo?0:(x-423)/4.8*f))+'%';l.style.top=(50+(solo?0:(y-605)/3.85*f))+'%';
+    l.style.opacity=choice<0||solo?1:.065;l.style.zIndex=solo?9:k;
+    l.style.transform=solo?'translate(-50%,-50%) scale('+(307/size)+')':'translate(-50%,-50%) rotate('+(-35*f)+'deg) scaleY('+(1-.505*f)+')';
+   });
+   readout.textContent=choice<0?'拖动滑杆收拢纹样，点选下方图层单独看。':partsOfRing[choice][0]+'　·　第 '+(choice+1)+' 层，共七层';
+  }
+  slider.oninput=()=>{choice=-1;display()};display();
+  caption.append(readout);viewer.append(stack,caption,tools,list);host.append(viewer);
+ },'rings');
 }
 function first(){
  region(772,157,258,226,'桑蚕丝织关键词',keywordList,'挑一个词看它的故事');
@@ -726,62 +1079,197 @@ function first(){
  region(775,1368,253,21,'查阅明代织绣馆藏',()=>readHistoric(0),'原件与局部对照');
 }
 function dial(){
- region(20,137,804,73,'设计概述',overview);
+ region(20,137,804,73,'设计概述',()=>show('二十四节气圆盘图','设计说明',"作品以微信公众号平台中与二十四节气和桑蚕丝织相关的文章为主要信息来源，结合传统农书、古籍及相关历史文献，梳理二十四节气与桑园物候、蚕桑生产、缫丝织造、传统习俗及地域文化之间的联系。设计以二十四节气为时间线索，串联起桑蚕丝织的生产活动与传统文化，呈现桑蚕丝织文化随季节更迭而展开的生产与生活内容，展现中国传统丝织文化与自然节律之间的深层联系。",[['转动节气盘',()=>term(0)],['看公众号文章',()=>gateNetwork(0)]]));
  terms.forEach(({name},i)=>{
   const a=(i+.5)*Math.PI/12;
-  region(420.7+342*Math.sin(a)-27,617.5-342*Math.cos(a)-27,54,54,name,()=>term(i));
+  region(420.7+342*Math.sin(a)-27,607.5-342*Math.cos(a)-27,54,54,name,()=>term(i));
   region(108+i*29.65,1065,29.65,105,name,()=>term(i));
  });
  area.addEventListener('click',dialClick);
 }
 function dialClick(e){
  select(1);if(e.target!==area)return;
- const b=area.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*w-420.7,y=(e.clientY-b.top)/b.height*h-617.5;
+ const b=area.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*w-420.7,y=(e.clientY-b.top)/b.height*h-607.5;
  if(Math.hypot(x,y)<=365)term(Math.hypot(x,y)<30?0:sectorAt(x,y));
 }
 function books(){
  const figures=[[374,217,123,89],[522,215,117,90],[655,135,153,166],[363,340,134,94],[153,336,136,112],[36,352,115,162],[217,448,153,87],[412,417,160,117]];
  entries.forEach(([name,book],i)=>region(...figures[i],name+' · 图解',()=>reading(i),book));
  entries.forEach(([name,book,quote,note,x,y],i)=>region(x-37,y-19,74,38,name+' · '+book,()=>reading(i),quote));
+ const timeline=[["立春",323,179],["芒种",262,303],["夏至",214,303],["小暑",34,369],["大暑",26,392],["立秋",41,447],["处暑",64,494],["雨水",383,179],["惊蛰",444,179],["春分",504,179],["清明",559,180],["谷雨",781,242],["立夏",637,302],["小满",450,302],["白露",316,494],["秋分",354,494],["寒露",393,494],["霜降",433,494],["立冬",471,494],["小雪",650,494],["大雪",685,494],["冬至",720,494],["小寒",754,494],["大寒",789,494]];
+ for(const [name,x,y] of timeline){
+  const i=terms.findIndex(t=>t.name===name),j=entries.findIndex(e=>e[0]===name);
+  region(x-2,y-3,33,22,name+' · 节气时序',()=>j<0?term(i):reading(j));
+ }
  terms.forEach(({name},i)=>region(20,602+i*23.69,209,23.4,name,()=>term(i)));
  region(230,580,590,585,'细看桑蚕丝织多维关联图',()=>focusOn(420,870,824,596),'点主题看相关节气');
- const ys=[634,706,772,874,937,1004,1044,1088,1136];
+ const edgeTopics=[0,1,2,4,5,3,6];
+ [631,711,789,868,946,1044,1138].forEach((y,k)=>{const i=edgeTopics[k];region(723,y-21,101,42,gateTopics[i][0],()=>gateNetwork(i),'追踪公众号里的关联关键词')});
+ const ys=[629,697,762,867,929,993,1035,1076,1121];
  themesOfSilk.forEach(([name,ids],k)=>region(529,ys[k]-18,69,36,name,()=>topic(k),'查阅相关的 '+ids.length+' 则蚕事'));
 }
+const toolDates=[[4],[5],[5,6],[6],[7],[8,9],[12,15],[14],[16],[18,19]];
 function tools(){
- region(26,137,625,45,'识器具',quiz,'看图猜器具');
+ region(21,118,567,46,'识器具',quiz,'看图猜器具');
+ const notes=[[591,188,108,99],[379,217,135,92],[181,207,131,104],[117,468,125,93],[286,474,132,94],[473,493,122,91],[652,532,127,117],[593,764,116,96],[309,752,149,77],[88,822,139,109]];
  data.forEach(([name,desc,x,y,l,t,a,b,s],i)=>{
- const more=()=>toolsNote(i);
- region(l,t,a,b,name,more);region(x-12,y,25,92,name,more);
+  const more=()=>toolsNote(i);
+  for(const rect of [[l,t,a,b],[x-13,y,26,94],notes[i]])region(...rect,name,more,'查看用途和对应节气').dataset.tool=i;
+ });
+ region(278,317,74,103,'蚕匾与横挡',()=>toolsNote(2),'查看蚕架结构').dataset.tool=2;
+ region(480,350,85,106,'浴蚕知识卡片',()=>toolsNote(1),'看谷雨浴蚕').dataset.tool=1;
+ region(100,724,179,83,'缫丝车结构',()=>focusOn(193,747,195,132),'放大查看缫丝盘与手摇柄');
+ region(582,991,234,172,'小花楼织机结构',()=>focusOn(700,1077,253,185),'放大查看经轴与踏板');
+ region(21,1050,239,112,'双人花楼织造',()=>toolsNote(8),'了解挽花工与织工如何配合').dataset.tool=8;
+ region(269,1100,304,61,'织机操作原理',weave,'亲手织一寸锦');
+ region(21,173,114,256,'器具功能分类',()=>focusOn(80,301,132,277),'放大阅读分类表');
+ region(715,136,104,370,'耕织图时间表',()=>focusOn(767,322,125,395),'放大阅读历代耕织图');
+}
+// The new plate repeats the five seasons in the motif key, the matrix and the Sankey diagram.
+const flowerKeys=flowers.flatMap((_,i)=>[
+ [i,[530,591,653,715,777][i],980,43,55,'团花母题谱'],
+ [i,52+58.4*i,969,58.4,198,'文化语义与纹样映射矩阵'],
+ [i,[367,457,575,672,778][i],1053,[46,75,43,49,42][i],29,'桑基图']
+]);
+function design(){
+ region(256,457,322,297,'团花结构',ringsLab,'拖动查看七层纹样');
+ region(23,126,335,169,'纹样来源',()=>focusOn(191,210,350,180),'查看四件纹样参考');
+ region(23,300,211,144,'纹样设计概述',()=>flower(0),'五组团花对照');
+ region(372,139,201,61,'轧蚕花民俗',()=>flower(0));
+ region(575,135,244,218,'媒体关键词',()=>focusOn(697,244,260,233),'放大阅读');
+ region(22,635,50,248,'设计结构',ringsLab,'分层看团花');
+ region(24,890,272,58,'织带香囊',()=>flower(4));
+ region(558,912,261,67,'团花母题谱',()=>focusOn(675,971,306,144),'放大对比五组母题');
+ region(346,1053,474,115,'文化语义与纹样映射矩阵桑基图',()=>focusOn(583,1110,496,134),'放大查看流向');
+ flowers.forEach(([t,n,,x,y],i)=>region(x-80,y-80,160,160,t+n,()=>flower(i)));
+ flowerKeys.forEach(([i,x,y,a,b,key])=>region(x,y,a,b,flowers[i][0]+' · '+key,()=>flower(i),flowers[i][1]));
+}
+function flowerPointer(p){
+ if(!p||p.y<969)return p;
+ const key=flowerKeys.find(([,x,y,a,b])=>p.x>=x&&p.x<x+a&&p.y>=y&&p.y<y+b);
+ if(!key)return null;
+ const [,,,x,y]=flowers[key[0]];return {x,y};
+}
+const cocoonYears=[2019,2020,2023,2024];
+const atlasColumns=[
+ [6,356,15972,18200,19000,18500],
+ [5,416,18915,17700,25100,28700],
+ [1,489,88452,83000,86000,87000],
+ [0,579,374000,376500,461400,484700],
+ [2,667,73544,56000,65890,58000],
+ [3,742,33391,38300,24000,17200]
+];
+const localCounts=[
+ [1,29,[14,9,4,3],[13,6,9,1]],
+ [5,24,[16,5,8,9],[16,4,2,2]],
+ [3,20,[13,2,6,4],[5,4,9,2]],
+ [0,8,[4,3,0,0]],
+ [4,7,[1,3,2,1]]
+];
+const silkWords=['养蚕','蚕茧','缫丝','丝织'];
+const atlasFmt=n=>n.toLocaleString('zh-CN');
+function scoreRows(host,names,values,unit,active=-1){
+ const max=Math.max(...values,1);
+ names.forEach((name,i)=>{
+  const row=element('div',''),track=element('span',''),fill=element('span','');
+  row.style.cssText='display:grid;grid-template-columns:3em 1fr 6em;align-items:center;gap:6px;margin:9px 0;font-variant-numeric:tabular-nums;font-size:16px';
+  track.style.cssText='background:#b6aa792e;display:block;height:12px;border-radius:2px';
+  fill.style.cssText='display:block;height:100%;border-radius:2px;background:'+(i===active?'#be8038':'#66866c')+';width:'+values[i]/max*100+'%';
+  const value=element('span','',atlasFmt(values[i])+' '+unit);
+  value.style.textAlign='right';
+  if(i===active)row.style.fontWeight='bold';
+  track.append(fill);row.append(element('span','',name),track,value);host.append(row);
  });
 }
-function design(){
- region(260,453,320,303,'团花结构',()=>flower(0),'左右拖动对照线稿和彩稿');
- region(590,230,232,117,'节气纹样图谱',()=>flower(1),'五组团花对照');
- region(30,966,170,49,'纹样设计',()=>flower(2),'选择团花与配色');
- flowers.forEach(([t,n,,x,y],i)=>{
-  region(x-80,y-80,160,160,t+n,()=>flower(i));
-  region([22,130,248,362,477][i],1072,104,106,t+n,()=>flower(i));
+function regionalYears(i=3,j=3){
+ show('桑陌经纬　·　六省历年图','六省产茧量','',[],null,host=>{
+  const provinces=atlasColumns.map(([id])=>regions[id][0]);
+  const stage=element('div',''), summary=element('div','');
+  summary.setAttribute('aria-live','polite');
+  const places=picker(provinces,i,k=>{i=k;draw()},'choices six');
+  const years=picker(cocoonYears,j,k=>{j=k;draw()});
+  host.append(places,years,stage,summary,element('p','citation','数值按展板上方六省图抄录。该图的 2020 年数值与下方二十地表有差异，两图分别展示。'));
+  function draw(){
+   [places,years].forEach((nav,k)=>[...nav.children].forEach((b,l)=>b.setAttribute('aria-pressed',l===(k?j:i))));
+   const [id,,...values]=atlasColumns[i],value=values[j];
+   const rank=atlasColumns.filter(row=>row[j+2]>value).length+1;
+   $('#headline').textContent=provinces[i]+' · '+cocoonYears[j]+' 年产茧量';
+   stage.replaceChildren();scoreRows(stage,cocoonYears,values,'吨',j);
+   summary.textContent=cocoonYears[j]+' 年，'+provinces[i]+'产茧 '+atlasFmt(value)+' 吨，在图中六省区排第 '+rank+' 位。';
+   linkButtons([['看二十地产量与同比',()=>city(id)],['细读六省原图',()=>{story.close();select(5);focusOn(569,252,520,242)},'exit']]);
+  }
+  draw();
  });
- region(27,340,169,92,'查看原图局部',()=>focusOn(111,386,185,120));
+}
+function regionalMentions(i=0,word=-1){
+ show('桑陌经纬　·　微信样本','地域提及','',[],null,host=>{
+  const nav=picker(localCounts.map(([id])=>regions[id][0]),i,k=>{i=k;word=-1;draw()});
+  const block=element('div',''),summary=element('p','');
+  summary.setAttribute('aria-live','polite');
+  host.append(nav,summary,block,element('p','citation','采样时间为 2025 年 12 月 18 日至 2026 年 12 月 17 日。展板统计了 280 篇文章，其中 127 篇匹配。季织词按标题及摘要同篇提及计数，一篇可涉及多个词。'));
+  function draw(){
+   [...nav.children].forEach((b,l)=>b.setAttribute('aria-pressed',l===i));
+   const [id,count,termsHere,seasons]=localCounts[i],name=regions[id][0];
+   $('#headline').textContent=name+' · 地域提及 '+count+' 篇';
+   summary.textContent='与'+name+'同篇出现的季织词';
+   block.replaceChildren();
+   scoreRows(block,silkWords,termsHere,'篇',word);
+   if(seasons){block.append(element('p','','按发文季节统计'));scoreRows(block,['春','夏','秋','冬'],seasons,'篇')}
+   linkButtons([['比较产茧量',()=>city(id)],['放大地域图表',()=>{story.close();select(5);focusOn(420,874,817,161)},'exit']]);
+  }
+  draw();
+ });
 }
 function atlas(){
- region(25,146,173,219,'各地产茧量',()=>city(0),'对比二十地产量与同比');
- region(300,143,518,159,'全国产茧量排名',()=>city(0),'对比二十地产量与同比');
- regions.slice(0,3).forEach(([name],i)=>{
- region(199,191+i*36.3,112,32,name+'占比',()=>city(i),'挑选两地对照');
- region(26,387+i*32,287,28,name+'桑园与产茧',()=>city(i),'比较产量与同比');
+ region(24,139,173,225,'蚕茧年产量占比',()=>city(0),'查看二十地产茧量与同比');
+ region(310,134,510,31,'桑蚕茧产量全国地域排行',()=>regionalYears(),'切换年份与产地');
+ const edges=[326,386,452,529,628,706,770];
+ atlasColumns.forEach(([id,x,...values],i)=>{
+  const name=regions[id][0];
+  region(edges[i],157,edges[i+1]-edges[i],21,name+'历年产量',()=>regionalYears(i),'比较四个年份');
+  values.forEach((value,j)=>{
+   const hit=region(edges[i],178+j*45.6,edges[i+1]-edges[i],45.6,name+' · '+cocoonYears[j]+' 年',()=>regionalYears(i,j),atlasFmt(value)+' 吨 · 看历年变化');
+   hit.dataset.atlasPoint=x+','+(194+j*45.6);
+  });
  });
- [[0,457,698],[1,354,618],[2,289,694],[5,664,606],[8,430,581],[9,414,634]].forEach(([i,x,y])=>region(x-25,y-14,50,28,regions[i][0],()=>city(i)));
- regions.forEach(([n],i)=>region(30+i*38.5,961,38,146,n+'产量',()=>city(i)));
- [[7,510,87],[5,603,73],[4,682,84]].forEach(([i,y,b])=>region(28,y,230,b,terms[i].name,()=>term(i)));
- region(30,776,430,151,'博物馆怎样讲蚕乡',()=>focusOn(245,852,450,180));
+ cocoonYears.forEach((year,j)=>region(771,178+j*45.6,47,45.6,year+' 年',()=>regionalYears(3,j),'对照六省产茧量'));
+ regions.slice(0,3).forEach(([name],i)=>{
+  region(188,196+i*37.4,125,36,name+'占比',()=>city(i),'挑选两地对照');
+  region(26,387+i*32,277,29,name+'桑园与产茧',()=>city(i),'比较产量与同比');
+ });
+ region(23,477,239,36,'广西个案分析',()=>focusOn(154,438,297,164),'放大查看桑园与产茧份额');
+ [[0,457,713],[1,354,632],[2,289,710],[5,664,621],[8,430,595],[9,414,648]].forEach(([i,x,y])=>{
+  region(x-24,y-12,48,24,regions[i][0],()=>city(i)).dataset.atlasPin=i;
+ });
+ [[7,535,91],[5,627,83],[4,711,78]].forEach(([i,y,h])=>region(24,y,201,h,terms[i].name,()=>term(i)));
+ region(770,420,50,314,'各地产量堆叠柱状图',()=>focusOn(630,578,407,391),'放大查看图例');
+ region(27,803,246,33,'地域提及',()=>regionalMentions(),'对照五地提及次数');
+ region(283,804,306,31,'地域与季织词',()=>regionalMentions(),'按地区查看同篇提及');
+ region(598,775,220,50,'三省提及量',()=>regionalMentions(),'按发文季节比较');
+ localCounts.forEach(([id,count,words,seasons],i)=>{
+  const name=regions[id][0];
+  region(24,838+20*i,250,20,name+'地域提及',()=>regionalMentions(i),count+' 篇 · 查看季织词');
+  const x=[322,378,432,489,546][i];
+  region(x,835,54,18,name+'与季织词',()=>regionalMentions(i),'查看同篇提及');
+  words.forEach((n,j)=>region(x,853+j*23.3,54,23.3,name+' · '+silkWords[j],()=>regionalMentions(i,j),'同篇提及 '+n+' 篇'));
+  if(seasons)region(619+65*i,826,65,130,name+'发文季节',()=>regionalMentions(i),'春夏秋冬分别为 '+seasons.join('、')+' 篇');
+ });
+ regions.forEach(([n],i)=>region(33.2+i*38.69,966,38.69,145,n+'产量',()=>city(i)).dataset.atlasBar=i);
+ region(26,1116,778,54,'图表数据信息来源',()=>focusOn(422,1142,800,79),'放大阅读来源说明');
 }
-const productRects=[[19,173,402,305],[420,186,421,328],[34,496,197,148],[343,496,435,416],[12,851,410,324],[434,895,392,294]];
+const productRects=[[19,171,422,313],[350,535,472,331],[17,482,402,353],[447,231,374,212],[17,847,450,322],[464,898,360,271],[265,130,557,101],[446,445,377,75]];
 function goods(){
  productRects.forEach(([x,y,a,b],i)=>region(x,y,a,b,items[i][0],()=>item(i),'点图中纹样看来源'));
- productsWithArt.forEach((group,i)=>group.forEach(([j,x,y,r,label],k)=>{
- const side=r*1.52;
+ const tags=[
+ [0,0,22,244,61],[0,1,63,423,61],[0,3,219,311,44],[0,6,386,280,44],
+ [1,0,780,547,61],[1,2,740,678,47],[1,3,788,684,61],[1,4,327,762,47],
+ [2,0,22,671,61],[2,2,396,631,47],[2,3,289,483,61],
+ [3,0,431,235,71],[4,0,24,867,80],[5,0,798,897,65],[6,0,238,168,64],[7,0,416,448,61]
+ ];
+ tags.forEach(([i,k,x,y,b])=>region(x-6,y,32,b,items[i][0]+' · '+productsWithArt[i][k][4],()=>item(i,k),'查看文创细节'));
+ productsWithArt.forEach((group,i)=>group.forEach(([j,l,top,r,label],k)=>{
+ const [,dx,dy]=darkProducts[i][k],x=(l+dx)/2,y=(top+dy)/2;
+ const side=r*1.8;
  region(x-side/2,y-side/2,side,side,label,()=>item(i,k),flowers[j][0]+' · '+flowers[j][1]).classList.add('productTarget');
  }));
 }
@@ -791,12 +1279,12 @@ function select(i){
  page=i; w=panels[i][2];h=panels[i][3];area=sheets[i].layer;
 }
 function setImage(s){
- if(!s.image.hasAttribute('src'))s.image.src=url(s.id);
+ if(!s.image.hasAttribute('src')||s.image.dataset.tone!==tone)refreshPanel(s);
 }
 function closestPanel(){
  const y=innerHeight*.45;
- const s=sheets.find(s=>s.node.getBoundingClientRect().bottom>y);
- return s?s.id:panels.length-1;
+ const s=readingOrder.map(i=>sheets[i]).find(s=>s.node.getBoundingClientRect().bottom>y);
+ return s?s.id:readingOrder.at(-1);
 }
 function go(i){
  if(!sheets[i])return;
@@ -814,6 +1302,7 @@ const active=new Set();
 const visibility=new IntersectionObserver(list=>{
  for(const {target,isIntersecting} of list){
   const s=sheets[Number(target.dataset.n)];
+  s.node.classList.toggle('inView',isIntersecting);
   if(isIntersecting){setImage(s);active.add(s);fitCanvas(s)}
   else{active.delete(s);s.ctx=null;s.canvas.width=1;s.canvas.height=1;s.pointer=null;s.over=null}
  }
@@ -838,7 +1327,8 @@ function mount([name,title,width,height],id){
  const layer=document.createElement('div');layer.className='hotspots';
  const s={id,node,image,width,height,canvas,layer,ctx:null,pointer:null,over:null};
  sheets.push(s);node.append(image,canvas,layer);ribbon.append(node);select(id);
- [first,dial,books,tools,design,atlas,goods][id]();
+ [first,dial,books,tools,design,atlas,goods,gate][id]();
+ motionLayers(s);
  if(!id){image.fetchPriority='high';setImage(s)}
  s.targets=[...layer.children].map(hit=>[parseFloat(hit.style.left)*width*.01,parseFloat(hit.style.top)*height*.01,parseFloat(hit.style.width)*width*.01,parseFloat(hit.style.height)*height*.01]);
  function motionInput(e){
@@ -862,7 +1352,7 @@ function mount([name,title,width,height],id){
 function directory(){
  hideTip();
  const index=closestPanel();
- $('#grid').replaceChildren(...panels.map(([,title],i)=>{
+ $('#grid').replaceChildren(...readingOrder.map(i=>{const title=panels[i][1];
   const b=button(title,()=>go(i));const img=new Image();img.alt='';img.src=url(i);b.prepend(img);
   if(index===i)b.setAttribute('aria-current','location');return b;
  }));
@@ -913,8 +1403,8 @@ function matchGlass(x,y){
  const hit=s.layer.children[id];
  return {rect:[box.x+a*level,box.y+b*level,c*level,d*level],label:hit.getAttribute('aria-label'),trigger:()=>hit.click()};
  }
- if(zoomBoard===1&&Math.hypot(u-420.7,v-617.5)<365){
- const i=sectorAt(u-420.7,v-617.5);
+ if(zoomBoard===1&&Math.hypot(u-420.7,v-607.5)<365){
+ const i=sectorAt(u-420.7,v-607.5);
  return {rect:[x-26,y-26,52,52],label:terms[i].name,trigger:()=>term(i)};
  }
 }
@@ -993,7 +1483,7 @@ function bead(c,x,y,t,r=4){
  c.fillStyle='#fff5bb';c.fill();c.lineWidth=1.2;c.strokeStyle='#b4772b';c.stroke();
 }
 function dialMotion(c,t,p){
- const cx=420.7,cy=617.5;
+ const cx=420.7,cy=607.5;
  let n=(t*.49+5)%24;
  if(p){
   const d=Math.hypot(p.x-cx,p.y-cy);
@@ -1095,7 +1585,7 @@ function scrollMotion(s,t){
 function goodsMotion(s,t){
  const c=s.ctx,p=s.pointer;
  if(p){
- for(const [j,x,y,r] of productsWithArt.flat()){
+ for(const [j,x,y,r] of currentProducts().flat()){
  if(Math.hypot(p.x-x,p.y-y)>r*.85)continue;
  c.save();c.strokeStyle='#fff0ab';c.lineWidth=2.1;c.shadowColor='#68402b';c.shadowBlur=3;
  c.beginPath();c.arc(x,y,r,t,t+tau*.95);c.stroke();
@@ -1104,7 +1594,7 @@ function goodsMotion(s,t){
  }
  }
  const selected=productRects.findIndex(([x,y,a,b])=>p&&p.x>=x&&p.x<x+a&&p.y>=y&&p.y<y+b);
- const n=selected>=0?selected:Math.floor(t/2.85)%6;
+ const n=selected>=0?selected:Math.floor(t/2.85)%productRects.length;
  const [x,y,a,b]=productRects[n];
  const k=selected>=0?(p.x-x)/a:(t/2.85%1)*1.4-.2;
  c.save();c.beginPath();c.rect(x,y,a,b);c.clip();
@@ -1126,10 +1616,11 @@ function paint(s,t){
  case 0:scrollMotion(s,t);break;
  case 1:dialMotion(c,t,s.pointer);break;
  case 2:historyMotion(c,t,s.pointer);break;
- case 3:window.paintTools(c,t,s.pointer);break;
- case 4:window.paintFlowers(c,t,s.pointer);break;
- case 5:window.paintAtlas(c,t,s.pointer,regions);break;
+ case 3:window.paintTools(c,t,s.pointer,s.over?.dataset.tool);break;
+ case 4:spinFlowers(s,t);window.paintFlowers(c,t,flowerPointer(s.pointer));break;
+ case 5:window.paintAtlas(c,t,s.pointer,regions,s.over?.dataset);break;
  case 6:goodsMotion(s,t);break;
+ case 7:gateMotion(s,t);break;
 
  }
  } finally {c.restore()}
@@ -1151,7 +1642,7 @@ function toggle(on){
  animate=on;document.body.classList.toggle('noMotion',!animate);
  const b=$('#motion'),txt=on?'暂停动效':'开启动效';
  b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',txt);b.title=txt;
- b.querySelector('span').textContent=txt;
+ b.querySelector('span').textContent=on?'暂停':'播放';
  if(!on){cancelAnimationFrame(frame);frame=0;for(const s of active)paint(s,elapsed)}
  else restart();
 }
@@ -1159,6 +1650,7 @@ document.addEventListener('visibilitychange',restart);
 $('#motion').onclick=()=>toggle(!animate);
 reduced.addEventListener('change',()=>toggle(!reduced.matches));
 panels.forEach(mount);
+for(const i of readingOrder)ribbon.append(sheets[i].node);
  document.body.classList.toggle('noMotion',!animate);toggle(animate);update();
 if(location.hash){const i=panels.findIndex(([name])=>name===location.hash.slice(1));if(i>=0)sheets[i].node.scrollIntoView()}
 })();
