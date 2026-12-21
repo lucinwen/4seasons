@@ -1,11 +1,20 @@
-# 拾四时 · 24 节气丝巾纹样工坊
+# 拾四时 · 二十四节气丝巾纹样工坊
 
-这个目录是独立的静态网页。主仓库的 Unity 项目不需要重新导入或构建。
+这是独立静态网页，不改动仓库里的 Unity 项目。用新版 Chrome / Edge 打开 `src/index.html`，或在本目录运行 `python -m http.server 8000`，访问 `http://localhost:8000/src/`。
 
-- 体验网页：用 Chrome 或 Edge 打开 `src/index.html`；也可在此目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/src/`。
-- 打包成单 HTML：`python qa/build_offline.py src/index.html sijie-offline.html`。
-- 纹样一致性回归：在本目录用 Node.js 运行 `node qa/verify-preserved.cjs`。
+## 成巾图册
 
-这版沿用 V5 的满铺矢量底纹、中心折纹、花枝位置和卷边，移除了新增色带与通用白色圆章。24 款可独立开关组件、换色、自由拼合和下载 SVG / PNG。V5 配色可切回，但不会恢复误加的图标。购买区只是定制流程演示，不收款或收集地址。
+导航栏点「佩戴图册」。24 个节气各有一张平铺图和一张佩戴图，可按四季筛选、点开看文本与图片，再进入对应节气继续定制。
 
-纹样底稿为本项目 AI 辅助插画，网页使用其矢量译本。外部参考图与对比截图不在此公开分支。
+- 48 张 WebP 位于 `src/assets/showcase/`，每个节气一对。
+- 数字模拟：同一版 V5 原 SVG 轮廓的当前默认配色，直接用作材质纹理。模特和丝绸场景由图像生成辅助，光泽、褶皱、卷边与纹理投射由程序合成。没有实拍、打样或订单。
+- 每季使用一套模特造型，季内随对应节气替换真实纹样。图册显示各节气的默认方案，不是用户自定义方案的实时试戴。
+- 文案来自已有节气条目；未添加新产品规格或保证。
+
+## 离线与验证
+
+- 单文件：`python qa/build_offline.py src/index.html sijie-offline.html`
+- 24 款原轮廓和位置校验：`node qa/verify-preserved.cjs`
+- 48 张展示图完整性校验（需 Pillow）：`python qa/verify_showcase.py`
+
+外部参考截图、原始素材订单、私人图片均未包含。

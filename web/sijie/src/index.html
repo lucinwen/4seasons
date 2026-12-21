@@ -297,6 +297,8 @@ body.dark-mode .chip.on{background:#e9ded0;color:#332921}
 #freeStudio .free-preview{position:sticky;top:76px}
 @media(max-width:880px){#freeStudio .free-preview{position:static}}
 </style>
+<link rel="stylesheet" href="showcase.css">
+<script src="showcase.js"></script>
 </head>
 <body>
 <script>try{if(localStorage.getItem("sijie.theme")==="dark")document.body.classList.add("dark-mode");}catch{}</script>
@@ -309,6 +311,7 @@ body.dark-mode .chip.on{background:#e9ded0;color:#332921}
       <a href="#studio">织纹定制</a>
       <a href="#freeStudio">自由拼合</a>
       <a href="#story">节气故事</a>
+      <a href="#showcase">佩戴图册</a>
       <a href="#shop">成帛文创</a>
     </div>
   </div>
@@ -324,7 +327,7 @@ body.dark-mode .chip.on{background:#e9ded0;color:#332921}
     <div class="divider"></div>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#freeStudio">进入自由万花筒</a>
-      <a class="btn btn-ghost" href="#calendar">先看花信历</a>
+      <a class="btn btn-ghost" href="#showcase">看丝巾实物与佩戴</a>
     </div>
   </div>
   <div class="scroll-hint">向下滚动</div>
@@ -504,11 +507,29 @@ body.dark-mode .chip.on{background:#e9ded0;color:#332921}
   </div>
 </section>
 
+<section id="showcase" aria-labelledby="showcaseTitle">
+  <div class="container">
+    <div class="section-head">
+      <div class="no">肆 · 成 巾 图 册</div>
+      <h2 class="serif" id="showcaseTitle">从纹样到上身</h2>
+      <p>二十四款方巾，每款都有平铺实物和佩戴造型。点开可放大，看同一纹样平展与围系时的变化。</p>
+    </div>
+    <div class="sw-top"><div class="sw-filters" id="swFilters" role="group" aria-label="按季节筛选丝巾"></div><p class="sw-stat" id="swCount" aria-live="polite"></p></div>
+    <div class="sw-grid" id="swGrid"></div>
+    <p class="sw-disclosure">以上为设计效果模拟：原 SVG 纹样映射到丝绸材质及 AI 生成的模特图，非实物摄影或已打样成品。展示为各节气默认方案，不会随 DIY 即时换图。</p>
+  </div>
+</section>
+<dialog id="swDetail" aria-labelledby="swDetailTitle">
+ <div class="sw-detail-head"><div><p id="swDetailEyebrow"></p><h3 class="serif" id="swDetailTitle"></h3></div><form method="dialog"><button aria-label="关闭佩戴详情" value="close">×</button></form></div>
+ <div class="sw-detail-media" id="swDetailMedia"></div>
+ <div class="sw-detail-body"><p id="swDetailMotif"></p><p id="swDetailStory"></p><p class="sw-disclosure">丝绸材质与模特佩戴为数字模拟，非实物拍摄。</p><button id="swUse" type="button" class="btn btn-primary">用此节气继续定制</button></div>
+</dialog>
+
 <!-- ================= 成帛文创 ================= -->
 <section id="shop">
   <div class="container">
     <div class="section-head">
-      <div class="no">肆 · 成 帛</div>
+      <div class="no">伍 · 成 帛</div>
       <h2 class="serif">把节气披在身上</h2>
       <p>同一节气纹样可用于方巾、眼罩或发带。以下为文创设计概念，可套用纹样或收藏；不出售实物。</p>
     </div>
@@ -773,7 +794,7 @@ function renderStudio() {
   if (!opts.paletteOverride) delete opts.paletteOverride;
   renderPatternInto($('#studioPattern'), t, state.seed, opts);
   window.ScarfDIY.attach($('#studioPattern svg'));
-  $('#studioTitle').textContent = `${t.name} · ${state.selectedMotifs.find(m=>m.type==='flower')?.name || state.selectedMotifs[0]?.name || t.name}纹`;
+  $('#studioTitle').textContent = `${t.name} · ${state.selectedMotifs.find(m=>m.type==='flower')?.name || state.selectedMotifs[0]?.name || t.name}`;
   $('#studioFlower').textContent = `${t.flowerLatin} · 桑蚕丝方巾 · 概念样`;
   $('#pickedTerm').textContent = t.name;
   const motifs = state.selectedMotifs.length ? state.selectedMotifs : window.defaultMotifs(t);
@@ -1085,12 +1106,13 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
+window.addEventListener('sijie:select-showcase-term',e=>{const t=TERMS.find(x=>x.id===e.detail);if(t)setTerm(t);});
 // ---------- 启动 ----------
 try { state.dark=localStorage.getItem('sijie.theme')==='dark'; } catch {}
 document.body.classList.toggle('dark-mode',state.dark);
 $('#btnTheme').textContent=state.dark?'☀ 浅色版':'☀ 深色版';
 $('#btnTheme').setAttribute('aria-pressed',String(state.dark));
-window.VECTOR_ART_READY.then(()=>{initHero();initCalendar();window.FreeStudio.start(TERMS,state.term.id);permitSavedDesign(state.term);window.ScarfDIY.bind(renderStudio);initStudio();initStory();initShop();document.documentElement.dataset.art='ready';}).catch(()=>{document.getElementById('heroSeasonTag').textContent='纹样未载入，请使用新版 Chrome 或 Edge 打开。';});
+window.VECTOR_ART_READY.then(()=>{initHero();initCalendar();window.FreeStudio.start(TERMS,state.term.id);permitSavedDesign(state.term);window.ScarfDIY.bind(renderStudio);initStudio();initStory();initShop();window.ScarfShowcase.init(TERMS);document.documentElement.dataset.art='ready';}).catch(()=>{document.getElementById('heroSeasonTag').textContent='纹样未载入，请使用新版 Chrome 或 Edge 打开。';});
 </script>
 </body>
 </html>
