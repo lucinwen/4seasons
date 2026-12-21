@@ -512,17 +512,19 @@ body.dark-mode .chip.on{background:#e9ded0;color:#332921}
     <div class="section-head">
       <div class="no">肆 · 成 巾 图 册</div>
       <h2 class="serif" id="showcaseTitle">从纹样到上身</h2>
-      <p>二十四款方巾，每款都有平铺实物和佩戴造型。点开可放大，看同一纹样平展与围系时的变化。</p>
+      <p>二十四款方巾，不只围在脖子上。看它系上包柄、装裱上墙，或放大成一条围裹裙。</p>
     </div>
     <div class="sw-top"><div class="sw-filters" id="swFilters" role="group" aria-label="按季节筛选丝巾"></div><p class="sw-stat" id="swCount" aria-live="polite"></p></div>
+    <div class="sw-shortcuts sw-filters" id="swUseShortcuts"><b>用途示例</b><button type="button" data-view="bag">包柄系巾</button><button type="button" data-view="wall">挂墙装裱</button><button type="button" data-view="skirt">大方巾裙</button></div>
     <div class="sw-grid" id="swGrid"></div>
     <p class="sw-disclosure">以上为设计效果模拟：原 SVG 纹样映射到丝绸材质及 AI 生成的模特图，非实物摄影或已打样成品。展示为各节气默认方案，不会随 DIY 即时换图。</p>
   </div>
 </section>
 <dialog id="swDetail" aria-labelledby="swDetailTitle">
  <div class="sw-detail-head"><div><p id="swDetailEyebrow"></p><h3 class="serif" id="swDetailTitle"></h3></div><form method="dialog"><button aria-label="关闭佩戴详情" value="close">×</button></form></div>
+ <div class="sw-detail-filters sw-filters" id="swModes" role="group" aria-label="切换这款丝巾的使用场景"></div>
  <div class="sw-detail-media" id="swDetailMedia"></div>
- <div class="sw-detail-body"><p id="swDetailMotif"></p><p id="swDetailStory"></p><p class="sw-disclosure">丝绸材质与模特佩戴为数字模拟，非实物拍摄。</p><button id="swUse" type="button" class="btn btn-primary">用此节气继续定制</button></div>
+ <div class="sw-detail-body"><p id="swDetailMotif"></p><p id="swDetailStory"></p><p class="sw-disclosure">丝绸材质与模特佩戴为数字模拟，非实物拍摄。</p><div class="sw-buttons"><button id="swUse" type="button" class="btn btn-primary">用此节气继续定制</button><button id="swSize" type="button" class="btn btn-ghost" hidden>试做 140 cm 大方巾定制单</button></div></div>
 </dialog>
 
 <!-- ================= 成帛文创 ================= -->
@@ -964,15 +966,18 @@ function downloadPNG() {
 const specs = [
   { name:'90 × 90 cm 方巾', price:328 },
   { name:'53 × 53 cm 小方巾', price:188 },
-  { name:'180 × 50 cm 长巾', price:398 }
+  { name:'180 × 50 cm 长巾', price:398 },
+  { name:'140 × 140 cm 加大方巾（概念尺寸）', price:null, key:'oversize' }
 ];
 const edges = ['细卷边','宽缝边'];
+const specPrice=spec=>spec.price==null?'待打样核价':'¥'+spec.price;
 let sample = null, buyOpener = null;
 function openBuy(custom) {
   buyOpener = document.activeElement;
   sample = {step:1,spec:0,edge:0,id:'DEMO-'+Date.now().toString(36).toUpperCase(),
     term:state.term.name,motifs:state.selectedMotifs.map(m=>m.name).join(' · '),
     palette:(state.paletteMode==='term'?state.term.palette:activePalette()).join(' / '),seed:state.seed,kaleido:window.ScarfDIY.summary()};
+  if(custom?.spec==='oversize')sample.spec=specs.findIndex(x=>x.key==='oversize');
   if (custom?.svg) {
     for (const k of ['term','motifs','palette','seed','kaleido','svg'])sample[k]=custom[k];
   }
@@ -993,7 +998,7 @@ function renderBuy() {
     <div class="buy-scarf-preview"><div class="mini" id="buyMini"></div><div>${sample.term} · 丝巾设计</div></div>
     <p>仅为定制服务演示。不会收集收货信息、扣款、生产或发货。</p>
     ${sample.step===1?`<div class="field"><label for="buySpec">概念规格（预览不裁切）</label><select id="buySpec">${specs.map((x,i)=>`<option value="${i}">${x.name}</option>`).join('')}</select></div><div class="field"><label for="buyEdge">概念工艺</label><select id="buyEdge">${edges.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div>`:summary}
-    <div class="price-row"><span>展示价（不收款）</span><span class="total" id="buyPrice">¥${spec.price}</span></div>
+    <div class="price-row"><span>展示价（不收款）</span><span class="total" id="buyPrice">${specPrice(spec)}</span></div>
     ${sample.step===3?`<p>演示编号：${sample.id}</p>`:''}
     <div class="buy-actions"><button type="button" class="btn btn-ghost" id="buyBack">${sample.step===2?'上一步':'关闭'}</button><button type="button" class="btn btn-primary" id="buyNext">${['','核对方案','生成演示摘要','下载摘要'][sample.step]}</button></div>`;
   const preview = $('#studioPattern').querySelector('svg');
@@ -1008,13 +1013,13 @@ function renderBuy() {
   if (sample.step===1) {
     const sp=body.querySelector('#buySpec'), edge=body.querySelector('#buyEdge');
     sp.value=sample.spec; edge.value=sample.edge;
-    sp.onchange=()=>{sample.spec=Number(sp.value);body.querySelector('#buyPrice').textContent='¥'+specs[sample.spec].price;};
+    sp.onchange=()=>{sample.spec=Number(sp.value);body.querySelector('#buyPrice').textContent=specPrice(specs[sample.spec]);};
     edge.onchange=()=>{sample.edge=Number(edge.value);};
   }
   body.querySelector('#buyBack').onclick=()=>{if(sample.step===2){sample.step=1;renderBuy();}else closeBuy();};
   body.querySelector('#buyNext').onclick=()=>{
     if(sample.step<3){sample.step++;renderBuy();return;}
-    const lines=['拾四时 · 定制演示摘要','仅为设计演示，不收款、不履约。',sample.id,'节气：'+sample.term,'意象：'+(sample.motifs||'未选'),'配色：'+sample.palette,'规格：'+spec.name,'概念工艺：'+edges[sample.edge],'展示价：¥'+spec.price,'纹样编号：'+sample.seed,'万花筒：'+sample.kaleido];
+    const lines=['拾四时 · 定制演示摘要','仅为设计演示，不收款、不履约。',sample.id,'节气：'+sample.term,'意象：'+(sample.motifs||'未选'),'配色：'+sample.palette,'规格：'+spec.name,'概念工艺：'+edges[sample.edge],'展示价：'+specPrice(spec),'纹样编号：'+sample.seed,'万花筒：'+sample.kaleido];
     const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
     const a=document.createElement('a'); a.href=url; a.download=sample.id+'.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
@@ -1106,6 +1111,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
+window.addEventListener('sijie:quote-showcase-skirt',e=>{const t=TERMS.find(x=>x.id===e.detail);if(t){setTerm(t);openBuy({spec:'oversize'});}});
 window.addEventListener('sijie:select-showcase-term',e=>{const t=TERMS.find(x=>x.id===e.detail);if(t)setTerm(t);});
 // ---------- 启动 ----------
 try { state.dark=localStorage.getItem('sijie.theme')==='dark'; } catch {}

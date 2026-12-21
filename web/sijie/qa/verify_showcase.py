@@ -6,9 +6,9 @@ src=here/'src'
 keys=re.findall(r'\bid:\s*"([a-z]+)"\s*,\s*name:',(src/'terms-data.js').read_text())
 assert len(set(keys))==24
 pic=src/'assets'/'showcase'
-expected={k+'-'+m+'.webp' for k in keys for m in ('product','wear')}
+expected={k+'-'+m+'.webp' for k in keys for m in ('product','wear','bag','wall','skirt')}
 assert {p.name for p in pic.glob('*.webp')}==expected
-for m in ('product','wear'):
+for m in ('product','wear','bag','wall','skirt'):
  signatures=set()
  for k in keys:
   p=pic/(k+'-'+m+'.webp')
