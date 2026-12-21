@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const seasons={spring:'春令',summer:'夏令',autumn:'秋令',winter:'冬令'};
- const styling={spring:'松结侧系',summer:'日光头巾',autumn:'斜披过肩',winter:'外套垂系'};
+ const styling={spring:'松结侧系',summer:'斜肩裹系',autumn:'斜披过肩',winter:'外套垂系'};
  const uses={
   pair:{name:'平铺 / 佩戴'},
   bag:{name:'包柄系巾',caption:'一角有结，两端自然垂落，保留卷边与花色。'},
