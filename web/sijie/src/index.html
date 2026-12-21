@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾四时 · 二十四节气丝巾纹样工坊</title>
+<script src="terms-data.js"></script>
+<script src="vector-art.js"></script>
+<script src="pattern-engine.js"></script>
+<script src="diy.js"></script>
+<link rel="stylesheet" href="diy-panel.css">
+<link rel="stylesheet" href="free-panel.css">
+<script src="season-palettes.js"></script>
+<script src="v5-palettes.js"></script>
+<script src="diy-pieces.js"></script>
+<script src="free-studio.js"></script>
+<style>
+:root{
+  --ink:#3d3a36; --ink-soft:#6b6560; --paper:#faf6f0; --paper-2:#f3ede3;
+  --line:#e2d9cc; --gold:#b08a4f; --gold-soft:#c9a86a;
+  --spring:#d48a95; --summer:#7fa077; --autumn:#c98a3e; --winter:#7e9cbb;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif}
+::selection{background:var(--gold-soft);color:#fff}
+
+/* ===== 顶部导航 ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,246,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+nav .brand{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:20px;font-weight:700;letter-spacing:.12em}
+nav .brand em{font-style:normal;color:var(--gold)}
+nav .links{display:flex;gap:26px;font-size:14px;color:var(--ink-soft)}
+nav .links a{text-decoration:none;color:inherit;transition:color .2s}
+nav .links a:hover{color:var(--gold)}
+@media(max-width:640px){nav .links{display:none}}
+
+/* ===== Hero ===== */
+header.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 20%, #fdfaf5 0%, var(--paper) 60%),
+    var(--paper);}
+header.hero .pattern-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.07;pointer-events:none}
+header.hero .pattern-bg svg{width:min(90vh,760px);height:min(90vh,760px)}
+.hero-content{position:relative;z-index:2;padding:0 24px}
+.hero-season-tag{display:inline-block;font-size:13px;letter-spacing:.35em;color:var(--ink-soft);margin-bottom:26px;padding:7px 18px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.6)}
+.hero h1{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:clamp(44px,8vw,84px);font-weight:700;letter-spacing:.1em;line-height:1.25}
+.hero h1 .thin{font-weight:400}
+.hero .sub{margin-top:22px;font-size:clamp(15px,2.2vw,18px);color:var(--ink-soft);letter-spacing:.22em}
+.hero .divider{margin:36px auto 0;width:64px;height:1px;background:var(--gold);position:relative}
+.hero .divider::before,.hero .divider::after{content:"";position:absolute;top:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero .divider::before{left:-10px}.hero .divider::after{right:-10px}
+.hero-cta{margin-top:44px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 34px;border-radius:99px;font-size:15px;letter-spacing:.14em;text-decoration:none;transition:all .25s;cursor:pointer;border:none}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(176,138,79,.35)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:var(--ink-soft);font-size:12px;letter-spacing:.3em;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ===== 通用 section ===== */
+section{padding:96px 24px}
+.section-head{text-align:center;max-width:640px;margin:0 auto 56px}
+.section-head .no{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:14px;color:var(--gold);letter-spacing:.4em;margin-bottom:10px}
+.section-head h2{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:clamp(28px,4vw,40px);letter-spacing:.14em;font-weight:700}
+.section-head p{margin-top:16px;color:var(--ink-soft);font-size:15px}
+.container{max-width:1080px;margin:0 auto}
+
+/* ===== 今日节气 ===== */
+.today-band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 24px}
+.today-card{max-width:760px;margin:0 auto;display:flex;gap:36px;align-items:center;background:#fff;border-radius:18px;padding:36px;box-shadow:0 12px 40px rgba(61,58,54,.08)}
+.today-card .pattern{width:170px;height:170px;flex-shrink:0;border-radius:50%;overflow:hidden;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .4s}
+.today-card .pattern:hover{transform:scale(1.04) rotate(4deg)}
+.today-card .info h3{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:30px;letter-spacing:.1em}
+.today-card .info .fl{margin:6px 0 14px;color:var(--gold);font-size:15px;letter-spacing:.12em}
+.today-card .info .ph{color:var(--ink-soft);font-size:14.5px}
+.today-card .info .dt{margin-top:10px;font-size:13px;color:var(--ink-soft)}
+@media(max-width:640px){.today-card{flex-direction:column;text-align:center}}
+
+/* ===== 花信历 ===== */
+#calendar .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){#calendar .grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){#calendar .grid{grid-template-columns:repeat(2,1fr)}}
+.term-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.term-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(61,58,54,.1);border-color:var(--gold-soft)}
+.term-card .season-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.term-card .name{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:21px;font-weight:600;letter-spacing:.06em}
+.term-card .flower{margin-top:3px;font-size:13px;color:var(--ink-soft)}
+.term-card .swatches{margin-top:12px;display:flex;gap:4px}
+.term-card .swatches i{width:18px;height:18px;border-radius:5px;border:1px solid rgba(0,0,0,.06)}
+.term-card .en{position:absolute;top:14px;right:14px;font-size:10px;color:var(--ink-soft);opacity:.55;letter-spacing:.05em}
+.term-card.active{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft) inset}
+
+/* ===== 织纹定制器 ===== */
+#studio{background:linear-gradient(180deg,var(--paper) 0%,#f6f0e6 100%)}
+.studio-wrap{display:grid;grid-template-columns:1fr 380px;gap:44px;align-items:start}
+@media(max-width:960px){.studio-wrap{grid-template-columns:1fr}.scarf-stage{position:static!important}}
+.scarf-stage{position:sticky;top:90px}
+.scarf-frame{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 24px 64px rgba(61,58,54,.16);aspect-ratio:1;background:var(--paper-2)}
+.scarf-frame .silk-shine{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.34) 45%,rgba(255,255,255,0) 60%),
+  linear-gradient(18deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.14) 72%,rgba(255,255,255,0) 84%)}
+.scarf-frame .pattern-holder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.scarf-frame .pattern-holder svg{width:100%;height:100%}
+.scarf-meta{margin-top:18px;display:flex;justify-content:space-between;align-items:center}
+.scarf-meta .title{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:19px;letter-spacing:.08em}
+.scarf-meta .flower-tag{font-size:13px;color:var(--ink-soft)}
+/* 控制面板 */
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.panel h3{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:19px;letter-spacing:.1em;margin-bottom:20px}
+.panel .step{margin-bottom:24px}
+.panel .step .lb{font-size:12.5px;color:var(--ink-soft);letter-spacing:.14em;margin-bottom:10px;display:flex;justify-content:space-between}
+.panel .step .lb b{color:var(--gold);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 15px;border-radius:99px;border:1px solid var(--line);font-size:13.5px;cursor:pointer;transition:all .18s;background:#fff;color:var(--ink)}
+.chip:hover{border-color:var(--gold-soft)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on[data-season="spring"]{background:var(--spring);border-color:var(--spring)}
+.chip.on[data-season="summer"]{background:var(--summer);border-color:var(--summer)}
+.chip.on[data-season="autumn"]{background:var(--autumn);border-color:var(--autumn)}
+.chip.on[data-season="winter"]{background:var(--winter);border-color:var(--winter)}
+.season-group{margin-bottom:14px}
+.season-group .sg-t{font-size:11px;color:var(--ink-soft);letter-spacing:.2em;margin-bottom:6px}
+.sym-row{display:flex;gap:8px}
+.sym-row .chip{flex:1;text-align:center}
+.palette-preview{display:flex;gap:5px;margin-top:12px}
+.palette-preview i{flex:1;height:26px;border-radius:7px;border:1px solid rgba(0,0,0,.05);transition:transform .2s}
+.palette-preview i:hover{transform:scale(1.08)}
+.panel .actions{display:flex;gap:10px;margin-top:26px}
+.panel .actions .btn{flex:1;text-align:center;font-size:14px;padding:12px 10px}
+.story-box{margin-top:22px;padding:18px 20px;background:var(--paper-2);border-radius:12px;font-size:13.5px;color:var(--ink-soft);line-height:1.9}
+.story-box .sb-t{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;color:var(--ink);font-size:15px;margin-bottom:8px;letter-spacing:.08em}
+.story-box .sb-fl{color:var(--gold);font-size:12.5px;margin-top:8px;letter-spacing:.1em}
+/* toast */
+#toast{position:fixed;bottom:34px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:12px 26px;border-radius:99px;font-size:14px;letter-spacing:.06em;opacity:0;transition:all .35s;z-index:200}
+#toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ===== 故事叙事条 ===== */
+#story .story-list{display:flex;flex-direction:column;gap:0}
+.story-item{display:grid;grid-template-columns:120px 1fr;gap:30px;padding:30px 0;border-bottom:1px dashed var(--line);align-items:center;cursor:pointer}
+.story-item:hover .st-name{color:var(--gold)}
+.story-item .st-pattern{width:110px;height:110px;border-radius:50%;overflow:hidden;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-item .st-pattern svg{width:92%;height:92%}
+.story-item .st-name{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:23px;font-weight:600;letter-spacing:.08em;transition:color .2s}
+.story-item .st-fl{color:var(--gold);font-size:13.5px;margin:2px 0 8px}
+.story-item .st-txt{color:var(--ink-soft);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:640px){.story-item{grid-template-columns:84px 1fr;gap:18px}.story-item .st-pattern{width:80px;height:80px}}
+
+/* ===== 成帛 · 文创区 ===== */
+#shop{background:var(--paper-2)}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:860px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.shop-grid{grid-template-columns:1fr}}
+.goods{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:all .25s;cursor:pointer}
+.goods:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(61,58,54,.12)}
+.goods .pic{position:relative;aspect-ratio:1/1;overflow:hidden}
+.goods .pic .pattern-holder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.goods .pic .pattern-holder svg{width:86%;height:86%}
+.goods .pic .tag{position:absolute;top:12px;left:12px;font-size:11px;letter-spacing:.16em;background:rgba(250,246,240,.9);padding:4px 10px;border-radius:99px;color:var(--ink-soft)}
+.goods .info{padding:18px 18px 20px}
+.goods .info .g-name{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:17px;letter-spacing:.05em}
+.goods .info .g-desc{margin-top:4px;font-size:12.5px;color:var(--ink-soft)}
+.goods .info .g-row{margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.goods .price{color:var(--gold);font-size:17px;font-weight:600}
+.goods .price small{font-size:11px;font-weight:400}
+.goods .g-btn{font-size:12.5px;padding:8px 18px;border-radius:99px;border:1px solid var(--ink);background:transparent;cursor:pointer;letter-spacing:.1em;transition:all .2s;color:var(--ink)}
+.goods:hover .g-btn{background:var(--ink);color:#fff}
+
+/* ===== 页脚 ===== */
+footer{padding:64px 24px 40px;text-align:center;color:var(--ink-soft);font-size:13px}
+footer .fd{width:56px;height:1px;background:var(--gold);margin:0 auto 26px}
+footer .fl{margin-top:14px;font-size:12px;opacity:.7;letter-spacing:.08em}
+
+/* 展开态浮层（点击卡片/故事进详情） */
+#overlay{position:fixed;inset:0;background:rgba(46,42,38,.55);backdrop-filter:blur(6px);z-index:300;display:none;align-items:center;justify-content:center;padding:24px}
+#overlay.open{display:flex}
+#overlay .sheet{background:var(--paper);border-radius:22px;max-width:880px;width:100%;max-height:88vh;overflow:auto;display:grid;grid-template-columns:340px 1fr;gap:0}
+@media(max-width:760px){#overlay .sheet{grid-template-columns:1fr}}
+#overlay .sheet .ov-pic{padding:34px;display:flex;align-items:center;justify-content:center}
+#overlay .sheet .ov-pic .frame{width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;background:#fff}
+#overlay .sheet .ov-pic .frame svg{width:92%;height:92%}
+#overlay .sheet .ov-body{padding:36px 36px 36px 6px}
+@media(max-width:760px){#overlay .sheet .ov-body{padding:6px 30px 34px}}
+#overlay .ov-close{position:absolute;top:18px;right:22px;font-size:26px;cursor:pointer;color:var(--ink-soft);line-height:1;background:none;border:none}
+#overlay .ov-name{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:34px;letter-spacing:.1em}
+#overlay .ov-fl{color:var(--gold);margin:8px 0 16px;letter-spacing:.12em;font-size:15px}
+#overlay .ov-ph{color:var(--ink-soft);font-size:14px}
+#overlay .ov-story{margin-top:18px;padding:16px 20px;background:var(--paper-2);border-radius:12px;font-size:14px;color:var(--ink-soft);line-height:1.95}
+#overlay .ov-pal{display:flex;gap:6px;margin-top:16px}
+#overlay .ov-pal i{width:34px;height:34px;border-radius:9px;border:1px solid rgba(0,0,0,.06)}
+#overlay .ov-actions{margin-top:24px;display:flex;gap:12px}
+
+/* ===== v3 新增：意象/配色/主题切换/购买流程 ===== */
+.theme-toggle{float:right;font-size:12px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);cursor:pointer;letter-spacing:.08em;transition:all .2s}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold)}
+#motifChips .chip{font-size:12.5px;padding:6px 9px;display:flex;align-items:center;gap:6px;white-space:normal;text-align:left} #motifChips .chip svg{width:34px;height:34px;flex:0 0 34px} #motifChips .chip span{display:grid} #motifChips .chip small{margin-left:0!important}
+#motifChips .chip.m-flower.on{background:var(--gold);border-color:var(--gold);color:#fff}
+#paletteChips .chip{position:relative;padding-left:26px}
+#paletteChips .chip i{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:4px;border:1px solid rgba(0,0,0,.12)}
+body.dark-mode{--ink:#e8e4de;--ink-soft:#a09a92;--paper:#26231f;--paper-2:#2e2a26;--line:#45403a;background:var(--paper)}
+body.dark-mode .btn-primary{background:var(--paper);color:#e8e4de}
+body.dark-mode .btn-ghost{color:#e8e4de;border-color:#6b6560}
+body.dark-mode .panel,body.dark-mode .term-card,body.dark-mode .goods,body.dark-mode .today-card{background:#312d28;border-color:#45403a}
+body.dark-mode .scarf-frame{box-shadow:0 24px 64px rgba(0,0,0,.5)}
+/* 购买流程浮层 */
+#buyOverlay{position:fixed;inset:0;background:rgba(46,42,38,.6);backdrop-filter:blur(8px);z-index:400;display:none;align-items:center;justify-content:center;padding:24px}
+#buyOverlay.open{display:flex}
+#buyOverlay .buy-sheet{background:var(--paper);border-radius:20px;max-width:520px;width:100%;padding:34px 36px;position:relative;max-height:88vh;overflow:auto}
+#buyOverlay .buy-close{position:absolute;top:16px;right:18px;font-size:24px;cursor:pointer;color:var(--ink-soft);background:none;border:none;line-height:1}
+#buyOverlay .buy-step-t{font-size:12px;letter-spacing:.3em;color:var(--gold);margin-bottom:8px}
+#buyOverlay h3{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;font-size:24px;letter-spacing:.08em;margin-bottom:22px}
+#buyOverlay .buy-scarf-preview{display:flex;gap:16px;align-items:center;padding:14px;background:var(--paper-2);border-radius:12px;margin-bottom:22px}
+#buyOverlay .buy-scarf-preview .mini{width:72px;height:100px;border-radius:8px;overflow:hidden;border:1px solid var(--line);flex-shrink:0}
+#buyOverlay .buy-scarf-preview .mini svg{width:100%;height:100%}
+#buyOverlay .field{margin-bottom:16px}
+#buyOverlay .field label{display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;letter-spacing:.1em}
+#buyOverlay .field input,#buyOverlay .field select,#buyOverlay .field textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;color:var(--ink);font-family:inherit;outline:none;transition:border-color .2s}
+body.dark-mode #buyOverlay .field input{background:#3a3630;color:#e8e4de}
+#buyOverlay .field input:focus{border-color:var(--gold)}
+#buyOverlay .buy-actions{display:flex;gap:10px;margin-top:8px}
+#buyOverlay .buy-actions .btn{flex:1;text-align:center}
+#buyOverlay .price-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin:18px 0}
+#buyOverlay .price-row .total{font-size:24px;color:var(--gold);font-weight:600}
+#buyOverlay .progress-dots{display:flex;gap:8px;margin-bottom:20px}
+#buyOverlay .progress-dots i{width:26px;height:4px;border-radius:99px;background:var(--line)}
+#buyOverlay .progress-dots i.on{background:var(--gold)}
+#buyOverlay .order-done{text-align:center;padding:30px 0}
+#buyOverlay .order-done .big-check{font-size:52px;color:var(--gold);margin-bottom:14px}
+#buyOverlay .order-done .order-no{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;letter-spacing:.14em;color:var(--ink-soft);font-size:13px;margin-top:10px}
+#buyOverlay .craft-steps{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+#buyOverlay .craft-step{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--ink-soft)}
+#buyOverlay .craft-step .cs-dot{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+#buyOverlay .craft-step b{color:var(--ink);font-weight:500}
+@media(max-width:600px){
+  nav .inner{gap:8px;padding-inline:12px}nav .links{display:flex;white-space:nowrap;overflow:auto;gap:14px}
+  .btn,.chip,.theme-toggle,.g-btn{min-height:44px}.theme-toggle{padding-inline:10px}
+  .actions,.preview-actions,.goods .g-row{flex-wrap:wrap;gap:8px}
+  #overlay,#buyOverlay{padding:10px}
+  #overlay .sheet,#buyOverlay .buy-sheet{max-height:calc(100dvh - 20px)}
+  #buyOverlay .buy-sheet{padding:28px 16px 18px}
+  #buyOverlay .buy-actions{flex-wrap:wrap}
+  #buyOverlay .buy-actions .btn{min-width:125px;padding-inline:10px}
+}
+body.dark-mode{--ink-soft:#c8bfb6;color-scheme:dark}
+body.dark-mode #studio{background:linear-gradient(180deg,#29251f,#201e1b)}
+body.dark-mode .scarf-meta .title{color:var(--ink)}
+body.dark-mode nav,body.dark-mode .hero-season-tag,body.dark-mode .goods .pic .tag{background:var(--paper-2)}
+body.dark-mode .btn-primary,body.dark-mode .chip.on{background:#e9ded0;color:#332921}
+body.dark-mode .chip,body.dark-mode #buyOverlay .field select{background:#3a3630;color:var(--ink)}
+body.dark-mode .chip.on{background:#e9ded0;color:#332921}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+
+.delivery-preview{background:var(--paper-2);border:1px solid var(--line);padding:clamp(18px,3vw,34px);border-radius:16px;margin:32px auto 0}
+.delivery-preview h3{font-size:1.3rem;margin:0 0 8px}.delivery-preview p{line-height:1.75;color:var(--ink-soft)}
+.delivery-preview ol{padding-left:1.6em;display:grid;gap:10px;line-height:1.55}.delivery-preview b{color:var(--ink)}
+#motifChips button{font-family:inherit;color:var(--ink)}
+#manualPalette{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#manualPalette label{display:grid;gap:4px;min-width:49px;color:var(--ink-soft);font-size:.83rem}
+#manualPalette input{width:49px;height:46px;border:1px solid var(--line);background:var(--paper);padding:2px;border-radius:6px}
+.manual-palette summary{padding:8px 0;cursor:pointer;color:var(--ink)}
+.term-card .card-art{margin:12px auto 10px;width:min(100%,170px);aspect-ratio:1}
+.term-card .card-art svg{display:block;width:100%;height:100%}
+.accent-ink{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin:8px}.accent-ink input{width:42px;height:32px}
+#studioPattern{isolation:isolate}.st-pattern,.card-art{contain:paint}
+.card-art img,.st-pattern img,.goods .pattern-holder img{display:block;width:100%;height:100%;object-fit:contain}
+.goods .pattern-holder img{width:86%;height:86%}
+#diyToolbar{margin:8px 0!important;padding:12px!important;line-height:1.4}
+#diyRepeat,#diyLayers{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+#diyToolbar .diy-top label{display:flex;align-items:center;gap:6px}
+#diyToolbar #diyHelp{margin:7px 0;font-size:13px}
+#diyToolbar label{color:var(--ink)}
+#studioPattern.diy-surface{touch-action:none}
+.sym-row .chip[aria-disabled=true]{opacity:.53;cursor:not-allowed}#scarfCanvas{scroll-margin-top:78px}
+#diyToolbar .diy-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#diyToolbar .diy-top strong{font-size:.92rem}
+#diyToolbar .diy-top{justify-content:space-between}
+#diyToolbar .diy-top select{min-height:36px}
+#diyHelp a{color:var(--ink);margin-left:6px}
+@media(min-width:961px){.diy-active .scarf-frame{max-width:min(100%,calc(100dvh - 217px));margin-inline:auto}}
+
+#freeStudio .free-head{display:flex;align-items:baseline;gap:8px;margin-top:5px}
+#freeStudio .free-head span{font-size:.72rem;letter-spacing:.2em;color:var(--gold)}
+#freeStudio .free-head h3{font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif;margin:0;font-size:1.15rem}
+#freeStudio .free-note{font-size:.82rem;color:var(--ink-soft);line-height:1.55}
+#freeStudio .free-file{position:relative;border:1px solid var(--line);border-radius:7px;min-height:44px;display:inline-grid;align-items:center;padding:0 8px;cursor:pointer;background:var(--paper)}
+#freeStudio .free-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+#freeStudio .free-file:focus-within{outline:2px solid var(--gold)}
+#freeMaterialPreview{min-height:84px;display:grid;place-items:center;background:var(--paper);border-radius:6px}
+#freeLayers{margin:0;padding:.6rem;border:1px solid var(--line);border-radius:6px}
+#freeLayers label{font-size:.80rem}
+#freePaper,#freeColor{width:100%;padding:3px}
+#freeCanvas,#wedgeCanvas{cursor:grab;touch-action:none}
+#freeCanvas.placing,#wedgeCanvas.placing{cursor:crosshair}
+#freeStudio .free-preview{position:sticky;top:76px}
+@media(max-width:880px){#freeStudio .free-preview{position:static}}
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem("sijie.theme")==="dark")document.body.classList.add("dark-mode");}catch{}</script>
+
+<nav>
+  <div class="inner">
+    <div class="brand">拾<em>四</em>时</div>
+    <div class="links">
+      <a href="#calendar">花信历</a>
+      <a href="#studio">织纹定制</a>
+      <a href="#freeStudio">自由拼合</a>
+      <a href="#story">节气故事</a>
+      <a href="#shop">成帛文创</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="pattern-bg" id="heroPattern"></div>
+  <div class="hero-content">
+    <div class="hero-season-tag" id="heroSeasonTag">时令 · 冬至</div>
+    <h1 class="serif">拾四时<span class="thin"> · </span>织物上的<br>二十四节气</h1>
+    <p class="sub">一节气 · 一花信 · 一纹样 —— 从此丝上见四时</p>
+    <div class="divider"></div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#freeStudio">进入自由万花筒</a>
+      <a class="btn btn-ghost" href="#calendar">先看花信历</a>
+    </div>
+  </div>
+  <div class="scroll-hint">向下滚动</div>
+</header>
+
+<!-- ================= 今日节气 ================= -->
+<div class="today-band">
+  <div class="today-card" id="todayCard"></div>
+</div>
+
+<!-- ================= 花信历 ================= -->
+<section id="calendar">
+  <div class="container">
+    <div class="section-head">
+      <div class="no">壹 · 花 信 历</div>
+      <h2 class="serif">二十四番花信风</h2>
+      <p>古人以五日为一候，三候为一节气。本作把花卉与物候配成二十四幅创作纹样，不把它们当成古籍里一一对应的定表。点击节气看纹样与故事。</p>
+    </div>
+    <div class="grid" id="termGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 织纹定制器 ================= -->
+<section id="studio">
+  <div class="container">
+    <div class="section-head">
+      <div class="no">贰 · 织 纹 定 制</div>
+      <h2 class="serif">万花筒纹样工坊</h2>
+      <p>选好节气和意象后，改一枚母纹，四周的副本会旋转、镜像联动。原有满铺构图保留不动。</p>
+    </div>
+    <div class="studio-wrap">
+      <!-- 左：丝巾舞台 -->
+      <div class="scarf-stage" id="scarfCanvas">
+        <div class="diy-zone"><div class="diy-top"><a href="#freeStudio">从空白自由拼合</a> <button class="chip" type="button" id="diyToggle" aria-pressed="false" aria-controls="diyToolbar">开始镜像编辑</button></div></div>
+        <div class="scarf-frame">
+          <div class="pattern-holder" id="studioPattern" aria-describedby="diyHelp" tabindex="-1"></div>
+          <div class="silk-shine"></div>
+        </div>
+        <div class="scarf-meta">
+          <div>
+            <div class="title serif" id="studioTitle">冬至 · 梅花纹</div>
+            <div class="flower-tag" id="studioFlower">Prunus mume · 桑蚕丝方巾 · 概念样</div>
+          </div>
+          <button class="btn btn-primary" id="btnBuy">试做定制单</button>
+        </div>
+      </div>
+      <!-- 右：控制面板 -->
+      <div class="panel">
+        <h3>定制面板 <button class="theme-toggle" id="btnTheme" title="深浅双版切换">☀ 深色版</button></h3>
+        <div class="diy-zone">
+          <section id="diyToolbar" aria-label="万花筒镜像编辑" hidden>
+            <div class="diy-top">
+              <strong id="diyLayerLabel">请选择要重复的意象</strong>
+              <label>环纹份数 <select id="diyRepeat"><option value="0">原排布</option><option value="4">4 份</option><option value="8">8 份</option><option value="12">12 份</option></select></label>
+            </div>
+            <p id="diyHelp">点中并拖动任意一枚，同一圈会同步转动或镜像。也可以用下面的数值微调。<a href="#scarfCanvas">回到画布</a></p>
+            <label>编辑哪一圈 <select id="diyLayers"></select></label>
+            <div class="diy-controls">
+              <label>向外 <input id="diyX" type="number" min="-160" max="160" step="1" aria-label="向外位移"></label>
+              <label>沿环 <input id="diyY" type="number" min="-160" max="160" step="1" aria-label="沿环位移"></label>
+              <label>旋转（°）<input id="diyAngle" type="number" min="-180" max="180" step="1" aria-label="旋转角度"></label>
+              <label>缩放（%）<input id="diyScale" type="number" min="35" max="200" step="1" aria-label="缩放比例"></label>
+            </div>
+            <div class="diy-actions">
+              <button type="button" id="diyCopy">复制整圈</button><button type="button" id="diyDelete">隐藏整圈</button>
+              <button type="button" id="diyUndo">撤销</button><button type="button" id="diyRedo">重做</button>
+              <button type="button" id="diyReset">恢复原构图</button>
+            </div>
+          </section>
+        </div>
+        <div class="step">
+          <div class="lb"><span>第一步 · 选节气</span><b id="pickedTerm">冬至</b></div>
+          <div class="chips" id="termChips"></div>
+        </div>
+        <div class="step">
+          <div class="lb"><span>第二步 · 选原纹样组件（可多选）</span><b id="pickedMotifs">默认 2 个</b></div>
+          <div class="chips" id="motifChips"></div>
+        </div>
+        <div class="step">
+          <div class="lb"><span>第三步 · 选颜色搭配</span><b id="pickedSeason">节气色</b></div>
+          <div class="chips" id="paletteChips"></div>
+          <div class="palette-preview" id="palettePreview"></div>
+          <details class="manual-palette"><summary>逐色微调</summary><div id="manualPalette"></div><label class="accent-ink">花枝点色 <input type="color" id="flowerAccent" value="#bf7989"></label><button class="chip" id="clearAccent" type="button">恢复同色</button></details>
+        </div>
+        <div class="step">
+          <div class="lb"><span>纹样密度</span><b id="pickedSym">标准</b></div>
+          <div class="sym-row">
+            <div class="chip" data-density="0.7">疏朗</div>
+            <div class="chip on" data-density="1">标准</div>
+            <div class="chip" data-density="1.25">繁密</div>
+          </div>
+        </div>
+        <div class="story-box" id="storyBox"></div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btnShuffle">换一版纹样</button>
+          <button class="btn btn-ghost" id="btnDownload">下载 PNG</button>
+          <button class="btn btn-ghost" id="btnDownloadSvg">下载 SVG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 节气故事 ================= -->
+<!-- ================= 自由万花筒 ================= -->
+<section id="freeStudio">
+ <div class="container">
+  <div class="section-head">
+   <div class="no">加章 · 自由万花筒</div>
+   <h2 class="serif">自己摆母纹，不只调整现成的圈</h2>
+   <p>把不同节气的花枝、织纹和你自己的 SVG 摆进同一幅丝巾。每个母纹可独立决定对称方式，也可以只放一份。</p>
+  </div>
+  <div class="free-layout">
+   <div class="free-preview">
+    <figure><figcaption>整巾 · 自动折射预览</figcaption><div id="freeCanvas"></div></figure>
+    <figure><figcaption>母扇区 · 点按或拖动摆件</figcaption><div id="wedgeCanvas"></div><p class="free-note">虚线是 1 个扇区；对称次数越多，扇区越窄。可同时在整巾上拖动母纹。</p></figure>
+   </div>
+   <div class="free-panel">
+    <div class="free-head"><span>01</span><h3>画布和底纹</h3></div>
+    <div class="free-actions"><button type="button" id="freePreset">载入一组示例</button><button type="button" id="freeBlank">从空白开始</button></div>
+    <div class="free-fields">
+     <label>底纹系列<select id="freeBase"></select></label>
+     <label>底布颜色<input type="color" id="freePaper" value="#f4e8d6"></label>
+     <label>纹底浓度<input type="range" id="freeOpacity" min="0" max="100" value="42" aria-label="纹底浓度"></label>
+    </div>
+    <fieldset id="freeLayers" class="free-fields"><legend>底纹分层</legend>
+     <label><input type="checkbox" data-free-layer="cloth" checked>保留布面织底</label>
+     <label><input type="checkbox" data-free-layer="center">中心折纹</label>
+     <label><input type="checkbox" data-free-layer="edge" checked>保留原边框</label>
+    </fieldset>
+    <div class="free-head"><span>02</span><h3>素材库</h3></div>
+    <div class="free-fields">
+     <label>按季节或类型筛选<select id="freeStockSeason"><option value="all">全部素材</option><option value="spring">春季花枝</option><option value="summer">夏季花枝</option><option value="autumn">秋季花枝</option><option value="winter">冬季花枝</option><option value="original">V5 原纹底与卷边</option><option value="vector">备用素材</option><option value="imported">我导入的</option></select></label>
+     <label>选一枚母纹<select id="freeLibrary"></select></label>
+    </div>
+    <div id="freeMaterialPreview" class="free-material-preview" aria-hidden="true"></div>
+    <div class="free-actions"><button type="button" id="freeAdd">选好，去画布放置</button><button type="button" id="freeAddHere">直接加一枚</button><label class="free-file">导入自己的 SVG<input id="freeImport" type="file" accept=".svg,image/svg+xml"></label></div>
+    <div class="free-head"><span>03</span><h3>每枚母纹独立编辑</h3></div>
+    <label>母纹图层<select id="freeObjects"></select></label>
+    <div class="free-fields free-properties">
+     <label>对称方式<select id="freeMode"><option value="mirror">镜面折射</option><option value="rotate">旋转复制</option><option value="solo">自由单枚</option></select></label>
+     <label id="freeTurnsLabel">旋转周期<input id="freeTurns" type="number" min="2" max="24" step="1" value="6"></label>
+     <label>横向位置<input id="freeX" type="number" min="30" max="770" step="1"></label>
+     <label>纵向位置<input id="freeY" type="number" min="30" max="770" step="1"></label>
+     <label>旋转角度<input id="freeAngle" type="number" min="-180" max="180" step="1"></label>
+     <label>缩放 %<input id="freeScale" type="number" min="20" max="330" step="1"></label>
+     <label>透明度 %<input id="freeAlpha" type="number" min="10" max="100" step="1"></label>
+     <label>独立颜色<input id="freeColor" type="color" value="#b47b72"></label>
+    </div>
+    <details><summary>独立修改墨线与亮部</summary><div class="free-fields">
+       <label>墨线色<input id="freeInk" type="color" value="#544045"></label>
+       <label>亮部色<input id="freeLight" type="color" value="#f5e5c3"></label>
+       <button id="freeAutoTint" type="button">自动配明暗</button>
+    </div></details>
+    <p class="free-note" id="freeCount" aria-live="polite"></p>
+    <div class="free-actions">
+     <button type="button" id="freeClone">复制母纹</button><button type="button" id="freeRemove">删这枚母纹</button>
+     <button type="button" id="freeRaise">上一层</button><button type="button" id="freeLower">下一层</button>
+     <button type="button" id="freeUndo">撤销</button><button type="button" id="freeRedo">重做</button>
+    </div>
+    <div class="free-actions"><button class="btn btn-primary" type="button" id="freeSvg">下载当前 SVG</button><button type="button" id="freePng">下载 PNG</button><button type="button" id="freeBuy">用这幅试做定制单</button></div>
+    <details><summary>把设计带到另一台设备</summary><div class="free-actions"><button type="button" id="freeSaveProject">下载可继续编辑的方案</button><label class="free-file">打开方案文件<input id="freeLoadProject" type="file" accept=".json,application/json"></label></div></details>
+    <p id="freeFeedback" class="free-note" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="story">
+  <div class="container">
+    <div class="section-head">
+      <div class="no">叁 · 物 候 志</div>
+      <h2 class="serif">一花一世界</h2>
+      <p>每个节气都有它的物候、它的花、它的故事。纹样之外，是被织进丝里的时间。</p>
+    </div>
+    <div class="story-list" id="storyList"></div>
+  </div>
+</section>
+
+<!-- ================= 成帛文创 ================= -->
+<section id="shop">
+  <div class="container">
+    <div class="section-head">
+      <div class="no">肆 · 成 帛</div>
+      <h2 class="serif">把节气披在身上</h2>
+      <p>同一节气纹样可用于方巾、眼罩或发带。以下为文创设计概念，可套用纹样或收藏；不出售实物。</p>
+    </div>
+    <p id="wishlistStatus" role="status" style="margin-bottom:16px;color:var(--ink-soft)"></p>
+    <div class="shop-grid" id="shopGrid"></div>
+    <article class="delivery-preview" aria-labelledby="deliveryTitle">
+      <h3 class="serif" id="deliveryTitle">一幅纹样，怎样交到手里</h3>
+      <p>网页现在可实际完成设计、预览、PNG 和定制摘要。工坊打样及后续环节为落地方案，未开通交易。</p>
+      <ol>
+        <li><b>交设计：</b>选节气、组合意象、定配色。保存图案与设计编号，确保改的是同一版。</li>
+        <li><b>确认需求：</b>核对尺寸、卷边和概念价，下载定制单；不填个人信息、不扣款。</li>
+        <li><b>转为印制稿：</b>工坊确认成品尺寸、卷边留量、印制方式与色样，另交生产文件。</li>
+        <li><b>校色打样：</b>先在目标丝料上看实物，验深浅、细纹及四角裁切，再决定是否印制。</li>
+        <li><b>卷边质检：</b>检查色差、对花、成品尺寸和边角线迹，配节气故事卡与丝料护理卡。</li>
+        <li><b>交付与售后：</b>委托工坊后以实际报价和排期为准；确认成品后包装、发运，记录售后版本。</li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="fd"></div>
+  <div class="serif" style="font-size:18px;letter-spacing:.2em">拾四时 SHI SI SHI</div>
+  <div style="margin-top:8px">二十四节气 × 丝巾纹样 · 交互设计概念稿</div>
+  <div class="fl">物候用语与花卉用于设计叙事 · 纹底与花形为 AI 辅助插画，交互配色与组合由程序完成 · 概念展示</div>
+</footer>
+
+<!-- 浮层详情 -->
+<div id="overlay">
+  <div class="sheet">
+    <button class="ov-close" onclick="closeOverlay()">×</button>
+    <div class="ov-pic"><div class="frame" id="ovPic"></div></div>
+    <div class="ov-body">
+      <div class="ov-name serif" id="ovName"></div>
+      <div class="ov-fl" id="ovFl"></div>
+      <div class="ov-ph" id="ovPh"></div>
+      <div class="ov-story" id="ovStory"></div>
+      <div class="ov-pal" id="ovPal"></div>
+      <div class="ov-actions">
+        <button class="btn btn-primary" id="ovUse">用这个节气去定制</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 购买流程浮层 -->
+<div id="buyOverlay" role="dialog" aria-modal="true" aria-label="定制单演示">
+  <div class="buy-sheet">
+    <button class="buy-close" aria-label="关闭定制单" onclick="closeBuy()">×</button>
+    <div id="buyBody"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   应用逻辑 v3 —— 意象多选 + 配色选择 + 深浅双版 + 购买流程
+============================================================ */
+// ---------- 今日节气（按真实日期） ----------
+function solarTermOf(date) {
+  // 依据节气日期表（取每节气起始日，覆盖全年含跨年场景）
+  const m = date.getMonth() + 1, d = date.getDate();
+  const marks = [
+    [1,6,'xiaohan'],[1,20,'dahan'],[2,4,'lichun'],[2,19,'yushui'],[3,6,'jingzhe'],
+    [3,21,'chunfen'],[4,5,'qingming'],[4,20,'guyu'],[5,6,'lixia'],[5,21,'xiaoman'],
+    [6,6,'mangzhong'],[6,21,'xiazhi'],[7,7,'xiaoshu'],[7,23,'dashu'],[8,8,'liqiu'],
+    [8,23,'chushu'],[9,8,'bailu'],[9,23,'qiufen'],[10,8,'hanlu'],[10,23,'shuangjiang'],
+    [11,7,'lidong'],[11,22,'xiaoxue'],[12,7,'daxue'],[12,22,'dongzhi']
+  ];
+  if (m === 12 && d >= 22) return TERMS.find(t => t.id === 'dongzhi');
+  if (m === 1) {
+    if (d >= 20) return TERMS.find(t => t.id === 'dahan');
+    if (d >= 6) return TERMS.find(t => t.id === 'xiaohan');
+    return TERMS.find(t => t.id === 'dongzhi'); // 1/1~1/5 属冬至区间
+  }
+  let cur = marks[1]; // 大寒为兜底（2月初之前）
+  for (const mk of marks) {
+    if (mk[0] !== 1 && m * 100 + d >= mk[0] * 100 + mk[1]) cur = mk;
+  }
+  return TERMS.find(t => t.id === cur[2]);
+}
+
+const TERMS = window.SOLAR_TERMS;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+// 全局状态
+const state = {
+  term: null,           // 当前节气
+  selectedMotifs: [],   // 选中意象（对象数组）
+  custom: null,
+  flowerAccent: null,
+  paletteMode: 'term',  // term | spring | summer | autumn | winter | mono
+  density: 1,
+  seed: 'v1',
+  dark: false,
+};
+
+// 四季备选色板（低饱和，会议定的春粉/夏绿/秋黄橙/冬蓝）
+const SEASON_PALETTES = {
+  spring: ['#f6ebe8', '#eac4c8', '#d4959e', '#b47178', '#8c5259'],
+  summer: ['#eef4ea', '#cfe0c6', '#a8c9a2', '#7fa078', '#57725a'],
+  autumn: ['#f8f0e0', '#ecd0a2', '#d9a86b', '#bd8450', '#8f6236'],
+  winter: ['#eef3f7', '#c5d5e4', '#98b3ca', '#7191ad', '#4f6a85'],
+  mono:   ['#f4f2ee', '#d9d4cb', '#b3aca1', '#847d72', '#57524a'],
+};
+
+const seasonPlan=term=>window.SEASON_COLORWAYS?.[term.id];
+function editionAccent(){
+ const p=seasonPlan(state.term);
+ return state.flowerAccent||(state.paletteMode==='v5paint'?window.V5_COLORWAYS[state.term.id]?.accent:null)||(['colorway','sunlit','evening','v5paint'].includes(state.paletteMode)?p?.accent:null);
+}
+const RAMP_LABELS=['浅绢底','绢白','花色','叶色','金线','辅色','边色','墨线'];
+function mixColor(a,b,t){
+  const aa=a.slice(1).match(/.{2}/g),bb=b.slice(1).match(/.{2}/g);
+  return '#'+aa.map((c,i)=>Math.round(parseInt(c,16)*(1-t)+parseInt(bb[i],16)*t).toString(16).padStart(2,'0')).join('');
+}
+function ramp(colors){
+  if(colors.length===8)return colors.slice();
+  const [a,b,c,d,e]=colors;
+  return [a,b,mixColor(b,c,.5),c,mixColor(c,d,.55),d,mixColor(a,d,.2),e];
+}
+function activePalette() {
+  if (state.paletteMode === 'custom') return state.custom;
+  const special=seasonPlan(state.term), base=ramp(state.term.palette);
+  if(state.paletteMode==='v5paint')return window.V5_COLORWAYS[state.term.id].colors;
+  if(special){
+    if(state.paletteMode==='colorway')return special.colors;
+    if(state.paletteMode==='sunlit')return special.colors.map((c,i)=>mixColor(c,special.paper,i===7?.08:.21));
+    if(state.paletteMode==='evening')return special.colors.map((c,i)=>mixColor(c,special.ink,i===0?.05:i===7?0:.22));
+  }
+  if(state.paletteMode==='mist')return base.map((c,i)=>mixColor(c,base[0],i===0?0:.20));
+  if(state.paletteMode==='shade')return base.map((c,i)=>mixColor(c,base[7],i===0?.04:i===7?0:.16));
+  return state.paletteMode==='term'?base:ramp(SEASON_PALETTES[state.paletteMode]||state.term.palette);
+}
+
+const thumbQueue=new WeakMap();
+const thumbView=new IntersectionObserver(items=>{
+  for(const item of items){
+    const el=item.target, info=thumbQueue.get(el);if(!info)continue;
+    if(item.isIntersecting&&!info.url){
+      const svg=window.PatternEngine.generate(info.term,info.seed,{...info.opts,thumbnail:true});
+      const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+      const img=document.createElement('img');
+      img.src=url;img.alt='';img.decoding='async';el.replaceChildren(img);info.url=url;
+    }else if(!item.isIntersecting&&info.url){
+      URL.revokeObjectURL(info.url);info.url=null;el.replaceChildren();
+    }
+  }
+},{rootMargin:'210px 0px'});
+function colorDots(term){
+ const c=seasonPlan(term);return c?[c.colors[0],c.colors[2],c.colors[4],c.colors[6],c.colors[7],c.accent]:term.palette;
+}
+function renderPatternInto(el, term, seed, opts={}) {
+ const p=seasonPlan(term);
+ if(p&&!opts.originalPalette)opts={...opts,paletteOverride:opts.paletteOverride??p.colors,accent:opts.accent??p.accent};
+  if(el.matches('.card-art,.st-pattern,.goods .pattern-holder')){
+    thumbQueue.set(el,{term,seed,opts:opts||{},url:null});
+    thumbView.observe(el);
+  }else el.innerHTML=window.PatternEngine.generate(term,seed,opts||{});
+}
+// ---------- Hero ----------
+function initHero() {
+  const today = new Date();
+  const term = solarTermOf(today);
+  state.term = term;
+  state.selectedMotifs = window.defaultMotifs(term);
+  $('#heroSeasonTag').textContent = `时令 · ${term.name} · 花信${term.flower}`;
+  renderPatternInto($('#heroPattern'), term, 'hero-1', { motifs: state.selectedMotifs });
+  const card = $('#todayCard');
+  card.innerHTML = `
+    <div class="pattern" id="todayPattern"></div>
+    <div class="info">
+      <h3 class="serif">${term.name} <span style="font-size:16px;color:var(--ink-soft)">${term.en}</span></h3>
+      <div class="fl">花信 · ${term.flower} ${term.flowerLatin}</div>
+      <div class="ph">${term.phenology}</div>
+      <div class="dt">${term.date} · ${ {spring:'春',summer:'夏',autumn:'秋',winter:'冬'}[term.season] }季 · 七十二候之一</div>
+    </div>`;
+  renderPatternInto(card.querySelector('#todayPattern'), term, 'today-1', { motifs: state.selectedMotifs });
+}
+
+// ---------- 花信历 ----------
+function initCalendar() {
+  const grid = $('#termGrid');
+  const seasonColor = { spring:'var(--spring)', summer:'var(--summer)', autumn:'var(--autumn)', winter:'var(--winter)' };
+  TERMS.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'term-card';
+    el.dataset.id = t.id;
+    el.tabIndex = 0;el.setAttribute("role","button");el.setAttribute("aria-label","查看"+t.name+"纹样");
+    el.innerHTML = `
+      <div class="season-bar" style="background:${seasonColor[t.season]}"></div>
+      <div class="en">${t.en}</div>
+      <div class="name serif">${t.name}</div>
+      <div class="flower">花信 · ${t.flower}</div>
+      <div class="card-art" aria-hidden="true"></div>
+      <div class="swatches">${colorDots(t).map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
+    el.onclick = () => openOverlay(t);
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openOverlay(t);}};
+    grid.appendChild(el);
+    renderPatternInto(el.querySelector('.card-art'),t,'tile-'+t.id,{motifs:window.defaultMotifs(t),density:.7});
+  });
+}
+
+// ---------- 浮层 ----------
+let ovTerm = null, lastTermOpener=null;
+function openOverlay(t) {
+  ovTerm = t;
+  $('#ovName').textContent = t.name;
+  $('#ovFl').textContent = `花信 · ${t.flower} · ${t.flowerLatin}`;
+  $('#ovPh').textContent = t.phenology + ' · ' + t.date;
+  $('#ovStory').textContent = t.story;
+  $('#ovPal').innerHTML = colorDots(t).map(c=>`<i style="background:${c}" title="${c}"></i>`).join('');
+  renderPatternInto($('#ovPic'), t, 'ov-' + t.id, { motifs: window.defaultMotifs(t) });
+  lastTermOpener=document.activeElement;
+  $('#overlay').classList.add('open');document.getElementById('ovUse').focus();
+  document.body.style.overflow = 'hidden';
+}
+function closeOverlay() {
+  $('#overlay').classList.remove('open');lastTermOpener?.focus();
+  document.body.style.overflow = '';
+}
+$('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeOverlay(); });
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#overlay').classList.contains('open'))closeOverlay();});
+$('#ovUse').onclick = () => {
+  if (ovTerm) { setTerm(ovTerm); closeOverlay(); document.getElementById('studio').scrollIntoView({behavior:'smooth'}); }
+};
+
+// Each seasonal draft belongs to this browser; nothing is submitted remotely.
+const draftKey='sijie.design-v7';
+let drafts={};
+try{drafts=JSON.parse(localStorage.getItem(draftKey)||'{}')||{};}catch{}
+function permitSavedDesign(t){
+  const d=drafts[t.id]||{}, modes=['colorway','sunlit','evening','v5paint','term','mist','shade','spring','summer','autumn','winter','mono','custom'];
+  state.term=t;state.seed=typeof d.seed==='string'&&/^[\w-]{1,48}$/.test(d.seed)?d.seed:'tile-'+t.id;
+  const items=Array.isArray(d.motifs)?t.motifs.filter(m=>d.motifs.includes(m.id)):[];
+  state.selectedMotifs=items.length?items:window.defaultMotifs(t);
+  state.density=[.7,1,1.25].includes(d.density)?d.density:1;
+  const valid=v=>typeof v==='string'&&/^#[a-f\d]{6}$/i.test(v);
+  state.custom=Array.isArray(d.custom)&&d.custom.length===8&&d.custom.every(valid)?d.custom.slice():null;
+  state.paletteMode=modes.includes(d.paletteMode)&&(d.paletteMode!=='custom'||state.custom)?d.paletteMode:'colorway';
+  state.flowerAccent=valid(d.flowerAccent)?d.flowerAccent:null;
+}
+function rememberDesign(){
+  const t=state.term;if(!t)return;
+  drafts[t.id]={seed:state.seed,motifs:state.selectedMotifs.map(m=>m.id),density:state.density,paletteMode:state.paletteMode,custom:state.custom,flowerAccent:state.flowerAccent};
+  try{localStorage.setItem(draftKey,JSON.stringify(drafts));}catch{}
+}
+// ---------- 定制器 ----------
+function renderStudio() {
+  const t = state.term;
+  rememberDesign();
+  const opts = {
+    motifs: state.selectedMotifs.length ? state.selectedMotifs : window.defaultMotifs(t),
+    paletteOverride: state.paletteMode === 'term' ? null : activePalette(),
+    originalPalette: ['term','mono','v5paint'].includes(state.paletteMode),
+    accent: editionAccent(),
+    density: state.density,
+    kaleidoCount: window.ScarfDIY.enter(t.id),
+  };
+  if (!opts.paletteOverride) delete opts.paletteOverride;
+  renderPatternInto($('#studioPattern'), t, state.seed, opts);
+  window.ScarfDIY.attach($('#studioPattern svg'));
+  $('#studioTitle').textContent = `${t.name} · ${state.selectedMotifs.find(m=>m.type==='flower')?.name || state.selectedMotifs[0]?.name || t.name}纹`;
+  $('#studioFlower').textContent = `${t.flowerLatin} · 桑蚕丝方巾 · 概念样`;
+  $('#pickedTerm').textContent = t.name;
+  const motifs = state.selectedMotifs.length ? state.selectedMotifs : window.defaultMotifs(t);
+  $('#pickedMotifs').textContent = motifs.map(m => m.name).join(' · ');
+  $('#pickedSeason').textContent = {colorway:seasonPlan(t)?.name,sunlit:seasonPlan(t)?.name+' · 晴绢',evening:seasonPlan(t)?.name+' · 暮色',term:'旧色色阶',v5paint:'V5 配色', mist:'淡绢', shade:'深染', spring:'春 · 粉', summer:'夏 · 绿', autumn:'秋 · 黄橙', winter:'冬 · 蓝', mono:'素 · 雅灰', custom:'自定义八色'}[state.paletteMode];
+  $('#pickedSym').textContent = opts.kaleidoCount?opts.kaleidoCount+' 份镜像':{0.7:'疏朗', 1:'标准', 1.25:'繁密'}[state.density];
+  $('#palettePreview').innerHTML = activePalette().map(c=>`<i style="background:${c}" title="${c}"></i>`).join('');
+  const customInputs = [...document.querySelectorAll('#manualPalette input')];
+  customInputs.forEach((input,index)=>{ input.value=activePalette()[index]; });
+  if(editionAccent())$('#flowerAccent').value=editionAccent();
+  const featured=document.querySelector('[data-pal=colorway]');if(featured){const p=seasonPlan(t);featured.textContent=p?.name||'节气主色';if(p){const d=document.createElement('i');d.style.background=p.colors[3];featured.prepend(d);}}
+  $('#storyBox').innerHTML = `
+    <div class="sb-t">${t.motif}</div>
+    <div>${t.story}</div>
+    <div class="sb-fl">意象：${(t.motifs||[]).map(m=>m.name).join(' / ')}</div>`;
+  // chips 状态同步
+  $$('#termChips .chip').forEach(c => c.classList.toggle('on', c.dataset.id === t.id));
+  $$('#motifChips .chip').forEach(c => { const checked=state.selectedMotifs.some(m=>m.id===c.dataset.motif); c.classList.toggle('on',checked); c.setAttribute('aria-pressed',String(checked)); });
+  $$('#paletteChips .chip').forEach(c=>{const pressed=c.dataset.pal===state.paletteMode;c.classList.toggle('on',pressed);c.setAttribute('aria-pressed',String(pressed));});
+  $$('.sym-row .chip').forEach(c=>{c.classList.toggle('on',!opts.kaleidoCount&&+c.dataset.density===state.density);c.setAttribute('aria-disabled',String(!!opts.kaleidoCount));});
+}
+
+function setTerm(t) {
+  permitSavedDesign(t);
+  buildMotifChips();
+  renderStudio();
+}
+
+// 意象 chips（当前节气的意象库）
+function buildMotifChips() {
+  const t = state.term;
+  const box = $('#motifChips');
+  box.innerHTML = (t.motifs || []).map(m =>
+    `<button type="button" class="chip m-${m.type}" aria-pressed="false" data-motif="${m.id}">${window.PatternEngine.renderComponent(t,m)}<span>${m.name}<small style="opacity:.65;font-size:10px">${ {ring:'环绕重复',corners:'四角重复',fold:'原纹底翻折',edge:'原卷边'}[m.layer] }</small></span></button>`
+  ).join('');
+  box.querySelectorAll('.chip').forEach(c => {
+    c.onclick = () => {
+      const mid = c.dataset.motif;
+      const m = (t.motifs||[]).find(x => x.id === mid);
+      const idx = state.selectedMotifs.findIndex(x => x.id === mid);
+      if (idx >= 0) {
+        if (state.selectedMotifs.length <= 1) {toast('至少保留一个原纹样组件');return;}
+        state.selectedMotifs.splice(idx, 1);
+      } else {
+        if (state.selectedMotifs.length >= t.motifs.length) return;
+        state.selectedMotifs.push(m);
+      }
+      renderStudio();
+    };
+  });
+}
+
+function initStudio() {
+  // 节气 chips 按四季分组
+  const chipsBox = $('#termChips');
+  const groups = {spring:[],summer:[],autumn:[],winter:[]};
+  TERMS.forEach(t => groups[t.season].push(t));
+  chipsBox.innerHTML = Object.entries(groups).map(([season, list]) => `
+    <div class="season-group">
+      <div class="sg-t">${ {spring:'春令',summer:'夏令',autumn:'秋令',winter:'冬令'}[season] }</div>
+      <div class="chips">
+        ${list.map(t=>`<div class="chip" data-id="${t.id}" data-season="${t.season}">${t.name}</div>`).join('')}
+      </div>
+    </div>`).join('');
+  chipsBox.querySelectorAll('.chip').forEach(c => {
+    c.onclick = () => setTerm(TERMS.find(t => t.id === c.dataset.id));
+  });
+
+  // 配色 chips
+  const palBox = $('#paletteChips');
+  const palDefs = [
+    {key:'colorway',name:'节气主色',c:null},{key:'sunlit',name:'晴绢',c:null},{key:'evening',name:'暮色',c:null},
+    {key:'v5paint',name:'V5 配色',c:null},{key:'mono',name:'素 · 雅灰',c:SEASON_PALETTES.mono[2]}
+  ];
+  palBox.innerHTML = palDefs.map(p =>
+    `<button type="button" class="chip" data-pal="${p.key}">${p.c ? `<i style="background:${p.c}"></i>` : ''}${p.name}</button>`
+  ).join('');
+  palBox.querySelectorAll('.chip').forEach(c => {
+    c.onclick = () => { state.paletteMode = c.dataset.pal; state.flowerAccent=null; renderStudio(); };
+  });
+
+  // 密度
+  $$('.sym-row .chip').forEach(c => {
+    c.onclick = () => { if(window.ScarfDIY.enter(state.term.id)){toast('当前按镜像份数排布；改回「原排布」后可调密度。');return;} state.density = +c.dataset.density; renderStudio(); };
+  });
+
+  // 换一版
+  $('#btnShuffle').onclick = () => {
+    state.seed = 'v' + (Math.floor(Math.random()*9000)+1000);
+    renderStudio();
+    toast('新的花开好了 ✧');
+  };
+
+  const hand = $('#manualPalette');
+  RAMP_LABELS.forEach((title,index)=>{
+    const label=document.createElement('label');label.textContent=title;
+    const input=document.createElement('input');input.type='color';
+    input.addEventListener('input',()=>{
+      const colors=activePalette().slice();colors[index]=input.value;
+      state.flowerAccent=editionAccent();state.custom=colors;state.paletteMode='custom';renderStudio();
+    });
+    label.append(input);hand.append(label);
+  });
+  $('#flowerAccent').addEventListener('input',e=>{state.flowerAccent=e.target.value;renderStudio();});
+  $('#clearAccent').onclick=()=>{state.flowerAccent=null;renderStudio();};
+  // 深浅双版
+  $('#btnTheme').onclick = () => {
+    state.dark = !state.dark;
+    document.body.classList.toggle('dark-mode', state.dark);
+    $('#btnTheme').textContent = state.dark ? '☀ 浅色版' : '☀ 深色版';
+    try { localStorage.setItem('sijie.theme', state.dark ? 'dark' : 'light'); } catch {}
+    $('#btnTheme').setAttribute('aria-pressed', String(state.dark));
+  };
+
+  // 下载
+  $('#btnDownload').onclick = downloadPNG;
+  $('#btnDownloadSvg').onclick = downloadSVG;
+
+  // 购买
+  $('#btnBuy').onclick = openBuy;
+
+  buildMotifChips();
+  renderStudio();
+}
+
+function downloadSVG() {
+  const raw=window.PatternEngine.generate(state.term,state.seed,{motifs:state.selectedMotifs,
+    paletteOverride:state.paletteMode==='term'?null:activePalette(),originalPalette:['term','mono','v5paint'].includes(state.paletteMode),accent:editionAccent(),density:state.density,
+    kaleidoCount:window.ScarfDIY.enter(state.term.id),editable:true});
+  const svg=new DOMParser().parseFromString(raw,'image/svg+xml').documentElement;
+  const xml=new XMLSerializer().serializeToString(window.ScarfDIY.apply(svg));
+  const url=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml;charset=utf-8'}));
+  const a=document.createElement('a');a.download=`拾四时_${state.term.name}_${state.seed}.svg`;a.href=url;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadPNG() {
+  const svgEl = $('#studioPattern').querySelector('svg');
+  if (!svgEl) return;
+  const clone = svgEl.cloneNode(true);clone.querySelector('[data-diy-hud]')?.remove();
+  const bg = activePalette()[0];
+  const W = 1600, H = 1600;
+  const xml = new XMLSerializer().serializeToString(clone);
+  const svg64 = URL.createObjectURL(new Blob([xml],{type:'image/svg+xml;charset=utf-8'}));
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(svg64);
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(img, 0, 0, W, H);
+    canvas.toBlob(blob => {
+    if (!blob) { toast('PNG 未能导出，请重试'); return; }
+    const a = document.createElement('a');
+    a.download = `拾四时_${state.term.name}_${state.seed}.png`;
+    a.href = URL.createObjectURL(blob); const url=a.href;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),8000);
+    toast('PNG 已生成');
+    },'image/png');
+  };
+  img.onerror = () => { URL.revokeObjectURL(svg64); toast('PNG 未能导出，请重试'); };
+  img.src = svg64;
+}
+
+// ---------- 定制单演示：仅在页面内预演，不收集个人信息 ----------
+const specs = [
+  { name:'90 × 90 cm 方巾', price:328 },
+  { name:'53 × 53 cm 小方巾', price:188 },
+  { name:'180 × 50 cm 长巾', price:398 }
+];
+const edges = ['细卷边','宽缝边'];
+let sample = null, buyOpener = null;
+function openBuy(custom) {
+  buyOpener = document.activeElement;
+  sample = {step:1,spec:0,edge:0,id:'DEMO-'+Date.now().toString(36).toUpperCase(),
+    term:state.term.name,motifs:state.selectedMotifs.map(m=>m.name).join(' · '),
+    palette:(state.paletteMode==='term'?state.term.palette:activePalette()).join(' / '),seed:state.seed,kaleido:window.ScarfDIY.summary()};
+  if (custom?.svg) {
+    for (const k of ['term','motifs','palette','seed','kaleido','svg'])sample[k]=custom[k];
+  }
+  $('#buyOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderBuy();
+}
+function closeBuy() {
+  $('#buyOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  buyOpener?.focus();
+}
+function renderBuy() {
+  const body=$('#buyBody'), spec=specs[sample.spec];
+  const summary = `<dl class="story-box"><dt>规格与工艺</dt><dd>${spec.name} · ${edges[sample.edge]}</dd><dt>意象</dt><dd>${sample.motifs || '未选'}</dd><dt>配色</dt><dd>${sample.palette}</dd></dl>`;
+  body.innerHTML = `<div class="buy-step-t">定制演示 · ${sample.step} / 3</div>
+    <h3 tabindex="-1">${['','确认纹样与规格','核对定制概念','设计摘要已生成'][sample.step]}</h3>
+    <div class="buy-scarf-preview"><div class="mini" id="buyMini"></div><div>${sample.term} · 丝巾设计</div></div>
+    <p>仅为定制服务演示。不会收集收货信息、扣款、生产或发货。</p>
+    ${sample.step===1?`<div class="field"><label for="buySpec">概念规格（预览不裁切）</label><select id="buySpec">${specs.map((x,i)=>`<option value="${i}">${x.name}</option>`).join('')}</select></div><div class="field"><label for="buyEdge">概念工艺</label><select id="buyEdge">${edges.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div>`:summary}
+    <div class="price-row"><span>展示价（不收款）</span><span class="total" id="buyPrice">¥${spec.price}</span></div>
+    ${sample.step===3?`<p>演示编号：${sample.id}</p>`:''}
+    <div class="buy-actions"><button type="button" class="btn btn-ghost" id="buyBack">${sample.step===2?'上一步':'关闭'}</button><button type="button" class="btn btn-primary" id="buyNext">${['','核对方案','生成演示摘要','下载摘要'][sample.step]}</button></div>`;
+  const preview = $('#studioPattern').querySelector('svg');
+  if(sample.svg){const custom=new DOMParser().parseFromString(sample.svg,'image/svg+xml');const graphic=document.importNode(custom.documentElement,true);
+    const idMap=new Map();for(const e of graphic.querySelectorAll('[id]')){const k=e.id;const id='order-'+k;idMap.set(k,id);e.id=id;}
+    for(const e of graphic.querySelectorAll('*'))for(const a of [...e.attributes]){
+      if(a.name==='href'&&a.value.startsWith('#')&&idMap.has(a.value.slice(1)))e.setAttribute(a.name,'#'+idMap.get(a.value.slice(1)));
+      else if(a.value.startsWith('url(#')){const k=a.value.slice(5,-1);if(idMap.has(k))e.setAttribute(a.name,'url(#'+idMap.get(k)+')');}
+    }
+    body.querySelector('#buyMini').appendChild(graphic);}
+  else if (preview){const copy=preview.cloneNode(true);copy.querySelector('[data-diy-hud]')?.remove();body.querySelector('#buyMini').appendChild(copy);}
+  if (sample.step===1) {
+    const sp=body.querySelector('#buySpec'), edge=body.querySelector('#buyEdge');
+    sp.value=sample.spec; edge.value=sample.edge;
+    sp.onchange=()=>{sample.spec=Number(sp.value);body.querySelector('#buyPrice').textContent='¥'+specs[sample.spec].price;};
+    edge.onchange=()=>{sample.edge=Number(edge.value);};
+  }
+  body.querySelector('#buyBack').onclick=()=>{if(sample.step===2){sample.step=1;renderBuy();}else closeBuy();};
+  body.querySelector('#buyNext').onclick=()=>{
+    if(sample.step<3){sample.step++;renderBuy();return;}
+    const lines=['拾四时 · 定制演示摘要','仅为设计演示，不收款、不履约。',sample.id,'节气：'+sample.term,'意象：'+(sample.motifs||'未选'),'配色：'+sample.palette,'规格：'+spec.name,'概念工艺：'+edges[sample.edge],'展示价：¥'+spec.price,'纹样编号：'+sample.seed,'万花筒：'+sample.kaleido];
+    const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+    const a=document.createElement('a'); a.href=url; a.download=sample.id+'.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  body.querySelector('h3').focus();
+}
+document.addEventListener('keydown', e=>{
+  if(!$('#buyOverlay').classList.contains('open')) return;
+  if(e.key==='Escape'){e.preventDefault();closeBuy();return;}
+  if(e.key==='Tab'){
+    const nodes=[...$('#buyOverlay').querySelectorAll('button,select')], first=nodes[0], last=nodes.at(-1);
+    if(e.shiftKey&&(document.activeElement===first || !nodes.includes(document.activeElement))){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+window.closeBuy = closeBuy;
+
+// ---------- 故事列表 ----------
+function initStory() {
+  const list = $('#storyList');
+  TERMS.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'story-item';
+    el.innerHTML = `
+      <div class="st-pattern" id="sp-${t.id}"></div>
+      <div>
+        <div class="st-name serif">${t.name} · ${t.flower}</div>
+        <div class="st-fl">${t.phenology}</div>
+        <div class="st-txt">${t.story}</div>
+      </div>`;
+    el.onclick = () => openOverlay(t);
+    list.appendChild(el);
+    renderPatternInto(el.querySelector('.st-pattern'), t, 'story-' + t.id, { motifs: window.defaultMotifs(t) });
+  });
+}
+
+// ---------- 文创区 ----------
+function initShop() {
+  const picks = ['dongzhi','liqiu','chunfen','bailu','mangzhong','dahan'];
+  const goods = [
+    { name:'桑蚕丝方巾 90×90', desc:'16姆米素绉缎 · 手卷边', price:328 },
+    { name:'真丝眼罩', desc:'19姆米塔夫绸 · 双面印花', price:158 },
+    { name:'缎面发带', desc:'6cm宽 · 隐藏式调节扣', price:98 },
+  ];
+  const grid = $('#shopGrid');
+  let wishes = new Set();
+  try { const saved=JSON.parse(localStorage.getItem('sijie.wishes')||'[]'); if(Array.isArray(saved)) wishes=new Set(saved.filter(id=>picks.includes(id))); } catch {}
+  function wishStatus(){ $('#wishlistStatus').textContent='心愿单 · '+wishes.size+' 件（本浏览器）'; }
+  wishStatus();
+  picks.forEach((id, gi) => {
+    const t = TERMS.find(x => x.id === id);
+    const g = goods[gi % goods.length];
+    const el = document.createElement('div');
+    el.className = 'goods';
+    el.innerHTML = `
+      <div class="pic">
+        <div class="pattern-holder"></div>
+        <div class="tag">${t.name} · ${t.flower}</div>
+      </div>
+      <div class="info">
+        <div class="g-name serif">${t.name} · ${t.flower}纹 ${g.name}</div>
+        <div class="g-desc">${g.desc}</div>
+        <div class="g-row">
+          <div class="price">¥${g.price} <small>概念价</small></div>
+          <button type="button" class="g-btn use-pattern">套用纹样</button>
+          <button type="button" class="g-btn wish-pattern">加入心愿单</button>
+        </div>
+      </div>`;
+    const wish=el.querySelector('.wish-pattern');
+    const updateWish=()=>{wish.textContent=wishes.has(id)?'移出心愿单':'加入心愿单';wish.setAttribute('aria-pressed',String(wishes.has(id)));};
+    updateWish();
+    wish.onclick = () => {
+      if(wishes.has(id)) wishes.delete(id); else wishes.add(id);
+      updateWish(); wishStatus();
+      try { localStorage.setItem('sijie.wishes',JSON.stringify([...wishes])); } catch {}
+    };
+    el.querySelector('.use-pattern').onclick = () => { setTerm(t); document.getElementById('studio').scrollIntoView({behavior:'smooth'}); };
+    grid.appendChild(el);
+    renderPatternInto(el.querySelector('.pattern-holder'), t, 'shop-' + t.id, { motifs: window.defaultMotifs(t) });
+  });
+}
+
+// ---------- toast ----------
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ---------- 启动 ----------
+try { state.dark=localStorage.getItem('sijie.theme')==='dark'; } catch {}
+document.body.classList.toggle('dark-mode',state.dark);
+$('#btnTheme').textContent=state.dark?'☀ 浅色版':'☀ 深色版';
+$('#btnTheme').setAttribute('aria-pressed',String(state.dark));
+window.VECTOR_ART_READY.then(()=>{initHero();initCalendar();window.FreeStudio.start(TERMS,state.term.id);permitSavedDesign(state.term);window.ScarfDIY.bind(renderStudio);initStudio();initStory();initShop();document.documentElement.dataset.art='ready';}).catch(()=>{document.getElementById('heroSeasonTag').textContent='纹样未载入，请使用新版 Chrome 或 Edge 打开。';});
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* Editor chrome follows the scarf studio's paper-and-ink palette. */
+.diy-zone {
+  --diy-control: var(--paper, #faf6f0);
+  --diy-surface: var(--paper-2, #f4eee5);
+  --diy-edge: var(--line, #e6d7c5);
+  --diy-ink: var(--ink, #403b33);
+  --diy-focus: var(--gold, #9e6a30);
+  color: var(--diy-ink);
+  margin-block: 1rem;
+}
+#diyToolbar[hidden], .diy-zone [hidden] { display: none !important; }
+#diyToolbar {
+  display: grid;
+  gap: .85rem;
+  padding: clamp(.7rem, 2vw, 1rem);
+  margin-top: .6rem;
+  background: var(--diy-surface);
+  border: 1px solid var(--diy-edge);
+  border-radius: .85rem;
+  min-width: 0;
+}
+#diyToolbar :is(.diy-top, .diy-actions) {
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#diyToolbar .diy-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(105px, 100%), 1fr));
+  gap: .6rem;
+}
+#diyToolbar label { display: grid; gap: .2rem; min-width: 0; font-size: .86rem; }
+#diyToolbar :is(#diyLayers, input, button), #diyToggle {
+  font: inherit;
+  color: var(--diy-ink);
+  background: var(--diy-control);
+  border: 1px solid var(--diy-edge);
+  border-radius: .55rem;
+  min-height: 44px;
+  max-width: 100%;
+}
+#diyToolbar :is(#diyLayers, input) {
+  width: 100%;
+  min-width: 0;
+  padding: .4rem .45rem;
+}
+#diyToolbar input[type=number] { font-variant-numeric: tabular-nums; }
+#diyToolbar button, #diyToggle { padding: .35rem .65rem; cursor: pointer; }
+#diyToolbar button:enabled:hover, #diyToggle:hover { border-color: var(--diy-focus); }
+#diyToggle[aria-pressed=true], .diy-active #diyToggle {
+  background: var(--diy-ink);
+  color: var(--diy-control);
+  border-color: var(--diy-ink);
+}
+#diyToolbar :focus-visible, #diyToggle:focus-visible {
+  outline: 2px solid var(--diy-focus);
+  outline-offset: 2px;
+}
+#diyToolbar :disabled { opacity: .5; cursor: not-allowed; }
+#diyHelp {
+  max-width: 60ch;
+  font-size: .84rem;
+  line-height: 1.6;
+  color: var(--ink-soft, var(--diy-ink));
+  overflow-wrap: anywhere;
+}
+#studioPattern.diy-surface { touch-action: none; cursor: grab; user-select: none; }
+#studioPattern.diy-surface:active { cursor: grabbing; }
+#studioPattern g[data-diy-hud] { pointer-events: none; }
+#studioPattern g[data-diy-hud] :is(rect, path, line, circle, use) { vector-effect: non-scaling-stroke; }
+#studioPattern g[data-diy-hud] :is(.diy-selection-box, rect) {
+  stroke: #935717;
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 5 4;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 1px #fff);
+}
+@media (max-width: 520px) {
+  #diyToolbar .diy-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #diyToolbar .diy-actions button { flex: 1 1 auto; }
+  #diyToolbar :is(input, select) { font-size: 1rem; }
+}
