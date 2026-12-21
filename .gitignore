@@ -4,6 +4,8 @@
 [Oo]bj/
 [Ll]ogs/
 [Bb]uild/
+# The embedded editor package contains source code in this folder.
+!/Packages/MCPForUnity/Editor/Tools/Build/
 [Bb]uilds/
 UserSettings/
 .vs/
