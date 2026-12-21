@@ -13,6 +13,6 @@ for p in sorted((src.parent/'assets'/'showcase').glob('*.webp')):
     small=io.BytesIO()
     im.save(small,format='WEBP',quality=77,method=4)
     imgs[p.stem]='data:image/webp;base64,'+base64.b64encode(small.getvalue()).decode()
-if len(imgs)!=120: raise ValueError(f'Expected 120 mockups, found {len(imgs)}')
+if len(imgs)!=126: raise ValueError(f'Expected 126 mockups, found {len(imgs)}')
 body=body.replace('</head>','<script>window.SCARF_SHOWCASE_EMBEDDED='+json.dumps(imgs,separators=(',',':'))+';</script>\n</head>')
 out.write_text(body)

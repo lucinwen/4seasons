@@ -48,3 +48,5 @@
 @media(max-width:610px){.sw-detail-filters{padding-inline:14px}.sw-grid{grid-template-columns:minmax(0,1fr)}.sw-frame{aspect-ratio:1/1.14}.sw-detail-media{grid-template-columns:1fr;padding:0 14px;gap:12px}.sw-detail-media img[data-mode=wear]{object-fit:contain;aspect-ratio:auto}.sw-detail-head,.sw-detail-body{padding-left:14px;padding-right:14px}}
 
 .sw-card img[data-mode=wear]{object-position:center 42%}.sw-card .sw-frame:has(img[data-mode=wear]){background:#bcb3a7}
+
+.sw-filters button[hidden]{display:none!important}

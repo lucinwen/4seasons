@@ -5,11 +5,12 @@
  const styling={spring:'松结侧系',summer:'丝巾斜肩上衣',autumn:'斜披过肩',winter:'外套垂系'};
  const uses={
   pair:{name:'平铺 / 佩戴'},
+  compare:{name:'上衣 / 头巾对照'},
   bag:{name:'包柄系巾',caption:'一角有结，两端自然垂落，保留卷边与花色。'},
   wall:{name:'挂墙装裱',caption:'让四边纹样完整展开。装框时可用可拆卸固定，成品尺寸以实样为准。'},
   skirt:{name:'大方巾裙',caption:'用加大方巾在腰侧叠裹打结。140 × 140 cm 为概念打样尺寸，覆盖长度和围度需实际试穿确认。'}
  };
- const modeNames={product:'平铺实物模拟',wear:'模特佩戴模拟',bag:'包柄系巾模拟',wall:'挂墙装裱模拟',skirt:'大方巾裙穿搭模拟'};
+ const modeNames={product:'平铺实物模拟',wear:'模特佩戴模拟',head:'头巾佩戴模拟',bag:'包柄系巾模拟',wall:'挂墙装裱模拟',skirt:'大方巾裙穿搭模拟'};
  const ids=['all','spring','summer','autumn','winter'];
  const $=id=>document.getElementById(id);
  const node=(name,klass,text)=>{const a=document.createElement(name);if(klass)a.className=klass;if(text!=null)a.textContent=text;return a;};
@@ -44,16 +45,19 @@
        for(const img of c.images){if(show)request(img);else if(io)io.unobserve(img);}
      }
      menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.season===active)));
-     $('swCount').textContent='显示 '+filtered.length+' / '+terms.length+' 款 · 每款 5 张应用效果';
+     $('swCount').textContent='显示 '+filtered.length+' / '+terms.length+' 款 · '+(active==='summer'?'夏季每款 6 张，含两种佩戴':'每款至少 5 张应用效果');
    }
    const useMenu=$('swModes');
    function setUse(which){
      if(!selected||!(which in uses))return;
      choice=which;
-     useMenu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===which)));
-     const media=(which==='pair'?['product','wear']:['product',which]).map(mode=>{
+     useMenu.querySelectorAll('button').forEach(b=>{
+       b.hidden=b.dataset.view==='compare'&&selected.season!=='summer';
+       b.setAttribute('aria-pressed',String(b.dataset.view===which));
+     });
+     const media=(which==='pair'?['product','wear']:which==='compare'?['wear','head']:['product',which]).map(mode=>{
        const fig=node('figure');
-       fig.append(preview(selected,mode),node('figcaption','',mode==='product'?'原纹样 · 方巾平铺':mode==='wear'?'佩戴 · '+styling[selected.season]:uses[mode].caption));
+       fig.append(preview(selected,mode),node('figcaption','',mode==='product'?'原纹样 · 方巾平铺':mode==='wear'?'佩戴 · '+styling[selected.season]:mode==='head'?'佩戴 · 日光头巾':uses[mode].caption));
        return fig;
      });
      $('swDetailMedia').replaceChildren(...media);
@@ -83,7 +87,7 @@
      }
      const cap=node('div','sw-card-body');
      const arrow=node('span','sw-go','↗');arrow.setAttribute('aria-hidden','true');
-     cap.append(node('b','',t.name+' · '+termColor(t)),node('small','',t.motif),arrow,node('span','sw-card-uses','另看 · 包饰 / 装裱 / 大方巾裙'));
+     cap.append(node('b','',t.name+' · '+termColor(t)),node('small','',t.motif),arrow,node('span','sw-card-uses',t.season==='summer'?'夏季另看 · 上衣 / 头巾对照':'另看 · 包饰 / 装裱 / 大方巾裙'));
      b.append(row,cap);card.append(b);box.append(card);cards.push({item:card,term:t,images});b.onclick=()=>open(t,b);
    }
    $('swUse').onclick=()=>{
