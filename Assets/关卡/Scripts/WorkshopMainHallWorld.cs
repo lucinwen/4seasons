@@ -63,6 +63,7 @@ public sealed class WorkshopMainHallWorld : MonoBehaviour
     private UnityEngine.UI.Image seasonSeal;
     private RectTransform nextStopTag;
     private bool modalOpen;
+    private WorkshopSeason? arrival;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
@@ -98,8 +99,8 @@ public sealed class WorkshopMainHallWorld : MonoBehaviour
         {
             WorkshopDialoguePresenter.PlayOnce("dialogue.prologue", WorkshopDialogueScripts.Prologue);
         }
-        if (WorkshopProgress.CanSubmit(focusSeason))
-            OpenStorage(focusSeason);
+        // Wait for the existing prologue and reward overlays before opening the clock.
+        arrival = season;
     }
 
     private void BuildWorldBackdrop()
@@ -247,6 +248,8 @@ public sealed class WorkshopMainHallWorld : MonoBehaviour
 
         WorkshopUi.PixelButton(frame, "Return To Title", new Rect(1722, 32, 162, 58),
             "返回封面", ReturnToTitle, false, 24);
+        WorkshopUi.PixelButton(frame, "Open Solar Clock", new Rect(394, 32, 220, 66),
+            "桑织时轮  T", () => { if (!InputBlocked) OpenClock(WorkshopSolarYear.Focus(RecommendedSeason())); }, true, 27);
 
         var controls = WorkshopUi.Card(frame, "Hall Controls", new Rect(36, 990, 714, 54),
             WorkshopUi.Ink, WorkshopUi.Bronze);
@@ -347,7 +350,7 @@ public sealed class WorkshopMainHallWorld : MonoBehaviour
     {
         if (!WorkshopProgress.IsUnlocked(season)) return;
         if (WorkshopProgress.CanSubmit(season)) OpenStorage(season);
-        else EnterSeason(season);
+        else OpenClock(WorkshopSolarYear.Focus(season));
     }
 
     private WorkshopHallInteractable CreateInteraction(string name, float x, string destination, string label,
@@ -387,6 +390,19 @@ public sealed class WorkshopMainHallWorld : MonoBehaviour
     {
         if (player == null) return;
         bool blocked = InputBlocked;
+        if (!blocked && arrival.HasValue)
+        {
+            var season = arrival.Value;
+            arrival = null;
+            if (WorkshopProgress.CanSubmit(season)) OpenStorage(season);
+            else OpenClock(WorkshopSolarYear.Focus(season));
+            blocked = true;
+        }
+        if (!blocked && Input.GetKeyDown(KeyCode.T))
+        {
+            OpenClock(WorkshopSolarYear.Focus(RecommendedSeason()));
+            blocked = true;
+        }
         WorkshopHallInteractable nearest = null;
         float nearestDistance = 2.15f;
 
@@ -439,20 +455,33 @@ public sealed class WorkshopMainHallWorld : MonoBehaviour
     }
 
     private bool InputBlocked =>
-        modalOpen || WorkshopQuestGuide.IsWorldOverlayActive || WorkshopDialoguePresenter.BlocksWorldInput ||
+        modalOpen || WorkshopRewardCards.IsBusy || WorkshopQuestGuide.IsWorldOverlayActive || WorkshopDialoguePresenter.BlocksWorldInput ||
         WorkshopKnowledgeView.IsOpen || WorkshopStorageView.IsOpen ||
         WorkshopNarrativeView.IsOpen || WorkshopChapterGuide.IsOpen || WorkshopHeritageBrief.IsOpen ||
         WorkshopCraftRecordView.BlocksWorldInput;
 
-    private void EnterSeason(WorkshopSeason season)
+    private void OpenClock(int term, int? from = null)
     {
         modalOpen = true;
         playerController?.SetControlEnabled(false);
+        WorkshopSolarClock.Show(term, WorkshopSolarYear.Focus(RecommendedSeason()), ChooseChapter, ResumeHall, from);
+    }
+
+    private void ChooseChapter(int term)
+    {
+        var season = WorkshopSolarYear.Season(term);
+        if (!WorkshopProgress.IsUnlocked(season)) { ResumeHall(); return; }
+        if (WorkshopProgress.CanSubmit(season))
+        {
+            modalOpen = false;
+            OpenStorage(season);
+            return;
+        }
         WorkshopChapterGuide.Show(season, () => WorkshopNarrativeView.PlaySeasonBriefing(season, () =>
         {
             if (player != null) lastPlayerX = player.position.x;
             SceneManager.LoadScene(WorkshopProgress.SceneName(season));
-        }), ResumeHall);
+        }), () => OpenClock(term, term));
     }
 
     private void OpenStorage(WorkshopSeason season)
@@ -469,7 +498,8 @@ public sealed class WorkshopMainHallWorld : MonoBehaviour
     {
         modalOpen = true;
         playerController?.SetControlEnabled(false);
-        WorkshopNarrativeView.ShowChapterInterlude(completed, next, () => EnterSeason(next), ResumeHall);
+        WorkshopNarrativeView.ShowChapterInterlude(completed, next,
+            () => OpenClock(WorkshopSolarYear.Focus(next), WorkshopSolarYear.Last(completed)), ResumeHall);
     }
 
     private void ResumeHall()

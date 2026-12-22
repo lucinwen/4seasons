@@ -14,7 +14,7 @@ internal sealed class WorkshopQuestGuide : MonoBehaviour
     private static WorkshopQuestGuide current;
     private static int lastDismissalFrame = -1;
     internal static bool IsOpen => current != null && current.card != null && current.card.gameObject.activeSelf;
-    internal static bool BlocksWorldInput => IsOpen || lastDismissalFrame == Time.frameCount ||
+    internal static bool BlocksWorldInput => WorkshopSolarClock.BlocksInput || IsOpen || lastDismissalFrame == Time.frameCount ||
         WorkshopDialoguePresenter.BlocksWorldInput || MiniGameCompletionAnimation.IsPlaying ||
         AutumnOfferingView.BlocksWorldInput || WorkshopObservationView.BlocksWorldInput ||
         WorkshopCraftRecordView.BlocksWorldInput || WorkshopHeritageBrief.IsOpen || SpringSilkwormWashOverlay.IsOpen ||
@@ -25,7 +25,7 @@ internal sealed class WorkshopQuestGuide : MonoBehaviour
     {
         get
         {
-            return MiniGameCompletionAnimation.IsPlaying || MiniGameOverlay.IsActive || HarvestOverlayManager.IsHarvestActive ||
+            return WorkshopSolarClock.BlocksInput || MiniGameCompletionAnimation.IsPlaying || MiniGameOverlay.IsActive || HarvestOverlayManager.IsHarvestActive ||
                 WinterDyeingOverlay.IsActive || WinterGrindingOverlay.IsActive || SpringSilkwormWashOverlay.IsOpen ||
                 WorkshopKnowledgeView.IsOpen || WorkshopSimpleGames.IsOpen || WorkshopCocoonSorting.IsOpen || WorkshopTailor.IsOpen || WorkshopWardrobe.IsOpen ||
                 WorkshopNarrativeView.IsOpen || SimplePopup.IsOpen || WorkshopDialoguePresenter.IsOpen ||

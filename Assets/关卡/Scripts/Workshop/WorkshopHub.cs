@@ -25,6 +25,8 @@ public sealed class WorkshopHub : MonoBehaviour
     private GameObject _returnButton;
     private GameObject _summerStorageButton;
     private bool _returnOnly;
+    private int _observedTerm;
+    private bool _checkTerm;
     private bool _finishModalOpen;
     private bool _dirty;
     private bool _leaving;
@@ -66,6 +68,7 @@ public sealed class WorkshopHub : MonoBehaviour
         hub._frame = frame;
         hub._returnOnly = true;
         hub._season = season;
+        hub._observedTerm = WorkshopSolarYear.Focus(season);
         hub._returnButton = WorkshopUi.Button(frame, "Return to Workshop", new Rect(46f, 978f, 228f, 64f),
             "返回工坊", hub.ReturnToWorkshop, WorkshopUi.Ink, size: 28,
             font: WorkshopArt.WorkshopFont).gameObject;
@@ -85,7 +88,27 @@ public sealed class WorkshopHub : MonoBehaviour
 
     private void OnEnable() => WorkshopProgress.Changed += OnProgressChanged;
     private void OnDisable() => WorkshopProgress.Changed -= OnProgressChanged;
-    private void OnProgressChanged() => _dirty = !_returnOnly;
+    private void OnProgressChanged()
+    {
+        if (_returnOnly) _checkTerm = true;
+        else _dirty = true;
+    }
+
+    // Wait for the existing game, dialogues and rewards to release input. Never launch a
+    // game from here: closing this interlude reveals the same character and station.
+    private bool ShowNextMoment()
+    {
+        if (!_checkTerm || Time.timeScale <= 0f || WorkshopMinigameMenu.IsPaused ||
+            WorkshopChapterGuide.IsOpen || WorkshopKnowledgeView.BlocksWorldInput) return false;
+        _checkTerm = false;
+        int prior = _observedTerm;
+        int next = WorkshopSolarYear.Focus(_season);
+        if (next <= prior || WorkshopProgress.IsComplete(_season) ||
+            WorkshopProgress.CanSubmit(_season) || !WorkshopProgress.IsUnlocked(_season)) return false;
+        _observedTerm = next;
+        WorkshopSolarClock.Show(next, next, null, null, prior, allowBrowse: false);
+        return true;
+    }
 
     private void Update()
     {
@@ -93,6 +116,7 @@ public sealed class WorkshopHub : MonoBehaviour
         {
             bool available = !_leaving && !_finishModalOpen && !WorkshopStorageView.IsOpen &&
                 !WorkshopRewardCards.IsBusy && !WorkshopQuestGuide.IsWorldOverlayActive && !WorkshopQuestGuide.BlocksWorldInput;
+            if (available && ShowNextMoment()) available = false;
             if (_returnButton != null && _returnButton.activeSelf != available) _returnButton.SetActive(available);
             bool summerReady = _season == WorkshopSeason.Summer &&
                 (WorkshopProgress.CanSubmit(WorkshopSeason.Summer) || WorkshopProgress.IsComplete(WorkshopSeason.Summer));
@@ -111,15 +135,16 @@ public sealed class WorkshopHub : MonoBehaviour
         if (_leaving || _finishModalOpen || WorkshopStorageView.IsOpen || WorkshopRewardCards.IsBusy) return;
         if (!WorkshopProgress.CanSubmit(WorkshopSeason.Summer) && !WorkshopProgress.IsComplete(WorkshopSeason.Summer)) return;
         _finishModalOpen = true;
-        WorkshopStorageView.ShowSummerHandoff(() => _finishModalOpen = false, (_, next) =>
+        WorkshopStorageView.ShowSummerHandoff(() => _finishModalOpen = false, (completed, next) =>
         {
             if (_leaving) return;
             _finishModalOpen = true;
-            WorkshopNarrativeView.PlaySeasonBriefing(next, () =>
+            int term = WorkshopSolarYear.Focus(next);
+            WorkshopSolarClock.Show(term, term, _ => WorkshopNarrativeView.PlaySeasonBriefing(next, () =>
             {
                 _leaving = true;
                 SceneManager.LoadScene(WorkshopProgress.SceneName(next));
-            });
+            }), () => _finishModalOpen = false, WorkshopSolarYear.Last(completed), allowBrowse: false);
         });
         // Returning from this offer stays in summer; the persistent button can reopen it.
         WorkshopProgress.MarkStep("summer.storage.offered");
