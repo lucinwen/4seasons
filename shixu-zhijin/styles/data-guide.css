@@ -1,0 +1,133 @@
+/* The reader is a reversible supplement, never part of the original plate geometry. */
+.silk-data-guide{
+ --g-paper:#f9f3e5;--g-panel:#eee5d2;--g-text:#223a30;--g-sub:#4e685a;
+ --g-line:#46604d50;--g-on:#315544;--g-hot:#90562a;--g-hi:#f7efd9;
+ position:fixed; inset:0; margin:auto; width:min(680px,calc(100% - 28px));
+ max-height:calc(100vh - 28px); max-height:min(760px,calc(100dvh - 28px));
+ padding:0; overflow:auto; overscroll-behavior:contain; border:1px solid var(--g-line);
+ border-radius:18px; color:var(--g-text); background:var(--g-paper);
+ box-shadow:0 24px 90px #051c18aa; font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;
+}
+html[data-tone="dark"] .silk-data-guide{
+ --g-paper:#162a26;--g-panel:#213a32;--g-text:#f6ecd4;--g-sub:#adbdac;
+ --g-line:#c5d5c449;--g-on:#bed4ae;--g-hot:#ffca81;--g-hi:#132823;
+}
+.silk-data-guide::backdrop{background:#0a1c18a0;backdrop-filter:blur(4px)}
+.silk-data-guide :is(h2,h3,p,ol,ul,figure){margin:0}
+.silk-guide-head{
+ padding:22px 27px 9px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.silk-guide-head h2{color:var(--g-text);font:700 clamp(27px,5vw,39px)/1.2 Wen,"Songti SC","SimSun",serif;letter-spacing:.06em}
+.silk-guide-kicker,.silk-guide-axis-label{color:var(--g-sub);font-size:.8rem;letter-spacing:.065em}
+.silk-guide-head .silk-guide-kicker{margin-bottom:3px}
+.silk-guide-close{border:1px solid var(--g-line);width:44px;height:44px;flex:none;border-radius:50%;font-size:25px;line-height:1}
+.silk-guide-tabs,.silk-guide-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.silk-guide-tabs{padding:0 25px 3px;border-bottom:1px solid var(--g-line)}
+.silk-guide-tabs button,.silk-guide-picks button{min-height:44px;line-height:1.18;font-weight:650;font-size:.875rem}
+.silk-guide-tabs button{padding:4px;border-bottom:2px solid transparent}
+.silk-guide-tabs button[aria-current]{border-color:var(--g-hot);color:var(--g-hot)}
+.silk-guide-body{padding:17px 27px 24px;display:grid;gap:13px}
+.silk-guide-intro{color:var(--g-sub)}
+.silk-guide-chart,.silk-guide-note{border:1px solid var(--g-line);border-radius:12px;background:var(--g-panel);padding:11px 14px}
+.silk-guide-chart figcaption{font-size:.91rem;font-weight:720;margin-bottom:4px}
+.silk-guide-axis-label{font-size:.715rem}
+.silk-guide-axis-label.bottom{margin-bottom:7px}
+.silk-guide-graph{padding:0 17px}
+.silk-guide-plot{
+ position:relative;height:69px;border-bottom:1px solid var(--g-line);
+ background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--g-line) calc(25% - 1px),var(--g-line) 25%);
+}
+.silk-guide-leafstem{
+  position:absolute;left:var(--pos);bottom:0;transform:translateX(-50%);width:8px;height:var(--height);
+  background:var(--g-on);border-radius:7px 7px 0 0;opacity:.82;
+}
+.silk-guide-leafstem span{position:absolute;top:-2px;left:13px;white-space:nowrap;font-size:.71rem;font-weight:700;line-height:1;display:block}
+.silk-guide-leafstem:last-child span{left:auto;right:13px}
+.silk-guide-leafstem.is-picked{background:var(--g-hot);opacity:1}
+.silk-guide-leafstem.is-picked span{color:var(--g-hot)}
+.silk-guide-solar{position:relative;height:42px}
+.silk-guide-term{position:absolute;left:var(--pos);transform:translateX(-50%);text-align:center;line-height:1.2;top:0;white-space:nowrap;font-size:.73rem;color:var(--g-sub)}
+.silk-guide-term::before{content:"";display:block;background:var(--g-on);width:1px;height:5px;margin:0 auto 3px}
+.silk-guide-term strong,.silk-guide-term small{display:block}
+.silk-guide-picks button{flex-direction:column;gap:2px;border:1px solid var(--g-line);border-radius:8px;padding:4px}
+.silk-guide-picks button small{font-weight:400;font-size:.73rem}
+.silk-guide-picks button[aria-pressed="true"]{background:var(--g-on);color:var(--g-hi);border-color:var(--g-on)}
+.silk-guide-note h3{line-height:1.25;margin:2px 0 5px;font-size:1.14rem}
+.silk-guide-note p{margin:0}
+.silk-guide-sources summary{color:var(--g-sub);cursor:pointer;min-height:44px;line-height:44px;font-size:.88rem}
+.silk-guide-sources ul{padding:0 0 0 1.25rem;font-size:.83rem}
+.silk-guide-sources a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
+.silk-guide-chain{display:flex;gap:2px 6px;flex-wrap:wrap;align-items:center;list-style:none;padding:0;font-size:.87rem}
+.silk-guide-chain li{display:flex;align-items:center;gap:6px}
+.silk-guide-chain li:not(:last-child)::after{content:"›";color:var(--g-hot);font-size:1.2em}
+.silk-data-guide :is(button,a,summary):focus-visible{outline:2px solid var(--g-hot);outline-offset:2px}
+@media(max-width:520px){
+ .silk-data-guide{border-radius:13px;width:calc(100% - 12px);max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);font-size:14px}
+ .silk-guide-head{padding:13px 13px 7px}
+ .silk-guide-tabs{padding:0 9px 2px}
+ .silk-guide-tabs button,.silk-guide-picks button{font-size:.78rem}
+ .silk-guide-body{padding:11px 13px 16px;gap:9px}
+ .silk-guide-chart,.silk-guide-note{padding:8px 10px}
+}
+.silk-guide-toolbar{position:sticky;top:0;z-index:1;background:var(--g-paper)}
+/* Two date lanes use the same scale; orange connects their selected points. */
+.silk-guide-link-track{height:9px;position:relative}
+.silk-guide-link-mark{position:absolute;left:var(--from);width:max(2px,var(--until));height:2px;top:3px;background:var(--g-hot)}
+.silk-guide-link-mark::before,.silk-guide-link-mark::after{content:"";position:absolute;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--g-hot);transform:translateX(-50%)}
+.silk-guide-link-mark::after{left:100%}
+.silk-guide-term.is-picked{color:var(--g-hot)}
+.silk-guide-term.is-picked::before{background:var(--g-hot);width:2px}
+.silk-guide-prompt{margin-bottom:6px!important}
+.silk-guide-picks.term{margin-top:5px}
+.silk-guide-picks button.is-related:not([aria-pressed="true"]){border-color:var(--g-hot);color:var(--g-hot)}
+.silk-guide-routes{border-top:1px solid var(--g-line);padding-top:9px}
+.silk-guide-routes>div{display:flex;flex-wrap:wrap;gap:5px 14px}
+.silk-guide-routes a{padding:4px 0;display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-underline-offset:4px;color:var(--g-text)}
+@media(max-width:370px){
+ .silk-guide-chart .silk-guide-picks button{font-size:.77rem}
+ .silk-guide-chart .silk-guide-picks button small{font-size:.65rem}
+}
+.silk-data-guide .silk-guide-pair{line-height:1.4;font-size:.88rem;font-weight:720;color:var(--g-hot)}
+.silk-data-guide {scroll-padding-top:155px;scrollbar-width:thin;scrollbar-color:var(--g-line) transparent}
+.silk-guide-graph {margin-block:8px; padding-inline:21px}
+.silk-guide-leafstem,.silk-guide-term {cursor:pointer;touch-action:manipulation}
+.silk-guide-leafstem::after,.silk-guide-term::after {
+ content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:40px;height:100%;min-height:42px;
+}
+.silk-guide-term::after {top:0;bottom:auto}
+.silk-guide-term small {font-variant-numeric:tabular-nums;font-size:12px}
+.silk-guide-axis-label {font-size:12px;letter-spacing:.01em;text-wrap:pretty}
+.silk-guide-tabs button,.silk-guide-picks button {white-space:nowrap}
+#silk-data-guide .silk-guide-tabs button:focus-visible {outline:2px solid var(--g-hot);outline-offset:-3px;box-shadow:none}
+.silk-guide-picks button small {font-size:12px;line-height:1.25;font-variant-numeric:tabular-nums}
+.silk-guide-body {font-family:Wen,"Songti SC",serif;font-size:clamp(15px,2.6vw,17px);line-height:1.68}
+.silk-guide-note h3 {line-height:1.45;text-wrap:balance}
+.silk-guide-chart,.silk-guide-sources,.silk-guide-routes {font-family:system-ui,"Microsoft YaHei",sans-serif}
+.silk-guide-note {border-radius:0;border:0;border-left:3px solid var(--g-hot);background:none;padding-block:2px}
+.silk-guide-head h2 {font:normal clamp(22px,6.65vw,34px)/1.25 Brush,Wen,serif;letter-spacing:.02em}
+.silk-guide-routes a {text-decoration:none; gap:3px}
+@media(hover:hover) {
+ .silk-guide-leafstem:hover {background:var(--g-hot);opacity:1}
+ .silk-guide-term:hover,.silk-guide-tabs button:hover,.silk-guide-routes a:hover {color:var(--g-hot)}
+ .silk-guide-picks button:hover {border-color:var(--g-hot)}
+}
+@media(max-width:370px) {
+ .silk-guide-head {gap:4px;padding-inline:10px}
+ .silk-guide-tabs {gap:0;padding-inline:4px}
+ .silk-guide-tabs button {font-size:clamp(11px,3.6vw,12px);padding-inline:0}
+ .silk-guide-chart .silk-guide-picks button small {font-size:12px}
+}
+@media(max-width:345px) {
+ .silk-guide-head h2 {font-size:21px}
+ .silk-guide-tabs button {font-size:12px;white-space:normal;text-wrap:balance}
+}
+@media(max-height:480px) {
+ .silk-guide-head {padding:3px 14px 0;align-items:center}
+ .silk-guide-head h2 {font-size:23px}
+ .silk-guide-head .silk-guide-kicker {display:none}
+ .silk-data-guide {scroll-padding-top:97px}
+}
+@media (max-width:420px){
+ .silk-guide-chart .silk-guide-plot{height:61px}
+ .silk-guide-chart .silk-guide-solar{height:34px}
+}

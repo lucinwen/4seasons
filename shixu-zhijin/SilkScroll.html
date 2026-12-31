@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f2e5">
+<meta name="description" content="谷雨喂蚕，小满缫丝。走进四时织坊寻找蚕茧的产地，沿六幕长卷读懂节气与桑蚕丝织。">
+<title>时序织锦 · 二十四节气与桑蚕丝织 | 六幕长卷</title>
+<link rel="stylesheet" href="styles/viewer.css">
+<link rel="stylesheet" href="styles/plate-motion.css">
+<link rel="stylesheet" href="styles/sankey-stream.css">
+<link rel="stylesheet" href="styles/figma-traces.css">
+<link rel="stylesheet" href="styles/chapter-cues.css">
+<link rel="stylesheet" href="styles/navigator.css">
+<link rel="stylesheet" href="styles/data-guide.css">
+<link rel="stylesheet" href="styles/a11y.css">
+<link rel="stylesheet" href="styles/touch-reader.css">
+<link rel="icon" href="assets/knot.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/detail-refinements.css">
+<link rel="stylesheet" href="styles/opening.css">
+<link rel="stylesheet" href="styles/exhibition.css">
+<link rel="stylesheet" href="styles/interaction.css">
+<link rel="stylesheet" href="styles/presenter.css">
+<link rel="stylesheet" href="styles/alcove.css">
+<link rel="stylesheet" href="styles/loom-map.css">
+<link rel="stylesheet" href="styles/atelier.css">
+<link rel="stylesheet" href="styles/handscroll.css">
+<link rel="stylesheet" href="styles/hanging.css">
+<script>
+{
+  let tone=new URLSearchParams(location.search).get('theme');
+  if(tone!=='light'&&tone!=='dark'){
+    try{tone=localStorage.getItem('shixu-zhijin:palette')}catch{}
+  }
+  const root=document.documentElement;
+  root.dataset.tone=tone==='dark'?'dark':'light';
+  root.classList.toggle('read-direct',new URLSearchParams(location.search).get('view')==='read');
+}
+</script>
+<script defer src="scripts/terms.js"></script>
+<script defer src="scripts/scroll-motion.js"></script>
+<script defer src="scripts/objects-motion.js"></script>
+<script defer src="scripts/atlas-motion.js"></script>
+<script defer src="scripts/weave.js"></script>
+<script defer src="scripts/compare.js"></script>
+<script defer src="scripts/motif.js"></script>
+<script defer src="scripts/competition-video.js"></script>
+<script defer src="scripts/icon-reveal.js"></script>
+<script defer src="scripts/plate-motion.js"></script>
+<script defer src="scripts/touch-reader.js"></script>
+<script defer src="scripts/data-guide.js"></script>
+<script defer src="scripts/interaction.js"></script>
+<script defer src="scripts/reader.js"></script>
+<script defer src="scripts/sankey-stream.js"></script>
+<script defer src="scripts/navigator.js"></script>
+<script defer src="scripts/a11y.js"></script>
+<script defer src="scripts/opening.js"></script>
+<script defer src="scripts/exhibition.js"></script>
+<script defer src="scripts/lookup.js"></script>
+<script defer src="scripts/alcove.js"></script>
+<script defer src="scripts/loom-map.js"></script>
+<script defer src="scripts/atelier.js"></script>
+<script defer src="scripts/hanging.js"></script>
+</head>
+<body>
+<dialog id="almanac" aria-label="节气图鉴">
+  <button type="button" class="leave-window" aria-label="关闭图鉴">×</button>
+  <p class="year-caption">选一个节气，看看蚕家在忙什么</p>
+    <div class="term-dial" role="group" aria-label="点选节气，查看当时的蚕事">
+      <div class="dial-lines" aria-hidden="true"></div>
+      <button type="button" id="gold-motif" aria-label="欣赏小满团花 · 金茧引丝" title="小满 · 金茧引丝">
+        <img src="assets/previews/cocoon.webp" alt="金茧引丝团花" fetchpriority="low" width="1240" height="1240">
+      </button>
+      <div class="term-points"></div>
+    </div>
+  <nav class="four-seasons" aria-label="四季工艺">
+    <button type="button" data-step="0"><img src="assets/previews/spring.webp" alt=""><strong>春</strong><span>植桑养蚕</span></button>
+    <button type="button" data-step="2"><img src="assets/previews/summer.webp" alt=""><strong>夏</strong><span>煮茧缫丝</span></button>
+    <button type="button" data-step="3"><img src="assets/previews/autumn.webp" alt=""><strong>秋</strong><span>织造染整</span></button>
+    <button type="button" data-step="5"><img src="assets/previews/winter.webp" alt=""><strong>冬</strong><span>裁剪成衣</span></button>
+  </nav>
+</dialog>
+<dialog id="game-film" aria-labelledby="film-title">
+ <button type="button" class="leave-window" aria-label="关闭原型演示">×</button>
+ <h2 id="film-title">四时织坊 · 寄明信片</h2>
+ <p>游戏原型录屏　·　约 1 分钟</p>
+ <video controls playsinline preload="none" aria-label="原游戏中挑选、写下和寄出四季明信片的演示" src="assets/workshop/post-office.mp4"></video>
+ <button type="button" id="from-film">试玩网页工坊　→</button>
+</dialog>
+<dialog id="atelier" aria-labelledby="stationTitle">
+ <nav class="station-tabs" aria-label="切换工坊任务">
+  <button type="button" data-tab="0">喂蚕</button><i></i>
+  <button type="button" data-tab="1">缫丝</button><i></i>
+  <button type="button" data-tab="2">产地</button>
+ </nav>
+ <button type="button" class="leave-window" aria-label="离开工坊">×</button>
+ <div class="bench-body">
+   <h2 id="stationTitle" tabindex="-1"></h2>
+   <p id="stationIntro"></p>
+   <div id="stationMount"></div>
+   <div class="bench-foot"><button type="button" id="learn-more"></button><span id="progress-seals" aria-live="polite"></span><button type="button" id="next-task"></button></div>
+ </div>
+</dialog>
+<div id="scroll-book">
+<div class="handscroll" aria-hidden="true">
+  <div class="silk-mount"><div class="silk-field"></div></div>
+</div>
+<header id="scroll-head" aria-label="卷首">
+  <h1 class="silk-a11y-only" tabindex="-1" id="scroll-title">时序织锦 · 六幕展板</h1>
+  <div class="hanging-rope" aria-hidden="true"></div>
+  <nav aria-label="展板与工坊" class="mount-links">
+    <button type="button" id="start-tour" aria-haspopup="dialog"><img src="assets/workshop/cocoons.webp" alt=""><span>四时织坊</span></button>
+    <button type="button" id="reopen-roll" data-open-roll><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM2 4h20M2 20h20M12 8v8m-4-4 4 4 4-4"/></svg>重展全卷</button>
+    <button type="button" data-fullscreen><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><span>全屏</span></button>
+  </nav>
+</header>
+<div id="reel-track" aria-hidden="true">
+ <div id="moving-hem"><div class="wound-silk"></div></div>
+</div>
+<div id="roll-transport" role="group" aria-label="展卷控制" hidden>
+  <button id="roll-pause" type="button" aria-keyshortcuts="Space"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>暂停</span></button>
+  <button id="roll-read" type="button" aria-keyshortcuts="Escape">直接阅读</button>
+</div>
+<main aria-label="时序织锦 · 桑蚕丝织长卷" id="ribbon"></main>
+<footer id="colophon">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(24 24)" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 -22 Q6 -18 8 -12 L-8 4 Q-14 10 -20 4 L-23 0 L-20 -4 Q-14 -10 -8 -4 L8 12 Q6 18 0 22 Q-6 18 -8 12 L8 -4 Q14 -10 20 -4 L23 0 L20 4 Q14 10 8 4 L-8 -12 Q-6 -18 0 -22Z"/><path d="M0 -16 L16 0 0 16 -16 0Z M0 -7 L7 0 0 7 -7 0Z"/><circle fill="currentColor" cx="0" cy="0" r="2"/></g></svg>
+  <h2>四时流转，丝缕相连</h2>
+  <div><button type="button" id="open-almanac" aria-haspopup="dialog">节气图鉴</button><button type="button" id="watch-game" aria-haspopup="dialog">原型演示</button><button type="button" id="credits">设计与来源</button><button type="button" id="end-lab">动手体验</button><button type="button" data-open-roll>重展全卷</button><button type="button" id="end-home">回到卷首 ↑</button></div>
+</footer>
+</div>
+<nav id="controls" aria-label="长卷工具">
+<button id="palette" type="button" class="toneButton" title="切换到深色墨青版" aria-label="切换到深色墨青版" aria-pressed="false"><i class="swatch" aria-hidden="true"></i><span>深色</span></button>
+<button id="menu" aria-label="长卷目录与搜索" title="目录与搜索（/）"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg><span>目录</span></button>
+<button id="pathway" aria-label="工序导览" aria-pressed="false" title="跟着丝线走过六道工序"><svg viewBox="0 0 24 24"><path d="M5 7h10a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h10M5 4 2 7l3 3 3-3zM19 16l3 3-3 3"/></svg><span>导览</span></button>
+<button id="playlab" aria-label="动手体验" title="织布、看传播、识器具、比产量"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 20h20M6 2v11m0 3v6M10 2v9m0 4v7M14 2v7m0 4v9M18 2v5m0 4v11M1 17q5-9 22-10-7 9-22 10zm9-4 4-2"/></svg><span>体验</span></button>
+<button type="button" data-cinema aria-label="从本幕自动展映" title="从本幕自动展映"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg><span>展映</span></button>
+<button id="motion" aria-label="暂停动效" title="暂停动效" aria-pressed="true"><svg viewBox="0 0 24 24"><path class="pause" d="M7 5v14M17 5v14"/><path class="play" d="M6 4v16l13-8z"/></svg><span>暂停</span></button>
+<button id="enlarge" aria-label="放大细看" title="放大细看"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg><span>放大</span></button>
+<button id="top" aria-label="回到卷首" title="回到卷首"><svg viewBox="0 0 24 24"><path d="M4 4h16M6 14l6-6 6 6M12 9v12"/></svg><span>卷首</span></button>
+</nav>
+<nav id="screen-tools" aria-label="展映控制" hidden>
+  <button type="button" id="screen-prev" aria-label="上一幕" title="上一幕（←）">‹</button>
+  <output id="screen-count"></output>
+  <button type="button" id="screen-next" aria-label="下一幕" title="下一幕（→）">›</button>
+  <button type="button" id="screen-play" title="暂停或继续（空格）">暂停</button>
+  <button type="button" id="screen-read">读本幕</button>
+  <button type="button" id="screen-zoom">放大</button>
+  <button type="button" data-fullscreen><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><span>全屏</span></button>
+  <button type="button" id="screen-exit" title="退出展映（Esc）">退出展映</button>
+  <div id="screen-time" aria-hidden="true"></div>
+</nav>
+<div id="toneStatus" class="srOnly" role="status"></div>
+<div id="hovernote" aria-hidden="true" hidden><strong></strong><span></span></div>
+<aside id="trail" aria-label="六道丝绸工序" hidden>
+  <button id="endTrail" aria-label="结束导览">×</button>
+  <div id="guideInfo" aria-live="polite"><span></span><b></b><em></em></div>
+  <p id="guideExplanation"></p>
+  <div id="guideTrack"><div></div><input type="range" min="0" max="5" step="1" value="0" aria-label="拖动切换工序"></div>
+  <div id="guideFooter"><button id="tourBack" type="button">上一步</button><button id="tourMore" type="button">看细节</button><button id="tourNext" type="button">下一道</button></div>
+</aside>
+<div class="progress" aria-hidden="true"></div>
+<dialog id="album" aria-label="长卷目录与搜索"><div class="dialogTitle"><h2>长卷目录</h2><button id="albumTone" type="button" class="toneButton" title="切换到深色墨青版" aria-label="切换到深色墨青版" aria-pressed="false"><i class="swatch" aria-hidden="true"></i><span>深色</span></button><button data-dismiss aria-label="关闭">×</button></div><div id="directory-search" role="search">
+ <div class="lookup-field">
+   <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+   <input type="search" id="find-entry" aria-label="搜索六幕内容" aria-controls="found-entries" placeholder="搜节气、器具、纹样、产地…" autocomplete="off" enterkeyhint="search">
+   <button type="button" aria-label="清空搜索" id="reset-entry" hidden>×</button>
+ </div>
+ <div id="quick-find" aria-label="推荐查找"><button type="button">小满</button><button type="button">织锦</button><button type="button">团花</button><button type="button">广西</button></div>
+</div>
+<div id="grid"></div>
+<section id="found-entries" aria-label="搜索结果" hidden><p id="match-count" role="status"></p><div id="matches"></div></section>
+</dialog>
+<dialog id="story" aria-labelledby="headline"><div class="dialogTitle"><button id="previous" aria-label="返回上一条" hidden>‹ 返回</button><div id="category"></div><button data-dismiss aria-label="关闭">×</button></div><h2 id="headline"></h2><div id="detail"></div><div id="lab"></div><div id="related"></div></dialog>
+
+<dialog id="zoomview" aria-label="原图放大查看"><div class="zoom-tools"><button id="zoomTone" type="button" class="toneButton" title="切换到深色墨青版" aria-label="切换到深色墨青版" aria-pressed="false"><i class="swatch" aria-hidden="true"></i><span>深色</span></button><button data-size="-1" aria-label="缩小">−</button><output></output><button data-size="1" aria-label="放大">＋</button><button data-dismiss aria-label="关闭放大">×</button></div><div id="glass"><div><img alt="展板细节" draggable="false"></div></div></dialog>
+<noscript>请启用 JavaScript 浏览时序织锦长卷。</noscript>
+</body>
+</html>

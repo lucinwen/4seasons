@@ -1,0 +1,81 @@
+/* Reader controls outside the actual Figma plate. */
+#zoomview.touchReaderReady .zoom-tools {padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));gap:clamp(4px,1vw,14px);min-height:52px;height:auto;}
+#zoomview.touchReaderReady .zoom-tools button {position:static;min-height:44px;min-width:44px;flex-shrink:0;}
+#zoomview.touchReaderReady .zoom-tools output {width:auto;min-width:3.25ch;font-variant-numeric:tabular-nums;}
+#zoomFit {font:500 14px/1 system-ui,sans-serif;border:1px solid #f5ead75c;border-radius:4px;}
+#zoomFit:active {background:#fff3d122;}
+#zoomFit[aria-pressed=true] {background:#f1d79c;color:#173326;border-color:#f1d79c;}
+#glass:focus-visible {outline:2px solid #f3cd83;outline-offset:-2px;}
+#zoomview.touchReaderReady .zoomHint {display:none;}
+.touchReaderHelp {display:block;flex:none;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #eee3c530;text-align:center;background:#172c24;color:#fff4dc;font:14px/1.35 system-ui,'Microsoft YaHei',sans-serif;}
+.readerHeading,.readerReturn{display:none}
+@media(max-width:640px) and (any-pointer:coarse){
+ #zoomview.touchReaderReady .readerHeading{
+   display:block;flex:none;margin:0;padding:calc(9px + env(safe-area-inset-top)) 14px 9px;
+   text-align:center;line-height:1.45;letter-spacing:.02em;
+   border-bottom:1px solid #eee3c530;background:#172c24;color:#fff4dc;font-size:14px;
+ }
+ #zoomview.touchReaderReady .zoom-tools{
+   order:2;min-height:55px;padding-top:4px;padding-bottom:calc(5px + env(safe-area-inset-bottom));
+   gap:clamp(4px,1.4vw,9px);border-top:1px solid #eee3c52b;
+ }
+ #zoomview.touchReaderReady .zoom-tools button{border-radius:5px}
+ #zoomview.touchReaderReady .zoom-tools :is([data-size],[data-dismiss]):active{background:#fff3d122}
+ #zoomview.touchReaderReady .zoom-tools [data-dismiss]{width:auto;padding:0 7px;gap:4px;color:#fff1d4}
+ .readerReturn{display:inline;font:500 14px/1 system-ui,sans-serif}
+ .touchReaderHelp{order:1;padding:6px 10px;font-size:13px;color:#f4e4bd;}
+}
+@media(max-width:590px){
+ #story .dialogTitle button,#album .dialogTitle button {min-inline-size:44px;min-block-size:44px;}
+ #story :is(.termList,.choices,#related) button {min-block-size:44px;}
+ #grid [aria-current=location] {color:#f5d28b;}
+ 
+}
+@media(max-width:360px){#zoomview.touchReaderReady .zoom-tools{gap:3px}}
+#zoomview.touchReaderReady {
+  --reader-paper:#172c24;
+  --reader-stroke:#eee3c53d;
+  --reader-text:#fff4dc;
+  --reader-highlight:#eac782;
+}
+[data-tone=dark] #zoomview.touchReaderReady {--reader-paper:#102b2b}
+#zoomview.touchReaderReady :is(.readerHeading,.silk-zoom-picker,.touchReaderHelp,.zoom-tools) {
+  background:var(--reader-paper); color:var(--reader-text);
+}
+#zoomview.touchReaderReady .zoom-tools {border-bottom:1px solid var(--reader-stroke)}
+#zoomview .readerOverview {
+  position:absolute;left:max(10px,env(safe-area-inset-left));top:3px;
+  width:46px;height:46px;touch-action:none;cursor:crosshair;z-index:3;
+}
+.readerOverview span {
+  position:relative;display:block;width:28px;aspect-ratio:1190/842;
+  overflow:hidden;outline:1px solid #e2c88f88;
+  background:var(--reader-paper) center / 100% 100% no-repeat;
+}
+.readerOverview i {
+  position:absolute;border:1px solid #fff4bf;
+  outline:1px solid #5a451a;box-shadow:0 0 0 50px #071e1db8;
+}
+#zoomview.touchReaderReady .silk-zoom-picker summary {display:list-item;margin:auto;min-height:39px;padding:9px 12px;color:var(--reader-highlight)}
+#zoomview.touchReaderReady .silk-zoom-pick-row {justify-content:center}
+#zoomview.touchReaderReady .silk-zoom-pick-row select {min-width:0}
+#zoomview.touchReaderReady .zoom-tools button {border-radius:7px}
+#zoomview.touchReaderReady .zoom-tools :is(button:hover,button:active):not([aria-pressed=true]) {background:#fff3d117}
+@media (min-width:860px) {
+  #zoomview.touchReaderReady .readerHeading {display:block;position:absolute;left:64px;top:0;margin:0;font:17px/52px Wen,serif;z-index:3}
+  #zoomview.touchReaderReady .zoom-tools [data-dismiss] {position:absolute;right:18px;width:auto;padding-inline:12px;gap:7px}
+  #zoomview .readerReturn {display:inline;font:16px/1 Wen,serif}
+}
+@media (max-width:640px) and (any-pointer:coarse) {
+  #zoomview.touchReaderReady .readerHeading {min-height:calc(48px + env(safe-area-inset-top));padding:calc(13px + env(safe-area-inset-top)) 49px 10px;font:16px/1.35 Wen,serif}
+  #zoomview .readerOverview {top:calc(1px + env(safe-area-inset-top));left:max(4px,env(safe-area-inset-left))}
+  #zoomview .silk-zoom-pick-row {flex-wrap:nowrap}
+  #zoomview .silk-zoom-pick-row button {flex:none}
+  #zoomview .silk-zoom-pick-row select {flex:1;font-size:16px}
+}
+@media (max-width:460px) and (not (any-pointer:coarse)) {
+  #zoomview .readerOverview {display:none}
+}
+@media(max-height:450px) {
+  #zoomview .touchReaderHelp {display:none}
+}

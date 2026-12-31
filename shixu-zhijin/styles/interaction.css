@@ -1,0 +1,211 @@
+/* Narrow strokes and small points replace the outlines of invisible buttons.
+   Geometry, pointer capture and keyboard hit areas remain independent of paint. */
+.region,.lens{
+ --strand:#995b23;--glint:#ffda85;--edge:#fff8de;--light:#ffdb74;
+ --strand-size:2px;--seed:5px;
+}
+[data-tone=dark] :is(.region,.lens){--strand:#ffda87;--glint:#ffefb6;--edge:#392610;--light:#ffc66c}
+.region{outline:none;background:none;box-shadow:none;scroll-margin-block:80px}
+.region:focus-visible{--strand-size:3px;--seed:8px}
+.region[data-pressed]{--strand-size:3px;--seed:7px}
+.region::before,.region::after,.lens::before,.lens::after{
+ position:absolute;pointer-events:none;
+}
+.region:is([data-engaged],[data-pressed],:focus-visible)::before,
+.region:is([data-engaged],[data-pressed],:focus-visible)::after,
+.lens::before,.lens::after{content:''}
+:is(.region,.lens)::before{
+ bottom:4%;left:2%;width:96%;height:var(--strand-size);border-radius:100%;
+ background:linear-gradient(90deg,transparent,var(--strand) 18%,var(--strand) 72%,var(--glint) 95%,transparent);
+ filter:drop-shadow(0 .5px .6px var(--edge));transform-origin:left center;
+ animation:pull-strand .22s ease-out both
+}
+:is(.region,.lens)::after{
+ width:var(--seed);height:var(--seed);border-radius:75% 18% 75% 18%;right:4%;bottom:4%;
+ background:var(--glint);box-shadow:0 0 0 1px #95521c,0 0 6px 2px #ffdb8e9e;
+ transform:translate(35%,35%);animation:seed-light .2s ease-out both
+}
+:is(.region,.lens)[data-mark=vertical]::before{
+ top:3%;left:auto;right:3%;height:94%;width:var(--strand-size);
+ background:linear-gradient(transparent,var(--strand) 14%,var(--strand) 80%,var(--glint) 95%,transparent);
+ transform-origin:center top;animation-name:pull-warp
+}
+:is(.region,.lens)[data-mark=vertical]::after{right:3%;bottom:7%}
+:is(.region,.lens)[data-mark=title]::before{width:min(68%,200px);left:1.5%}
+:is(.region,.lens)[data-mark=title]::after{left:1.5%;right:auto}
+:is(.region,.lens)[data-mark=row]::before{width:100%;left:0;bottom:0}
+:is(.region,.lens)[data-mark=row]::after{left:0;right:auto;bottom:2%}
+:is(.region,.lens):is([data-mark=art],[data-mark=motif])::before{
+ inset:0;width:auto;height:auto;transform-origin:center;filter:none;
+ background:radial-gradient(ellipse at 50% 52%,#fff6c339,var(--aura,#ffd47131) 36%,transparent 71%);
+ animation-name:light-up;animation-duration:.29s
+}
+:is(.region,.lens)[data-mark=art]::after{
+ bottom:12%;right:12%;width:calc(var(--seed) * 1.7);height:calc(var(--seed) * 1.7);
+ border-radius:98% 4%;transform:rotate(14deg);
+}
+:is(.region,.lens)[data-mark=motif]::before{
+ border-radius:50%;box-shadow:0 0 12px #ffe09369,inset 0 0 16px #ffd5714a;
+}
+:is(.region,.lens)[data-mark=motif]::after{bottom:14%;right:14%}
+/* Let the board's own moving motif, data mark or wheel carry the hover.
+   The smaller fallback remains visible over native animation and paused boards. */
+body:not(.noMotion):not([data-screen-paused]) .panel:not([data-original-motion]) .region.drawn-by-plate:not(:focus-visible):not([data-pressed])::before,
+body:not(.noMotion):not([data-screen-paused]) .panel:not([data-original-motion]) .region.drawn-by-plate:not(:focus-visible):not([data-pressed])::after{content:none}
+.region[data-stage]:not(.picture)[data-mark=art]::after{bottom:6%;right:3%}
+.region:focus-visible::after{
+ box-shadow:0 0 0 2px #74421f,0 0 0 3px #fffdef,0 0 9px #fec566;
+}
+.region:focus-visible[data-mark=art]::before{--aura:#ffd47158}
+.lens-plane{position:absolute;overflow:hidden;pointer-events:none;z-index:1}
+.lens{position:absolute;pointer-events:none}
+#glassHelp[data-point]{font-size:0;min-height:35px}
+#glassHelp[data-point]::before{
+ content:attr(data-point);display:block;color:var(--reader-highlight);font:16px/19px var(--serif);
+ white-space:nowrap;text-overflow:ellipsis;overflow:hidden
+}
+#hovernote{
+ position:fixed;display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center;
+ gap:3px 11px;pointer-events:none;z-index:10;border-radius:22px;max-width:min(420px,94vw);
+ padding:7px 17px 8px;background:#183b30f5;color:#fff8e9;
+ font:15px/1.55 var(--serif);box-shadow:0 5px 16px #17201524;
+ text-align:center;text-wrap:pretty;animation:label-rise .16s ease-out both
+}
+#hovernote strong{font:normal 17px var(--serif);color:#f5d394}
+#hovernote span:not(:empty)::before{content:'·';margin-right:10px;color:#edc788}
+/* In the wide layout, read annotations in the margin without covering the subject. */
+#hovernote[data-margin]{
+ flex-direction:column;align-items:center;box-shadow:none;background:none;gap:6px;
+ width:clamp(126px,calc((100vw - 1110px)/2),188px);padding:14px 4px 0;
+ color:var(--leaf);text-wrap:balance;line-height:1.55
+}
+#hovernote[data-margin]::before{
+ content:'';position:absolute;top:0;width:66%;height:1px;
+ background:linear-gradient(90deg,transparent,var(--foil),transparent)
+}
+#hovernote[data-margin] strong{font-size:18px;line-height:1.4;color:var(--copper)}
+#hovernote[data-margin] span{white-space:pre-line}
+#hovernote[data-margin] span::before{content:none}
+body:has(dialog[open]) #hovernote{display:none}
+@keyframes seed-light{from{opacity:0}to{opacity:1}}
+@keyframes pull-strand{from{transform:scaleX(.08);opacity:.2}to{transform:scaleX(1);opacity:1}}
+@keyframes pull-warp{from{transform:scaleY(.08);opacity:.2}to{transform:scaleY(1);opacity:1}}
+@keyframes light-up{from{transform:scale(.68);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes label-rise{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .region::before,.region::after,.lens::before,.lens::after,#hovernote{animation:none}
+}
+body.noMotion :is(.region,.lens)::before,body.noMotion :is(.region,.lens)::after,body.noMotion #hovernote{animation:none}
+@media print{.lens-plane,#hovernote{display:none!important}}
+
+/* Chapter directory and keyboard lookup share one modal, including mobile. */
+html[data-tone] #album[open]{
+ display:flex;flex-direction:column;height:min(90dvh,900px);overflow:hidden;
+ width:min(94vw,1010px,max(780px,115vh));padding:clamp(14px,2.3vmin,28px) clamp(16px,2.8vw,36px);
+ border-radius:12px;box-shadow:0 24px 90px #0d211a4d
+}
+#album .dialogTitle{flex:none;padding-bottom:8px;border:none}
+#album .dialogTitle h2{font-size:clamp(22px,3.5vmin,31px);letter-spacing:.07em}
+#directory-search,.lookup-field,#quick-find{display:flex;align-items:center}
+#directory-search{gap:12px;flex:none;border-bottom:1px solid var(--rule-soft);padding:4px 0 15px}
+#quick-find{gap:7px}
+#directory-search button{min-height:38px;font-size:15px;border-radius:24px;padding-inline:15px;color:var(--leaf)}
+#directory-search button:hover{color:var(--copper);background:var(--rule-soft)}
+#quick-find button{border:1px solid var(--rule-soft);line-height:1;white-space:nowrap}
+.lookup-field{gap:10px;height:43px;flex:1;min-width:0;border:1px solid var(--rule-soft);border-radius:24px;padding:0 7px 0 16px;background:var(--ground)}
+.lookup-field:focus-within{border-color:var(--foil);box-shadow:0 0 0 2px var(--rule-soft)}
+.lookup-field svg{width:18px;stroke-width:1.55;color:var(--mute);flex:none}
+#album #find-entry{
+ width:100%;min-width:0;height:40px;appearance:none;border:0;outline:none;box-shadow:none;
+ color:var(--pine);background:none;font:16px/1.5 var(--serif);padding:0
+}
+#find-entry::placeholder{color:var(--mute);opacity:.84}
+#find-entry::-webkit-search-cancel-button{display:none}
+#directory-search #reset-entry{padding:0;min-width:34px;min-height:34px;font:20px/1 system-ui}
+#album #grid,#found-entries{overflow-y:auto;min-height:0;flex:1;scrollbar-width:thin;overscroll-behavior:contain;padding:5px}
+#album #grid{margin-top:10px;gap:clamp(12px,1.7vmin,22px);grid-template-rows:repeat(2,minmax(0,1fr))}
+#album #grid button{
+ display:flex;min-height:0;gap:8px;justify-content:center;
+ transition:color .2s;line-height:1.45
+}
+#album #grid button img{
+ display:block;min-height:0;flex:0 1 auto;aspect-ratio:1190 / 842;max-height:calc(100% - 34px);
+ width:auto;max-width:100%;height:auto;object-fit:contain;object-position:center;
+ box-shadow:0 3px 13px #19190021;outline:none;
+ transition:box-shadow .25s,transform .25s;transform-origin:50% 52%
+}
+#album #grid button:hover img{transform:translateY(-3px);box-shadow:0 6px 16px #181f142c}
+#album #grid button .grid-label{flex:none;white-space:nowrap}
+#album #grid button[aria-current=location] small{font-weight:700;color:var(--on-positive);background:var(--positive);border-radius:50%;display:inline-grid;place-items:center;min-width:25px;height:25px}
+#album :is(#grid,#matches) button:focus-visible{outline:none;box-shadow:none}
+#album :is(#grid,#matches) button:focus-visible :is(.grid-label,b){
+ color:var(--copper);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px
+}
+#album #matches button:focus-visible::after{transform:translateX(4px)}
+@media(forced-colors:active){
+ #album :is(#grid,#matches) button:focus-visible{outline:2px solid Highlight;outline-offset:1px}
+ #album .lookup-field:focus-within{outline:2px solid Highlight}
+}
+#match-count{font:15px/1.6 var(--serif);color:var(--mute);margin:9px 0}
+#matches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+#matches button{
+ justify-content:flex-start;gap:16px;min-height:81px;padding:11px 7px;text-align:left;
+ border-bottom:1px solid var(--rule-soft);font:16px/1.4 var(--serif)
+}
+#matches button::after{content:'›';font:23px var(--serif);color:var(--copper);transition:transform .18s}
+#matches button small{color:var(--copper);letter-spacing:.06em}
+#matches button>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#matches button b{font:normal 18px/1.3 var(--serif);color:var(--pine)}
+#matches button span span{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#matches button:hover b{color:var(--copper)}
+#matches button:hover::after{transform:translateX(4px)}
+@media(max-width:750px),(max-height:580px){
+ #album #grid{grid-template-rows:none;grid-auto-rows:max-content;gap:19px 13px}
+ #album #grid button img{width:min(100%,165px);height:auto;max-height:none}
+ #album #grid button{font-size:clamp(13px,3.6vw,16px)}
+ #album #grid button[aria-current=location] small{min-width:20px;height:20px}
+ #album #grid .grid-label small{margin-right:.3em}
+}
+@media(max-width:750px){
+ #matches{grid-template-columns:1fr}
+ #matches button{min-height:72px;gap:12px}
+ #matches button b{font-size:17px}
+ #matches button span span{font-size:13px}
+ #directory-search{flex-direction:column;align-items:stretch;gap:8px;padding:0 0 8px}
+ #directory-search .lookup-field{flex:none}
+ #quick-find{justify-content:space-evenly}
+ #quick-find button{min-height:35px;font-size:14px;padding-inline:12px}
+ #album #grid{padding-inline:3px;gap:15px 9px}
+}
+@media(max-width:350px){
+ #album #grid .grid-label small{display:none!important}
+ #album #grid button{font-size:12px}
+ #directory-search #quick-find button{padding-inline:9px}
+}
+@media(max-height:535px){
+ #directory-search #quick-find{display:none}
+ #album .dialogTitle{padding-bottom:0}
+ #directory-search{padding-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #album #grid button img,#matches button::after{transition:none}
+ #album #grid button:hover img{transform:none}
+}
+@media(hover:hover){
+ html[data-tone] #controls button:hover{background:none}
+ #controls :is(svg,.swatch){transition:transform .24s ease}
+ #controls button:hover svg{transform:translateY(-2px)}
+ #silk-navigator .silk-nav-list a:hover{background:transparent;color:var(--copper)}
+ #silk-navigator a:hover .silk-nav-num{border-color:var(--copper)}
+}
+@media(min-width:1360px) and (min-height:660px){
+ #silk-navigator .silk-nav-list a[aria-current]{background:none;box-shadow:none}
+ #silk-navigator .silk-nav-list a[aria-current] span:nth-child(2){color:var(--pine);font-weight:700}
+ #silk-navigator .silk-nav-list li{position:relative}
+ #silk-navigator .silk-nav-list li:not(:last-child)::after{
+  content:'';position:absolute;left:18px;top:calc(50% + 16px);width:1px;height:calc(100% - 32px);pointer-events:none;background:var(--rule)
+ }
+}
+@media (min-width:1360px) and (max-width:1420px) and (min-height:660px){
+ #silk-navigator .silk-nav-list li:not(:last-child)::after{left:16px}
+}

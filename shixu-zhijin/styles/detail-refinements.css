@@ -1,0 +1,68 @@
+/* Keep the return controls reachable while reading a long story or a list of terms. */
+#story {
+  --dialog-paper:#faf6ea;
+  --dialog-rule:#a1824647;
+  --dialog-hint:#78552b;
+  --soft-ink:#365e4210;
+  scroll-padding-block:70px 12px;
+  border-radius:15px;
+}
+[data-tone="dark"] #story {
+  --dialog-paper:#142e2b;
+  --dialog-rule:#c0cfac4a;
+  --dialog-hint:#eac58b;
+  --soft-ink:#cce9d614;
+}
+html[data-tone] #story {background:linear-gradient(150deg,transparent 36%,var(--soft-ink)),var(--dialog-paper)}
+#story .dialogTitle {
+  position:sticky; top:-1px; z-index:5; min-height:44px;
+  background:var(--dialog-paper); box-shadow:0 -20px var(--dialog-paper);
+}
+#story::before {z-index:6;pointer-events:none}
+#story .dialogTitle [data-dismiss] {
+  border:1px solid var(--dialog-rule); width:40px; height:40px; margin-right:0;
+  font:normal 23px/1 system-ui,sans-serif;
+}
+#story .dialogTitle [data-dismiss]:hover {background:var(--soft-ink)}
+#story h2 {text-wrap:balance; margin-top:5px}
+/* A programmatically focused heading is a reading position, not an input. */
+#story #headline:focus-visible {outline:none;box-shadow:none;text-decoration:underline;text-decoration-color:var(--dialog-rule);text-underline-offset:.24em;text-decoration-thickness:1px}
+#story #category {letter-spacing:.04em}
+#story :is(#detail,.flowerNote,.seasonInfo,.result) {text-wrap:pretty}
+#story .silkLab button {min-height:42px; touch-action:manipulation}
+#story .silkLab .wlActions {display:grid;grid-template-columns:auto 1fr 1.4fr 1.4fr;gap:6px}
+#story .silkLab .wlActions:has(.wlNext[hidden]) {grid-template-columns:1fr 2fr}
+#story .silkLab .wlActions .wlAuto[aria-pressed=true] {background:var(--soft-ink); color:var(--dialog-hint); border-color:currentColor}
+#story .silkLab .wlActions button {min-width:0;padding-inline:clamp(4px,2cqw,12px)}
+#story .silkLab .wlTrack {height:5px;border-radius:4px;overflow:hidden}
+#story .silkLab .wlTrack i {background:linear-gradient(90deg,#b16a31,#d2a150)}
+#story .silkLab .wlStatus output {color:var(--dialog-hint)}
+#story .silkLab .wlSave:enabled {color:#fff9e9}
+#story .silk-cmp .sc-axis span {white-space:nowrap;justify-self:center}
+#story .silk-cmp .sc-axis span:last-child {justify-self:end}
+#story .silk-cmp .sc-chart {touch-action:pan-y pinch-zoom}
+#story .silk-cmp .sc-bar[data-preview] {background:var(--soft-ink);outline:1px solid var(--dialog-hint)}
+#story .silk-cmp .sc-pick select, #story .silk-cmp .sc-swap {height:44px}
+#story .silk-cmp .sc-fast button, #story .silk-cmp .sc-tabs button {min-height:42px}
+#story .silkCompare .sc-end {min-width:44px}
+#story .silkCompare .sc-end[aria-pressed=true] {text-decoration:underline;text-underline-offset:.36em}
+#story .silkCompare .sc-grip {width:38px;height:38px}
+#story .silkCompare .sc-field {touch-action:pan-y pinch-zoom}
+#story .silkCompare .sc-compare {touch-action:pan-y pinch-zoom}
+@media (max-width:679px) {
+  #story .labTiles {row-gap:clamp(10px,1.5dvh,16px)}
+  #story #lab .labTiles .excerpt {width:clamp(72px,calc(23dvh - 92px),118px)}
+  #story .labTiles b {margin-top:5px}
+  #story .silkLab .wlActions {grid-template-columns:1fr 1.25fr 1.65fr 1.65fr;gap:4px}
+  #story .silkLab button {min-height:44px}
+  #story .silkLab .wlActions button {padding-inline:2px}
+}
+@media (max-width:360px) {
+  #story .silkLab .wlActions {grid-template-columns:1fr 1.2fr}
+  #story .silkLab .wlActions .wlAuto {grid-column:1;grid-row:2}
+  #story .silkLab .wlActions .wlNext {grid-column:2;grid-row:1}
+  #story .silkLab .wlPalette button {gap:3px;padding-inline:2px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #story .silkLab .wlTrack i {transition:none}
+}

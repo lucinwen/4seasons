@@ -1,0 +1,70 @@
+/* The native dialog remains the scroll pane. Only the frame extends beyond it. */
+html[data-tone] dialog:is(#story,#album)[open][data-trim] {
+  --trim-pad:min(.029vw,.042dvh,.42px);
+  --wing:calc(233 * var(--trim-pad));
+  --cap:calc(414 * var(--trim-pad));
+  inset:calc(102 * var(--trim-pad)) 0 0;
+  max-width:calc(100vw - var(--wing) * 2 - 10px);
+  max-height:calc(97dvh - var(--cap));
+  border:0;border-radius:0;box-shadow:none;
+  background:none;
+  animation-name:alcove-arrive;
+}
+html[data-tone] dialog#album[open][data-trim] {
+  --cap:calc(493 * var(--trim-pad));
+  inset-block-start:calc(48 * var(--trim-pad));
+  padding:clamp(9px,1.7dvh,18px) clamp(12px,2.1vw,28px);
+  height:min(900px,calc(97dvh - var(--cap)));
+}
+html[data-tone] dialog#story[open][data-trim] {
+  padding:clamp(10px,1.6dvh,17px) clamp(14px,2vw,26px) clamp(13px,2dvh,21px);
+  --dialog-paper:#fff0d9;
+}
+html[data-tone=dark] dialog#story[open][data-trim] {--dialog-paper:#142e2b}
+#story[data-trim]::before{content:none}
+#story[data-trim] .dialogTitle {
+  top:-1px;
+  background:var(--dialog-paper);
+  box-shadow:0 -20px var(--dialog-paper),0 2px var(--dialog-paper);
+}
+dialog[data-trim] .alcove-trim {
+  position:fixed;pointer-events:none;z-index:-1;
+  letter-spacing:var(--trim-pad);display:block;
+}
+html[data-tone] dialog[data-trim]::backdrop {background:#0b251fba}
+@keyframes alcove-arrive{from{opacity:.99}to{opacity:1}}
+@media(max-width:780px){
+  html[data-tone] dialog:is(#story,#album)[open][data-trim] {
+    --trim-pad:min(.028vw,.041dvh);
+    padding-inline:10px;
+  }
+  #album[data-trim] .dialogTitle{gap:5px}
+  #album[data-trim] #albumTone{padding-inline:4px}
+  #album[data-trim] #quick-find button{padding-inline:9px}
+}
+@media(max-width:365px){
+  html[data-tone] dialog:is(#story,#album)[open][data-trim]{padding-inline:7px}
+  #album[data-trim] .dialogTitle h2{letter-spacing:.03em}
+  #album[data-trim] #quick-find{gap:3px}
+  #album[data-trim] #quick-find button{padding-inline:7px}
+}
+@media(max-height:550px){
+  html[data-tone] dialog:is(#story,#album)[open][data-trim]{--trim-pad:min(.032dvh,.023vw);padding-block:7px}
+}
+@media(forced-colors:active){
+  html[data-tone] dialog:is(#story,#album)[open][data-trim]{background:Canvas;border:1px solid CanvasText}
+  dialog[data-trim] .alcove-trim {display:none}
+}
+
+@media(min-width:650px) and (max-height:800px){
+  #story[data-trim] .calendar{grid-template-columns:min(36%,26dvh) 1fr}
+  #story[data-trim] .termList{margin-top:15px}
+  #story[data-trim]:has(.calendar) #related{margin-top:12px;padding-top:10px}
+}
+@media(max-width:365px){
+  #story[data-trim] #category{font-size:13px;text-wrap:balance;letter-spacing:0}
+  #story[data-trim] .termList{gap:3px}
+  #story[data-trim] .termList button{font-size:14px}
+  #story[data-trim] #related {gap:6px}
+  #story[data-trim] #related button{font-size:14px;padding-inline:4px}
+}

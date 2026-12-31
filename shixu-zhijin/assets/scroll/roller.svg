@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2380 72" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="lacquer">
+   <stop stop-color="#170f09"/><stop offset=".09" stop-color="#59311a"/><stop offset=".21" stop-color="#9a532d"/>
+   <stop offset=".28" stop-color="#d89756"/><stop offset=".34" stop-color="#a96835"/><stop offset=".47" stop-color="#804321"/>
+   <stop offset=".72" stop-color="#451b0c"/><stop offset=".91" stop-color="#271208"/><stop offset="1" stop-color="#66321a"/>
+  </linearGradient>
+  <linearGradient id="bronze">
+   <stop stop-color="#633318"/><stop offset=".12" stop-color="#be7e31"/><stop offset=".27" stop-color="#ffdd86"/>
+   <stop offset=".34" stop-color="#ffefaf"/><stop offset=".41" stop-color="#e6b35d"/><stop offset=".64" stop-color="#aa6e32"/>
+   <stop offset=".84" stop-color="#703f1d"/><stop offset=".94" stop-color="#ca8c3c"/><stop offset="1" stop-color="#7a4e1a"/>
+  </linearGradient>
+  <linearGradient id="silk">
+   <stop stop-color="#815224"/><stop offset=".04" stop-color="#b78348"/><stop offset=".14" stop-color="#e4bc7b"/>
+   <stop offset=".31" stop-color="#ffedb6"/><stop offset=".42" stop-color="#fff5cc"/><stop offset=".57" stop-color="#f6dba4"/>
+   <stop offset=".74" stop-color="#d2aa70"/><stop offset=".87" stop-color="#a37544"/><stop offset=".94" stop-color="#855731"/>
+   <stop offset="1" stop-color="#b38a56"/>
+  </linearGradient>
+  <linearGradient id="shade">
+   <stop stop-color="#1c0e08" stop-opacity=".68"/><stop offset=".17" stop-color="#5b3e14" stop-opacity="0"/>
+   <stop offset=".34" stop-color="#fffbd6" stop-opacity=".17"/><stop offset=".6" stop-color="#30150a" stop-opacity="0"/>
+   <stop offset=".87" stop-color="#210e02" stop-opacity=".5"/><stop offset="1" stop-color="#dba459" stop-opacity=".15"/>
+  </linearGradient>
+  <pattern id="thread" width="3" height="4" patternUnits="userSpaceOnUse">
+   <path d="M0 0H3M1 2H3" stroke="#956530" stroke-width=".45" opacity=".45"/>
+   <path d="M.5 0V4M2 1V3" stroke="#fff9cd" stroke-width=".65" opacity=".45"/>
+  </pattern>
+  <pattern id="flower" width="51" height="72" x="10.5" patternUnits="userSpaceOnUse">
+   <g fill="none" stroke="#99612d" stroke-width=".95">
+    <path d="M25.5 0L51 36 25.5 72 0 36ZM25.5 6L47 36 25.5 66 4 36Z"/>
+    <path id="leaf" d="M25.5 31Q15 23 25.5 15Q36 23 25.5 31Z"/>
+    <use xlink:href="#leaf" transform="rotate(180 25.5 36)"/>
+    <g transform="translate(25.5 36) scale(.78 1) translate(-25.5 -36)">
+     <use xlink:href="#leaf" transform="rotate(90 25.5 36)"/><use xlink:href="#leaf" transform="rotate(270 25.5 36)"/>
+    </g>
+    <circle cx="25.5" cy="36" r="3.4"/>
+   </g>
+  </pattern>
+  <g id="end" stroke="#402410" stroke-width="1.25">
+   <path fill="url(#lacquer)" d="M18 41V17Q13 15 13 9Q13 3 21 2Q37 -1 51 2Q59 3 59 9Q59 15 54 17V41Z"/>
+   <path d="M18 15Q36 11 54 15V19Q36 16 18 19ZM18 25Q36 22 54 25V28Q36 25 18 28Z" fill="url(#bronze)"/>
+   <path d="M10 40Q12 33 20 33Q36 30 52 33Q60 33 62 40V49H10Z" fill="url(#lacquer)"/>
+   <path d="M8 42Q36 38 64 42V47Q36 43 8 47Z" fill="url(#bronze)"/>
+   <path d="M3 50Q35 44 69 50V67Q36 62 3 67Z" fill="url(#lacquer)"/>
+   <path d="M2 51Q35 45 70 51V55Q36 50 2 55ZM2 61Q35 55 70 61V67Q36 62 2 67Z" fill="url(#bronze)"/>
+   <path d="M5 69Q35 64 67 69V87Q36 82 5 87Z" fill="#12443a"/>
+   <path d="M5 69Q35 64 67 69V87Q36 82 5 87Z" fill="url(#shade)" stroke="none"/>
+   <path d="M5 78L12 72 24 79 36 68 48 79 60 72 67 78M5 75L12 81 24 72 36 83 48 72 60 81 67 75" stroke="#eac079" stroke-width="1.4" fill="none"/>
+   <path d="M4 86Q36 81 68 86V91Q36 86 4 91Z" fill="url(#bronze)"/>
+   <path d="M6 95Q36 90 66 95" fill="none" stroke="#9f6332"/>
+   <path d="M17 6Q30 2 47 4" stroke="#efbe79" opacity=".62" fill="none"/>
+  </g>
+ </defs>
+ <g transform="matrix(0 1 1 0 0 0)">
+ <path fill="url(#silk)" stroke="#593b22" stroke-width="1.4" d="M5 62H67V2318H5Z"/>
+ <path fill="url(#thread)" d="M6 65H66V2315H6Z"/>
+ <path fill="url(#flower)" d="M6 74H66V2306H6Z" opacity=".17"/>
+ <path stroke="#fff8cf" stroke-width="1.5" opacity=".48" d="M20 86V2294M24 86V2294"/>
+ <path stroke="#65391b" opacity=".4" d="M8 86V2294M60 86V2294M63 86V2294"/>
+ <use xlink:href="#end"/><use xlink:href="#end" transform="translate(0 2380) scale(1 -1)"/>
+ </g>
+</svg>

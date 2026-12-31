@@ -1,0 +1,103 @@
+/* An original Figma SVG overlays each board only while its own timeline plays. */
+.panel .figma-native-layer{
+ position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0;
+ pointer-events:none;visibility:hidden;opacity:1;
+}
+.panel .figma-native-layer.native-present,.panel .figma-native-layer.native-handoff{visibility:visible}
+/* Don't let a transparent original fade expose the final paper before it has ended. */
+.panel:has(>.figma-native-layer.native-present:not(.native-handoff)){background:#0e1c1d}
+html[data-tone=light] .panel:has(>.figma-native-layer.native-present:not(.native-handoff)){background:#f8f2e4}
+.panel:has(>.figma-native-layer.native-present:not(.native-handoff))>.artwork{visibility:hidden}
+.panel .figma-native-layer.native-handoff{opacity:0;transition:opacity .26s ease-out}
+.panel[data-original-motion] :is(.hotspots,.motion,.figTrack,.figma-traces,.threadGroup,.dialHub){visibility:hidden}
+@media print,(prefers-reduced-motion:reduce){
+ .figma-native-layer{display:none!important}
+ .panel:has(>.figma-native-layer.native-present:not(.native-handoff))>.artwork{visibility:visible}
+}
+
+/* Reserve the row before JS mounts it, including when opening a direct chapter link. */
+html:not(.no-plate-entry) .chapter-cue:not(:has(.plate-entry))::after{
+ content:'';grid-column:1/-1;min-height:44px;
+}
+.chapter-cue .plate-entry{
+ grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:44px;
+ color:var(--cue-soft);font:500 12px/1.35 system-ui,sans-serif;
+}
+.chapter-cue .plate-entry[hidden],.plate-entry button[hidden]{display:none}
+.plate-entry-copy{display:flex;align-items:center;flex:1;gap:10px;min-width:0}
+.plate-entry-status{margin:0}
+.plate-entry-actions{display:flex;flex:none;align-items:center}
+.plate-entry progress{
+ width:clamp(40px,13vw,154px);height:3px;appearance:none;display:block;flex:none;
+ border:0;border-radius:2px;background:var(--cue-line);accent-color:var(--cue-gold);
+}
+.plate-entry progress::-webkit-progress-bar{background:var(--cue-line);border-radius:2px}
+.plate-entry progress::-webkit-progress-value{background:var(--cue-gold);border-radius:2px}
+.plate-entry progress::-moz-progress-bar{background:var(--cue-gold);border-radius:2px}
+.plate-entry:is([data-entry="idle"],[data-entry="global"],[data-entry="failed"],[data-entry="ready"]) progress{display:none}
+.plate-entry button{
+ min-height:44px;flex:none;padding:0 9px;color:var(--cue-gold);white-space:nowrap;
+ text-underline-offset:3px;touch-action:manipulation;
+}
+.plate-entry .plate-entry-toggle{color:var(--cue-soft)}
+.plate-entry button:focus-visible{outline-offset:-3px}
+@media(hover:hover){.plate-entry button:hover{text-decoration:underline}}
+@media(max-width:450px){
+ .plate-entry-copy{flex-flow:column;align-items:flex-start;justify-content:center;gap:4px;min-height:44px}
+ .plate-entry progress{width:clamp(45px,15vw,95px)}
+ .plate-entry button{padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce),print{
+ .panel[data-original-motion] :is(.artwork,.hotspots){visibility:visible}
+ .chapter-cue .plate-entry,html:not(.no-plate-entry) .chapter-cue:not(:has(.plate-entry))::after{display:none}
+}
+
+/* Read mode keeps only the source ornaments that can continue without bringing
+   back the Figma entrance/exit opacity tracks. Data values and labels stay put. */
+#dial .figTrack:is(.track-685-2,.track-685-15),
+#tools .figTrack:is(.track-658-37,.track-658-46){opacity:0;animation:none}
+#dial[data-motion-seen] .figTrack:is(.track-685-2,.track-685-15),
+#tools[data-motion-seen] .figTrack:is(.track-658-37,.track-658-46){
+ opacity:.68;animation:resting-wheel var(--rest-duration) linear infinite;transform-origin:50% 50%;
+ animation-play-state:paused;
+}
+#dial[data-motion-seen] .track-685-2{--rest-duration:13.499s;--rest-turn:1turn}
+#dial[data-motion-seen] .track-685-15{--rest-duration:8.99933s;--rest-turn:-1turn}
+#tools[data-motion-seen] .track-658-37{--rest-duration:8s;--rest-turn:1turn;opacity:.5}
+#tools[data-motion-seen] .track-658-46{--rest-duration:8s;--rest-turn:-1turn;opacity:.5}
+:is(#dial,#tools)[data-motion-seen].inView .figTrack:is(.track-685-2,.track-685-15,.track-658-37,.track-658-46){
+ animation-play-state:running;
+}
+@keyframes resting-wheel{from{transform:rotate(0turn)}to{transform:rotate(var(--rest-turn))}}
+/* Show the craft and map's source glints, not the old title-line re-entry. */
+.panel[data-motion-seen] .track-659-2,#history .figma-traces,#history .track-659-2{display:none}
+#craft:not([data-motion-seen]) .figma-traces,#map:not([data-motion-seen]) .figma-traces{visibility:hidden}
+#craft[data-motion-seen] .figma-traces,#map[data-motion-seen] .figma-traces{opacity:.58}
+body:has(dialog[open]) .panel[data-motion-seen] .figTrack{animation-play-state:paused!important}
+html[data-motion-page-hidden] .panel[data-motion-seen] :is(.figTrack,.figma-trace){animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce),print{
+ .panel[data-motion-seen] .figTrack,.panel[data-motion-seen] .figma-traces{display:none!important}
+}
+html[data-tone="light"] :is(#dial,#tools)[data-motion-seen] .figTrack:is(.track-685-2,.track-685-15,.track-658-37,.track-658-46){
+ display:block;filter:brightness(.64) saturate(.8);
+}
+html.no-plate-entry :is(#dial,#tools)[data-motion-seen] .figTrack,html.no-plate-entry .figma-traces,
+html body.noMotion :is(#dial,#tools)[data-motion-seen] .figTrack{display:none!important}
+
+/* The art itself remains underneath and pointer-transparent. Only matched
+   native targets whose layer is now visible receive a hit and keyboard focus. */
+.panel[data-live-hotspots]>.hotspots{
+ z-index:4;visibility:visible;pointer-events:none;
+}
+.panel[data-live-hotspots]>.hotspots .region:not([data-icon-ready]){
+ visibility:hidden;pointer-events:none;
+}
+.panel[data-live-hotspots]>.hotspots .region[data-icon-ready]{
+ visibility:visible;pointer-events:auto;
+}
+
+/* The declared palette and its bitmap commit together. If decode is pending,
+   leave paper rather than painting a stale image from the other mode. */
+html[data-tone="light"] .panel>.artwork:not([data-tone="light"]),
+html[data-tone="dark"] .panel>.artwork:not([data-tone="dark"]),
+html[data-tone="light"] .pattern-native-ambient{visibility:hidden!important}

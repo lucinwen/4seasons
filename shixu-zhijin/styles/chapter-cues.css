@@ -1,0 +1,71 @@
+/* Chapter navigation lives on the binding between sheets; never covers the artwork. */
+.chapter-cue{
+ --cue-paper:#ebe4d3;--cue-ink:#243d35;--cue-line:#70826b5c;--cue-soft:#475c50;--cue-gold:#82532b;
+ color:var(--cue-ink);background:var(--cue-paper);position:relative;border-block:1px solid var(--cue-line);
+ padding:16px clamp(17px,3.35vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;
+ gap:10px 24px;align-items:center;font-family:Wen,"Microsoft YaHei",serif;scroll-margin-top:74px;
+}
+[data-tone=dark] .chapter-cue{--cue-paper:#132c2a;--cue-ink:#f5eed8;--cue-line:#a0baa75b;--cue-soft:#cbdbcc;--cue-gold:#efd397}
+.chapter-cue::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:linear-gradient(90deg,#7d9e8f88,#cfab6344 46%,transparent 87%);pointer-events:none}
+.chapter-cue .cue-index{
+ display:flex;align-items:center;gap:9px;font:600 11.5px/1.35 system-ui,"Microsoft YaHei",sans-serif;
+ letter-spacing:.07em;color:var(--cue-gold);margin:0 0 3px;
+}
+.chapter-cue .cue-index::before{content:"";width:14px;height:8px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px);flex:none}
+.chapter-cue h2{font-weight:700;font-size:clamp(16px,2.4vw,24px);line-height:1.23;margin:0;letter-spacing:.022em}
+.chapter-cue .cue-question{font-size:clamp(14px,1.6vw,16px);line-height:1.5;margin:4px 0 0;color:var(--cue-soft)}
+.cue-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.cue-actions button{
+ min-height:44px;white-space:nowrap;padding:3px 12px;border:1px solid var(--cue-line);border-radius:4px;
+ font:600 14px/1.2 Wen,"Microsoft YaHei",serif;color:var(--cue-ink);background:transparent;
+}
+.chapter-cue .cue-primary{color:#fcf4de;background:#315648;border-color:#315648}
+.chapter-cue .cue-actions button:hover{border-color:var(--cue-gold);text-decoration:underline;text-underline-offset:3px}
+.chapter-cue .cue-actions button:focus-visible{outline:2px solid var(--cue-gold);outline-offset:3px}
+[data-tone=dark] .chapter-cue .cue-primary{background:#a9cabb;border-color:#a9cabb;color:#153b32}
+.cue-foot{margin:0;grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--cue-soft)}
+@media(max-width:780px){
+ .chapter-cue{grid-template-columns:minmax(0,1fr);gap:9px;padding:13px 14px}
+ .cue-actions{justify-content:flex-start}
+ .cue-actions button{padding-inline:10px}
+}
+@media(max-width:410px){
+ .chapter-cue .cue-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px}
+ .chapter-cue .cue-actions button{padding-inline:3px;font-size:13px}
+}
+@media print{.chapter-cue{display:none!important}}
+
+.chapter-cue h2{color:var(--cue-ink)}
+/* The sticky chapter bar already carries the number and title on phones. */
+@media(max-width:580px){
+ .chapter-cue .cue-index{display:none}
+ .chapter-cue h2{font-size:19px}
+ .chapter-cue .cue-foot{font-size:12px}
+}
+
+/* Reading aids sit outside the photographed artwork. */
+#guideInfo{flex-wrap:wrap;padding-right:35px;row-gap:1px}
+#guideExplanation{margin:4px 35px 2px 0;color:#f0e9d5;font-size:15px;line-height:1.48}
+#guideTrack button{min-height:40px}
+#guideFooter{justify-content:flex-end}
+#guideFooter button{min-height:44px}
+#guideFooter #tourBack{margin-right:auto}
+#guideFooter #tourNext:hover{background:#ffe4af;color:#233c2d}
+#guideFooter #tourBack:disabled{opacity:.44}
+.artwork-issue{
+ position:absolute;z-index:4;inset:0;display:grid;place-content:center;justify-items:center;
+ padding:22px;text-align:center;background:var(--paper);color:var(--ink);
+ font:16px/1.5 Wen,"Microsoft YaHei",serif;
+}
+.artwork-issue button{min-height:44px;border:1px solid currentColor;border-radius:4px;padding:0 13px}
+.panel[data-motion-frame] .artwork-issue{display:none}
+@media(max-width:580px){
+ #guideInfo span{flex:none}
+ #guideInfo em{margin-inline-start:0}
+ #guideExplanation{font-size:14px}
+ #guideTrack{padding-bottom:22px}
+}
+@media(max-height:475px){
+ #guideTrack button,#guideFooter button{min-height:30px}
+ #guideExplanation{font-size:13px}
+}

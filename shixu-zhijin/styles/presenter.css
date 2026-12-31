@@ -1,0 +1,55 @@
+/* The stage keeps the same dimensions as the controls fade. A short thread
+   and the chapter number remain at the foot of the screen. */
+#screen-tools{transition:background-color .32s,box-shadow .32s}
+#screen-tools>button,#screen-tools>output{transition:opacity .24s,color .18s,background-color .18s}
+#screen-tools #screen-tone .swatch{border-color:var(--leaf);width:17px;height:17px}
+#screen-tools button{border-radius:2em}
+#screen-tools #screen-play{letter-spacing:.08em}
+#screen-tools button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+#screen-tools::after{
+ content:attr(data-counter);position:absolute;left:50%;transform:translateX(-50%);
+ padding-top:7px;font:14px var(--serif);letter-spacing:.14em;color:var(--mute);
+ background:linear-gradient(32deg,transparent 46%,currentColor 48% 57%,transparent 59%) calc(50% + 3px) 1px / 6px 5px no-repeat,
+ linear-gradient(-32deg,transparent 46%,currentColor 48% 57%,transparent 59%) calc(50% - 3px) 1px / 6px 5px no-repeat;
+ opacity:0;pointer-events:none;transition:opacity .25s
+}
+body[data-screen-quiet] #screen-tools{background:transparent;box-shadow:none}
+body[data-screen-quiet] #screen-tools>:is(button,output){pointer-events:none;opacity:0}
+body[data-screen-quiet] #screen-tools::after{opacity:.8}
+body[data-screen-quiet] #screen-time{height:2px;opacity:.6}
+body[data-screen-paused] #ribbon :is(.figma-trace,.sankey-stream>path,.stitch){animation-play-state:paused!important}
+body[data-screen-paused] #ribbon :is(.motion,.pattern-native-ambient){visibility:hidden!important}
+#screen-hint{
+ position:fixed;left:calc((100% - min(34vw,610px) - var(--board) - clamp(32px,6vw,135px))/2);
+ bottom:calc(var(--transport) + 5dvh);margin:0;display:flex;align-items:center;
+ color:var(--mute);gap:clamp(10px,1.5vw,28px);pointer-events:none;white-space:nowrap;
+ font:normal clamp(13px,1.03vw,18px)/1.45 var(--serif);animation:screen-intro 5.5s both;
+}
+#screen-hint kbd{font:inherit;color:var(--copper);border-bottom:1px solid var(--rule);padding:0 2px 2px}
+@keyframes screen-intro{0%,100%{opacity:0}7%,87%{opacity:1}}
+@media(max-width:1000px),(max-height:619px),(max-aspect-ratio:1/1){#screen-hint{display:none}}
+@media(max-width:850px){
+ #screen-tools{font-size:15px;gap:clamp(4px,1.2vw,10px)}
+ #screen-tools button{min-width:38px;padding-inline:6px}
+ #screen-tools :is([data-fullscreen],#screen-tone) span{display:none}
+}
+@media(max-width:600px){
+ #screen-tools{gap:0;font-size:14px;justify-content:space-evenly}
+ #screen-tools button{min-width:34px;padding-inline:4px}
+ #screen-tools #screen-play{min-width:48px}
+ #screen-tools button:focus-visible{outline-offset:-2px}
+}
+@media(max-width:500px){
+ #screen-tools [data-fullscreen]{display:none}
+}
+@media(max-width:385px){
+ #screen-tools #screen-count{display:none}
+}
+@media(max-width:340px){
+ #screen-tools #screen-tone{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #screen-tools,#screen-tools>button,#screen-tools>output,#screen-tools::after,#screen-hint{
+  animation:none;transition:none
+ }
+}

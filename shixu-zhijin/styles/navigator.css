@@ -1,0 +1,140 @@
+
+/* Wayfinding lives outside the plates; never place controls over the artwork. */
+#silk-navigator {
+  --nav-text: #f9f1df;
+  --nav-muted: #e0d6c1;
+  --nav-accent: #f5ce87;
+  --nav-bg: #293d33;
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  width: min(100%, 1055px);
+  margin: 0 auto;
+  color: var(--nav-text);
+  font-family: Wen, "Noto Serif SC", "Songti SC", serif;
+}
+#silk-navigator .silk-nav-bar {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) 48px;
+  align-items: stretch;
+  background: var(--nav-bg);
+  border-bottom: 1px solid #efdeb55c;
+}
+#silk-navigator button {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border-radius: 0;
+  cursor: pointer;
+}
+#silk-navigator button:disabled { opacity: .32; cursor: default; }
+#silk-navigator :is(a,button):focus-visible { outline: 2px solid var(--nav-accent); outline-offset: -3px; }
+#silk-navigator .silk-nav-step { min-height: 44px; font: 27px/1 sans-serif; }
+#silk-navigator .silk-nav-toggle {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+#silk-navigator .silk-nav-caption,
+#silk-navigator .silk-nav-num {
+  color: var(--nav-accent);
+  font: 600 11px/1.15 system-ui,sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#silk-navigator .silk-nav-current { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+#silk-navigator .silk-nav-caret { font: 18px/1 sans-serif; opacity: .75; }
+#silk-navigator.is-open .silk-nav-caret { transform: rotate(180deg); }
+#silk-navigator .silk-nav-progress {
+  display: flex;
+  gap: 2px;
+  height: 2px;
+  padding-inline: 2px;
+  background: var(--nav-bg);
+  pointer-events: none;
+}
+#silk-navigator .silk-nav-progress i {
+  flex: 1;
+  background: #edddb33a;
+}
+#silk-navigator .silk-nav-progress .is-reached { background: var(--nav-accent); }
+[data-tone="dark"] #silk-navigator { --nav-bg: #102b29; }
+#silk-navigator .silk-nav-list {
+  position: absolute;
+  inset: calc(100% + 4px) 6px auto auto;
+  width: min(calc(100% - 12px), 308px);
+  max-height: min(max(100px, calc(100dvh - 124px)), 400px);
+  overscroll-behavior: contain;
+  overflow: auto;
+  margin: 0;
+  padding: 6px 7px;
+  list-style: none;
+  border-radius: 4px;
+  border: 1px solid #dfcc9a61;
+  background: var(--nav-bg);
+  box-shadow: 0 12px 24px #14241955;
+}
+#silk-navigator .silk-nav-list[hidden] { display: none; }
+#silk-navigator a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 3px;
+  color: var(--nav-muted);
+  font-size: 14px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+#silk-navigator a:hover, #silk-navigator button:not(:disabled):hover { background: #f8e2aa15; }
+#silk-navigator a[aria-current] {
+  background: #f4ce881c;
+  box-shadow: inset 2px 0 var(--nav-accent);
+  color: var(--nav-text);
+  font-weight: 700;
+}
+@media (min-width: 1360px) and (min-height: 660px) {
+  #silk-navigator {
+    position: fixed;
+    left: max(9px, calc((100% - 1055px) / 2 - 147px));
+    top: 50%;
+    width: 135px;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+  #silk-navigator .silk-nav-bar {
+    grid-template-columns: 28px minmax(0,1fr) 28px;
+    border-radius: 4px 4px 0 0;
+    border-bottom: 1px solid #efdeb537;
+  }
+  #silk-navigator .silk-nav-step { font-size: 24px; }
+  #silk-navigator .silk-nav-toggle {
+    min-height: 42px;
+    cursor: default;
+    pointer-events: none;
+  }
+  #silk-navigator .silk-nav-toggle :is(.silk-nav-current,.silk-nav-caret) { display: none; }
+  #silk-navigator .silk-nav-list {
+    position: static;
+    width: 100%;
+    max-height: none;
+    padding: 4px 4px 6px;
+    border: 0;
+    border-radius: 0 0 4px 4px;
+    box-shadow: none;
+  }
+  #silk-navigator a { gap: 6px; min-height: 36px; padding: 0 5px; font-size: 12px; }
+}
+
+
+@media print { #silk-navigator { display: none !important; } }
+

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 88 88" width="88" height="88">
+<rect width="88" height="88" fill="#28544c"/>
+<defs>
+ <g id="auspice" fill="none" stroke="#d2aa6b" stroke-width="1.15">
+  <path d="M-44 0L0 -44 44 0 0 44ZM-39 0L0 -39 39 0 0 39ZM-20 0L0 -20 20 0 0 20Z"/>
+  <circle r="5.2"/><circle r="2.5"/>
+  <g id="petal"><path d="M0 -6.5Q-10 -12 0 -16Q10 -12 0 -6.5ZM0 -22L-6 -28 0 -34 6 -28Z"/>
+  <path d="M7 -21Q17 -10 22 -14L13 -23 10 -20 16 -14M-7 -21Q-17 -10 -22 -14L-13 -23 -10 -20 -16 -14"/></g>
+  <use xlink:href="#petal" transform="rotate(90)"/><use xlink:href="#petal" transform="rotate(180)"/><use xlink:href="#petal" transform="rotate(270)"/>
+ </g>
+ <pattern id="threads" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M-2 2L2 6M2 -2L6 2" stroke="#e1bc74" stroke-width=".7" opacity=".28"/></pattern>
+</defs>
+<g opacity=".72"><use xlink:href="#auspice" x="44" y="44"/><use xlink:href="#auspice"/><use xlink:href="#auspice" x="88"/><use xlink:href="#auspice" y="88"/><use xlink:href="#auspice" x="88" y="88"/></g>
+<rect width="88" height="88" fill="url(#threads)"/>
+</svg>
