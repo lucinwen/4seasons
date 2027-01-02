@@ -31,7 +31,7 @@ internal static class WorkshopSolarYear
     static WorkshopSolarYear()
     {
         Moments[4] = new Moment("采桑", "晨露渐收，桑叶舒展。\n提篮采叶，给春蚕备粮。", "WorkshopObservation/Spring_QingmingMatureMulberry");
-        Moments[5] = new Moment("浴蚕喂蚕", "谷雨至，蚕种醒。\n浴过蚕种，添上清明的桑叶。", "WorkshopObservation/Spring_LeafOnTray");
+        Moments[5] = new Moment("浴蚕喂蚕", "谷雨至，蚕种醒。\n浴过蚕种，给小蚕添上鲜叶。", "WorkshopObservation/Spring_LeafOnTray");
         Moments[6] = new Moment("下簇择茧", "春蚕结茧，夏日初长。\n从簇上取下新茧，择好留丝。", "WorkshopFinish/Cocoon");
         Moments[7] = new Moment("寻轴缫丝", "新茧入锅，丝头渐松。\n找来线轴，把细丝匀匀绕好。", "WordRevision/ReelingMachine");
         Moments[8] = new Moment("理经卷纬", "芒种到夏至，白昼渐长。\n接通丝路，备下织机的经纬。", "WorkshopGameArt/SilkBobbin");

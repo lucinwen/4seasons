@@ -2,24 +2,24 @@ internal static class WorkshopDialogueScripts
 {
     internal static readonly WorkshopDialogueLine[] Prologue =
     {
-        new WorkshopDialogueLine("工坊掌事", $"欢迎加入{WorkshopTitle.GameName}，和大家一起学习桑蚕丝织。"),
-        new WorkshopDialogueLine("工坊掌事", "春天采桑浴蚕、喂蚕，夏天下簇缫丝备料，秋天采材织造染色攀花，冬天裁衣缝制。"),
-        new WorkshopDialogueLine("工坊掌事", "先去春季公告栏，向蚕桑师傅领任务吧。"),
+        new WorkshopDialogueLine("工坊掌事", $"小织匠，欢迎来到{WorkshopTitle.GameName}！你猜，做一件冬衣，得从什么时候开始？"),
+        new WorkshopDialogueLine("工坊掌事", "别急着找针线。你瞧，时轮快转到清明了，咱们先去看看桑树。"),
+        new WorkshopDialogueLine("工坊掌事", "想看工序，就去瞧瞧公告栏。进了春季工坊，找蚕桑师傅领任务吧。"),
     };
 
     // Spring
     internal static readonly WorkshopDialogueLine[] SpringBriefing =
     {
         new WorkshopDialogueLine("工坊掌事", "春天到了，咱们工坊又要开始忙起来啦。"),
-        new WorkshopDialogueLine("工坊掌事", "蚕儿要长得好，第一件事情就是准备好它们的食物和住处。"),
-        new WorkshopDialogueLine("玩家", "掌事，我们春天要先做什么呢？"),
-        new WorkshopDialogueLine("工坊掌事", "到了春章先和蚕桑师傅打个招呼。他最清楚眼前这批小蚕需要什么。"),
-        new WorkshopDialogueLine("工坊掌事", "去吧，蚕桑师傅已经在等你了。"),
+        new WorkshopDialogueLine("工坊掌事", "小蚕一出壳就得有嫩叶吃，咱们得先看看，桑叶长得怎么样了。"),
+        new WorkshopDialogueLine("玩家", "掌事，到了清明，桑叶就能采了吗？"),
+        new WorkshopDialogueLine("工坊掌事", "清明年年都来，桑叶可不一定年年都在同一天舒开。"),
+        new WorkshopDialogueLine("工坊掌事", "去问问蚕桑师傅吧。他一看叶子，就知道小蚕能不能开饭了。"),
     };
 
     internal static readonly WorkshopDialogueLine[] SpringMulberryIntro =
     {
-        new WorkshopDialogueLine("蚕桑师傅", "清明桑叶初展，先拿采桑篮，左右移动接住八片鲜叶。"),
+        new WorkshopDialogueLine("蚕桑师傅", "瞧，嫩叶舒开了，露水也干了。先拿采桑篮，左右移动接住八片鲜叶。"),
         new WorkshopDialogueLine("蚕桑师傅", "采好桑叶后捡蚕种纸，到浴蚕桶清洗。桑叶与干净蚕种备齐，就去养蚕区喂蚕。"),
     };
 
@@ -43,16 +43,16 @@ internal static class WorkshopDialogueScripts
 
     internal static readonly WorkshopDialogueLine[] SpringReview =
     {
-        new WorkshopDialogueLine("工坊掌事", "采桑、浴蚕与喂蚕都完成了。"),
-        new WorkshopDialogueLine("工坊掌事", "提交蚕种、桑叶和蚕宝宝，领取蚕茧，开启夏季。你的道具会一直保留。"),
+        new WorkshopDialogueLine("工坊掌事", "采桑、浴蚕、喂蚕，忙了一个春天。你听，蚕房里慢慢静下来了。"),
+        new WorkshopDialogueLine("工坊掌事", "蚕种、桑叶、蚕宝宝都交齐了。收好蚕茧，夏天学缫丝。道具都还在。"),
     };
 
     // Summer
     internal static readonly WorkshopDialogueLine[] SummerBriefing =
     {
         new WorkshopDialogueLine("工坊掌事", "小织匠，夏天到了！还记得春天照顾的那些蚕吗？"),
-        new WorkshopDialogueLine("玩家", "记得！它们已经长大了吗？"),
-        new WorkshopDialogueLine("工坊掌事", "是呀，蚕儿结茧以后，就到了收茧的时候。"),
+        new WorkshopDialogueLine("玩家", "记得！一到立夏，蚕儿就都结好茧了吗？"),
+        new WorkshopDialogueLine("工坊掌事", "哪能都赶在同一天呀？不过咱们照料的这一批，已经可以收茧了。"),
         new WorkshopDialogueLine("工坊掌事", "接下来你要去找缫丝师傅。他会教你怎么把蚕茧变成一缕缕生丝。"),
         new WorkshopDialogueLine("玩家", "蚕茧里面真的能抽出丝来吗？"),
         new WorkshopDialogueLine("工坊掌事", "当然！不过可没有那么容易，去找师傅学学就知道了。"),
@@ -61,14 +61,14 @@ internal static class WorkshopDialogueScripts
     internal static readonly WorkshopDialogueLine[] SummerCocoonIntro =
     {
         new WorkshopDialogueLine("缫丝师傅", "立夏先下簇。把簇具上的同类蚕茧合成收好。"),
-        new WorkshopDialogueLine("缫丝师傅", "完成原有合成消除小游戏，领取索绪。"),
+        new WorkshopDialogueLine("缫丝师傅", "凑齐三个同类就能消除。全都收好，就来领索绪吧。"),
     };
 
     internal static readonly WorkshopDialogueLine[] SummerCocoonComplete =
     {
         new WorkshopDialogueLine("玩家", "收好了！这些就是成熟的蚕茧吗？"),
         new WorkshopDialogueLine("缫丝师傅", "不错！收茧以后还要分拣和储藏。"),
-        new WorkshopDialogueLine("缫丝师傅", "蚕茧可怕潮了，尤其是梅雨季节，湿热的环境容易影响茧丝质量。所以要先把它们好好保存起来！等到合适的时候，咱们再开始煮茧缫丝。"),
+        new WorkshopDialogueLine("缫丝师傅", "茧怕潮。趁梅雨还没来，赶紧把好茧拣出来，收在干爽的地方。"),
     };
 
     internal static readonly WorkshopDialogueLine[] SummerBoilingIntro =
@@ -88,20 +88,20 @@ internal static class WorkshopDialogueScripts
 
     internal static readonly WorkshopDialogueLine[] SummerReview =
     {
-        new WorkshopDialogueLine("工坊掌事", "下簇、缫丝绕轴和接水管备料已完成。"),
-        new WorkshopDialogueLine("工坊掌事", "提交盐、索绪与线轴，获得丝束，进入秋季。"),
+        new WorkshopDialogueLine("工坊掌事", "立夏下簇，小满缫丝绕轴，到了芒种，织布用的经线、纬线也备齐了。"),
+        new WorkshopDialogueLine("工坊掌事", "盐、索绪和线轴都交齐了。丝束也收好了，等秋天就能上织机了。"),
     };
 
     // Autumn
     internal static readonly WorkshopDialogueLine[] AutumnBriefing =
     {
-        new WorkshopDialogueLine("工坊掌事", "秋章先到染材园认识和采集天然染材。"),
+        new WorkshopDialogueLine("工坊掌事", "小暑、大暑都过了，江南的暑气还没散呢。\n立秋了，先去染材园采些天然染材吧。"),
         new WorkshopDialogueLine("工坊掌事", "白露修机、奇偶推梭，秋分研磨染色与秋社，寒露经纬攀花。梭子、生坯绸、染布和缬都不会消耗。"),
     };
 
     internal static readonly WorkshopDialogueLine[] AutumnRitualIntro =
     {
-        new WorkshopDialogueLine("织染师傅", "白露、秋分前后，咱们到灵桑阙参加秋社，春祈秋报。"),
+        new WorkshopDialogueLine("织染师傅", "春天盼个好收成，秋天得去谢一声，这叫春祈秋报。\n白露、秋分前后，咱们到灵桑阙过秋社。"),
         new WorkshopDialogueLine("织染师傅", "第一次交谈时我会送你糕点。再收集香蕉与蚕花酒，登上灵桑阙提交贡品，领取土地公雕像。"),
     };
 
@@ -119,15 +119,15 @@ internal static class WorkshopDialogueScripts
 
     internal static readonly WorkshopDialogueLine[] AutumnReview =
     {
-        new WorkshopDialogueLine("工坊掌事", "采材、织造、染色、秋社和攀花完成了。"),
-        new WorkshopDialogueLine("工坊掌事", $"提交土地公雕像、梭子和缬，领取{WorkshopProgress.ProductName(WorkshopSeason.Autumn)}。染布带入冬季裁衣，其他道具也一直保留。"),
+        new WorkshopDialogueLine("工坊掌事", "记得夏天那束丝吗？白露一梭梭织成绸，秋分染上色，寒露又攀出了花。"),
+        new WorkshopDialogueLine("工坊掌事", $"土地公雕像、梭子和缬都交齐了，{WorkshopProgress.ProductName(WorkshopSeason.Autumn)}也领到了。\n染布留到冬天裁衣，其他道具也都还在。"),
     };
 
     // Winter
     internal static readonly WorkshopDialogueLine[] WinterBriefing =
     {
-        new WorkshopDialogueLine("工坊掌事", "带上秋季的染布，到缝素堂晾干。把前片、后片、左袖、右袖和领贴的衣样纸排在布上。"),
-        new WorkshopDialogueLine("工坊掌事", "排好再沿虚线剪帛，剪完就能领取衣片。记得向裁衣师傅领取蚕连，再收好缝衣针。"),
+        new WorkshopDialogueLine("工坊掌事", "还记得清明提起采桑篮的那天吗？那天，咱们就动手做冬衣了。\n把秋天的染布带到缝素堂晾干吧。"),
+        new WorkshopDialogueLine("工坊掌事", "排好前片、后片、左袖、右袖和领贴，沿虚线剪帛领衣片。\n收好缝衣针，别忘了向裁衣师傅领蚕连，给来春留种。"),
     };
 
     internal static readonly WorkshopDialogueLine[] WinterDyeMaterialsIntro =

@@ -13,7 +13,7 @@ public class WinterNpcDialogue : MonoBehaviour
     private const string TailoringIntro = "dialogue.winter.tailoring";
     private static readonly WorkshopDialogueLine[] EggSheetIntro =
     {
-        new WorkshopDialogueLine("裁衣师傅", "这卷附着蚕卵的纸叫蚕连。冬天把它挂起来保存，留下明年春天要孵的蚕种。"),
+        new WorkshopDialogueLine("裁衣师傅", "这卷附着蚕卵的纸叫蚕连，冬天得挂好。\n你瞧，今年的衣裳还没缝好，明年春天的蚕种倒先备下了。"),
         new WorkshopDialogueLine("裁衣师傅", "收下这卷蚕连，等缝衣针和衣片也齐了，就一起交到任务面板。")
     };
 

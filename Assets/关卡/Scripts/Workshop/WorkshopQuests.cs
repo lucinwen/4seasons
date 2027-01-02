@@ -40,13 +40,13 @@ internal static class WorkshopQuests
         },
         new[] {
             Item(WorkshopItem.Salt, "取盐", "盐窖", "获取并收下盐。"),
-            Item(WorkshopItem.Suoxu, "立夏下簇", "择茧草堂", "完成原有蚕茧合成消除小游戏，领取索绪。"),
+            Item(WorkshopItem.Suoxu, "立夏下簇", "择茧草堂", "合成消除同类蚕茧，领取索绪。"),
             new Entry("WhiteTiles", "立夏择茧", "蚕茧簇架", "取得索绪后回到簇架。赶在完好茧滑出底线前点中深色块，避开浅色的破口茧和受潮茧。通关领立夏卡。", () => Step(WorkshopWordRules.Sorted), () => Has(WorkshopItem.Suoxu)),
             new Entry("Water", "取水", "水源", "为煮茧备水。", HasWater),
             new Entry("Firewood", "拾木材", "发光木柴", "收下木材，带到练丝坊。", HasFirewood),
-            Item(WorkshopItem.Spool, "小满寻找线轴", "练丝坊煮茧锅", "备水拾柴后走通原有迷宫，找到线轴。", () => HasWater() && HasFirewood()),
+            Item(WorkshopItem.Spool, "小满寻找线轴", "练丝坊煮茧锅", "备水拾柴后走通迷宫，找到线轴。", () => HasWater() && HasFirewood()),
             new Entry("Reeling", "小满缫丝", "练丝坊煮茧锅", "小满迷宫取得线轴后，再点煮茧锅。左右拖动导丝环，把丝均匀绕满线轴。", () => Step(WorkshopWordRules.Reeled), () => Has(WorkshopItem.Spool)),
-            new Entry("MangzhongOrder", "芒种夏至理经卷纬", "练丝坊右侧缫丝车", "完成小满缫丝后，走近缫丝车点「绕丝上轴」。转动线段接通丝头与丝轴；这是夏季最后一个游戏。", () => WorkshopObservationView.HasRecord(WorkshopObservation.MangzhongCocoon), () => Has(WorkshopItem.Spool) && Step(WorkshopWordRules.Reeled)),
+            new Entry("MangzhongOrder", "芒种夏至理经卷纬", "练丝坊右侧缫丝车", "缫丝后点缫丝车「绕丝上轴」，转动线段接通丝头与丝轴。", () => WorkshopObservationView.HasRecord(WorkshopObservation.MangzhongCocoon), () => Has(WorkshopItem.Spool) && Step(WorkshopWordRules.Reeled)),
             Handoff(WorkshopSeason.Summer, "交付夏季成果", "提交盐、线轴、索绪，获得丝束，开启秋章。")
         },
         new[] {
